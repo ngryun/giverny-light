@@ -301,10 +301,12 @@ body.wearing .paint-css{filter:grayscale(1)}
 .tg th,.tg td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
 .tg th{color:var(--muted);font-weight:400;font-size:.8rem;letter-spacing:.06em}
 .tg .scroll{overflow-x:auto}
-.tg details{background:var(--panel-2);border-radius:10px;padding:12px 16px}
+.tg details{min-width:0;background:var(--panel-2);border-radius:10px;padding:12px 16px}
 .tg summary{cursor:pointer;color:var(--chrome)}
 .tg ol,.tg ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
 .tg h3{font-family:var(--f-display);font-weight:400;font-size:1.25rem;margin:0 0 6px}
+.tg .fact{word-break:keep-all;overflow-wrap:anywhere}
+.tg h4{color:var(--rose);font-size:1rem;margin:10px 0 2px}
 
 /* 토스트 */
 .toasts{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:grid;gap:8px;width:min(440px,calc(100% - 32px));pointer-events:none}
@@ -2620,6 +2622,12 @@ function openTeacher() {
           h('li', null, '인원: 개인 또는 2~4명 모둠. 모둠당 기기 1대(태블릿·노트북·스마트폰 브라우저)를 권합니다.'),
           h('li', null, '준비물: 없음. 메모지가 있으면 단서 정리에 도움이 됩니다.'),
           h('li', null, '흐름: 현관 → (살롱, 식당, 부엌을 자유 순서로) → 침실·정원 → 수련 아틀리에. 방과 방이 단서로 이어져 있습니다.'))),
+        h('section', { class: 'fact' }, h('h3', null, '교육철학'),
+          h('h4', null, '사회적 구성주의'),
+          h('p', null, '꽃의 정원에서 학생들이 서로 다른 글자를 읽으면 “어떻게 봤는지 친구에게 보여 줄래요?”라고 물어보세요. 서로의 방법을 따라 해 본 뒤, 같은 그림에서 다른 글자가 보인 까닭을 함께 설명하게 합니다.'),
+          h('h4', null, '개념 기반 학습'),
+          h('p', null, '“그림은 그대로인데 왜 다르게 보일까요?” 회색 안경을 쓰자 희미해진 해와 한 걸음 물러서자 드러난 글자를 떠올려 보세요. 학생들이 명도와 시각 혼합을 활용해 두 장면을 자기 말로 설명하게 합니다.'),
+          h('p', null, '탈출한 뒤에는 일상의 풍경으로 질문을 이어 갑니다. “창밖의 나무는 해 질 무렵에도 같은 색으로 보일까요?”')),
         h('div', null, h('h3', null, '학습 목표'), h('ol', null,
           h('li', null, '인상주의가 등장한 배경과 그 이름이 붙은 과정을 설명할 수 있다.'),
           h('li', null, '명도, 보색, 색 그림자, 시각 혼합 같은 빛과 색의 개념을 직접 조작하며 이해한다.'),
