@@ -478,6 +478,78 @@ body:not(.three) .vignette,body:not(.three) .hud,body:not(.three) .ui3d,body:not
 .bp .map .m-house{fill:rgba(255,255,255,.05);stroke:#fff}
 .bp .map .pond{fill:rgba(255,255,255,.08);stroke:#cfe2f7}
 .bp .m-road,.bp .allee{stroke:#cfe2f7}
+/* 두 화가의 팔레트 */
+.sheet.pair-sheet{max-width:718px;word-break:keep-all}
+.pair-sheet .sheet-body{gap:14px}
+.overlay:not([hidden]):has(.pair-sheet) ~ .toasts{visibility:hidden}
+.pair-board{position:relative;isolation:isolate;margin:4px;aspect-ratio:2;border:2px solid #f5d594;background:#255453;box-shadow:0 0 0 3px #71503a,0 0 0 4px #c69e61,0 6px 18px #0004;line-height:1}
+.pair-board canvas{position:absolute;inset:0;width:100%;height:100%}
+.pair-patch{position:absolute;transform:translate(-50%,-62%);width:23%;height:43%;padding:0;border:0;background:none;display:flex;align-items:flex-end;justify-content:center;touch-action:manipulation;border-radius:44%}
+.pair-patch span{display:grid;place-items:center;min-width:30px;height:30px;padding-inline:5px;border-radius:25px;color:#fff5da;background:#10201c;border:1.5px solid #ffe3ac;box-shadow:0 2px 8px #07273488;font:600 16px var(--f-mono)}
+button.pair-patch:is(:hover,:focus-visible) span,.pair-patch.hit span{color:var(--paper-ink);background:#ffe4ac}
+button.pair-patch:active span{transform:scale(.88)}
+.pair-patch.miss span{color:white;background:#9c3329}
+.pair-mode,.pair-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.pair-mode{width:min(100%,340px);justify-self:center;background:#0d1e1b;padding:4px;gap:4px;border-radius:30px}
+.pair-mode button{flex:1;min-height:40px;border-radius:30px;background:none;border:0;color:var(--muted)}
+.pair-mode button[aria-pressed=true]{background:var(--paper);color:var(--paper-ink);font-weight:bold}
+.pair-lead{justify-self:center;text-align:center;max-width:51ch}
+.pair-assist{display:flex;gap:7px;align-items:center;justify-content:center;font-size:.91rem;color:#c8d8d0;cursor:pointer;min-height:32px}
+.pair-assist input{width:17px;height:17px;accent-color:var(--rose)}
+.pair-clock{display:flex;align-items:center;gap:12px;color:#ffdf98}
+.pair-clock strong{min-width:3.2em;text-align:right;font:600 1.1rem var(--f-mono)}
+.pair-clock span{flex:1;overflow:hidden;border-radius:8px;background:var(--line)}
+.pair-clock i{display:block;transform-origin:left;height:7px;background:linear-gradient(to right,#fc9e8a,#ffe8a4)}
+.pair-words{margin:0;padding:0 0 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:2px 24px}
+.pair-words li::marker{color:var(--rose-hi)}
+.pair-cover,.pair-result{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;display:grid;gap:9px;justify-items:center;text-align:center;padding:18px}
+.pair-cover{padding:34px 15px}
+.pair-cover .ico{width:66px;height:66px;stroke:var(--rose-hi)}
+.pair-cover h3{margin:0;color:#ffe4af;font:400 clamp(1.25rem,4vw,1.65rem)/1.4 var(--f-display)}
+.pair-sheet .pair-say{color:var(--rose-hi);font:1.55rem/1.22 var(--f-hand);margin-top:12px}
+.pair-result strong{color:#ffe0a2;font-size:1.16rem}
+.pair-palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.pair-palette button{display:flex;gap:8px;justify-content:center;align-items:center;padding:8px 2px;border-radius:10px;min-height:56px;background:var(--ground);border:1px solid var(--line-2);font-size:.94rem}
+.pair-palette button:hover{border-color:var(--rose-hi)}
+.pair-palette button[aria-pressed=true]{background:var(--paper);color:var(--paper-ink);font-weight:bold}
+.pair-palette i{display:block;width:35px;height:29px;transform:rotate(-14deg);border-radius:68% 23% 60% 40%;background:radial-gradient(ellipse at 33% 22%,#fff9 3%,transparent 16%),linear-gradient(150deg,var(--light),var(--base) 39% 62%,var(--dark));box-shadow:0 2px 4px #0004,inset 0 1px #fff6}
+.pair-link{width:100%;display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:16px;border:1px solid var(--line-2);border-radius:12px;background:var(--panel-2);padding:10px 12px}
+.pair-link .ico{background:var(--ground);stroke:#ffdf9e;flex:none}
+.pair-link small{display:block;color:#c6d7ce}
+.pair-link:after{content:"›";font-size:1.5rem;margin-left:auto;color:var(--rose-hi)}
+.pair-link:hover{border-color:var(--rose)}
+@media(max-width:580px){
+  .pair-sheet .sheet-body{gap:12px;padding:10px 14px 18px;font-size:.94rem}
+  .pair-sheet .sheet-head h2{font-size:1.42rem}
+  .pair-palette{gap:5px}
+  .pair-palette button{flex-direction:column;font-size:.8rem;gap:5px;line-height:1.25}
+  .pair-palette i{width:31px;height:24px}
+  .pair-patch span{font-size:13px;min-width:22px;height:22px;padding-inline:4px}
+  .pair-actions .btn{font-size:.87rem;padding:0 10px}
+  .pair-actions .btn:only-child{flex:1}
+  .pair-words{grid-template-columns:1fr;font-size:.89rem}
+  .pair-result{padding:10px}
+  .pair-lead{font-size:.91rem}
+}
+@media(max-width:365px){.pair-actions .btn{padding:0 7px;font-size:.8rem}.pair-actions{gap:5px}.pair-assist{font-size:.82rem}}
+@media(max-height:540px) and (min-width:600px){
+  .pair-sheet .sheet-head{padding-top:10px}
+  .pair-sheet .sheet-head h2{font-size:1.35rem}
+  .pair-sheet .sheet-head .kicker{font-size:.9rem}
+  .pair-sheet .sheet-body{grid-template-columns:1.2fr 1fr;gap:8px 16px;padding:7px 16px 14px;font-size:.9rem;align-items:center}
+  .pair-sheet .pair-board{grid-column:1;grid-row:1 / span 5;align-self:center}
+  .pair-sheet .pair-cover,.pair-sheet .pair-cover+.pair-actions{grid-column:1 / -1}
+  .pair-cover{padding:8px}
+  .pair-cover .ico{display:none}
+  .pair-palette{gap:4px}
+  .pair-palette button{flex-direction:column;font-size:.8rem;gap:3px;padding:2px;min-height:49px}
+  .pair-palette i{width:24px;height:19px}
+  .pair-actions{gap:5px}
+  .pair-actions .btn{padding:0 8px;min-height:39px;font-size:.8rem}
+  .pair-words{grid-template-columns:1fr;font-size:.85rem}
+  .pair-result{padding:8px}
+}
+
 /* 모네의 고양이 */
 .cat-button{position:absolute;bottom:4%;left:50%;width:min(49%,218px);border:0;background:none;padding:0;transform:translateX(-50%);border-radius:45%;touch-action:manipulation;filter:drop-shadow(0 5px 4px #1f161839)}
 .cat-scene .cat-button{touch-action:none}
@@ -1147,6 +1219,11 @@ const POND_BLOOM = {
   gold: ['노랑', '#aa492e', '#f69822', '#ffda5b', '#fffad4'],
   lilac: ['보라', '#51207c', '#9753e0', '#ce9fff', '#f7e5ff'],
 };
+function bloomChoices() {
+  if (!S.pair?.solved) return POND_BLOOM;
+  const colors = S.pair.reward.map(id => PAIR_PAINTS[id][2]);
+  return { ...POND_BLOOM, quartet:['네 빛', ...colors] };
+}
 const BRUSH_NOTES = {
   orange: '연필선 너머로 노을이 번졌다.',
   violet: '다리 위로 등꽃이 늘어지고 수련 아래 보랏빛 그림자가 졌다.',
@@ -1224,7 +1301,7 @@ function pondCanvas(shards, art = newArtwork(), width = 1200) {
   canvas.setAttribute(
     'aria-label',
     shards.length === 6
-      ? [POND_LIGHT[art.time][0], POND_WEATHER[art.weather], POND_BLOOM[art.bloom][0] + ' 수련이 핀 연못'].join(' · ')
+      ? [POND_LIGHT[art.time][0], POND_WEATHER[art.weather], bloomChoices()[art.bloom][0] + ' 수련이 핀 연못'].join(' · ')
       : '다리와 수련이 있는 연못 스케치, 빛 조각 ' + shards.length + '개'
   );
   const k = width / 1200;
@@ -1473,8 +1550,9 @@ function pondCanvas(shards, art = newArtwork(), width = 1200) {
     c.restore();
     mark(x - r * 0.28, y - r * 0.28, r * 0.69, 1.8, gold ? light : graphite, 0.73, -0.06);
   }
-  const petals = POND_BLOOM[art.bloom];
+  let blossom = 0;
   for (const [x, y, s] of flowers.sort((a, b) => a[1] - b[1])) {
+    const petals = art.bloom === 'quartet' ? PAIR_PAINTS[S.pair.reward[blossom++ % 4]] : POND_BLOOM[art.bloom];
     for (let i = 0; i < 39; i++) {
       const col = petals[1 + (i % 4)];
       mark(x + rand(-24, 24) * s, y + rand(8, 67) * s, rand(3, 25) * s, rand(1, 6) * s, red ? col : graphite, red ? 0.41 : 0.09);
@@ -1627,9 +1705,11 @@ function updateDiscovery() {
   if (S.solved.kitchen) ['flower', 'water', 'studio'].forEach(r => S.discovered[r] = true);
 }
 
+const PAIR_TITLE = '두 화가의 팔레트';
 const OBJ = {
   entrance: [
     { id: 'letter', name: '모네의 편지', ts: '겉봉에 “빛을 찾으러 온 젊은 화가에게”', icon: 'letter', open: openLetter },
+    { id: 'pair', name: PAIR_TITLE, ts: '둘이서 색을 설명하거나 혼자 기억해 보기', icon: 'palette', open: openPair, state: () => S.pair?.solved ? ['done','네 빛 발견'] : S.pair && ['item','도전 중'] },
     { id: 'sunrise', name: '항구 그림', ts: '안개 속에 뜬 주황색 해', icon: 'frame', open: openSunrise },
     { id: 'news', name: '신문 조각', ts: '1874년 4월 25일 자 『르 샤리바리』', icon: 'news', open: openNews },
     { id: 'glasses', name: '회색 안경', ts: '탁자 위에 놓인 동그란 안경', icon: 'glasses', open: openGlasses, state: () => S.items.glasses && ['item', '가방에 있음'] },
@@ -1677,6 +1757,303 @@ const OBJ = {
     { id: 'skylight', name: '유리 지붕', ts: '높은 천장에서 빛이 쏟아진다', icon: 'studio', open: openSkylight },
   ],
 };
+
+/* 두 화가의 팔레트 · 물감의 음영, 기본색, 밝은 면, 하이라이트, 관찰자의 색 표현 */
+const PAIR_PAINTS = {
+  sky:    ['하늘색', '#216d9d', '#50c6fa', '#a8e7ff', '#ebffff', '아주 밝고 맑은 파랑'],
+  iris:   ['붓꽃색', '#3f3489', '#7764e9', '#b1a2ff', '#e9e3ff', '보라 기운이 감도는 파랑'],
+  navy:   ['남색', '#142750', '#24499d', '#5976c1', '#c1d4ff', '밤하늘처럼 짙은 파랑'],
+  jade:   ['청록색', '#10525a', '#1dba9b', '#7ee3cc', '#c9fff2', '초록과 파랑이 섞인 색'],
+  rose:   ['장미색', '#952150', '#e74289', '#ff98c5', '#ffe1ed', '보라 기운이 도는 진한 분홍'],
+  coral:  ['다홍색', '#a53320', '#fa563b', '#ff9781', '#ffe3ce', '주황 기운이 도는 빨강'],
+  amber:  ['귤색', '#ab4a15', '#ff9427', '#ffc462', '#ffebbc', '잘 익은 귤처럼 짙은 주황'],
+  lemon:  ['레몬색', '#a78b18', '#f8e543', '#fff488', '#fffbd6', '햇살처럼 환한 노랑']
+};
+const PAIR_FLOWERS = [[151,382], [422,238], [696,389], [967,229]];
+const PAIR_SECONDS = 12;
+
+function newPairColors(previous) {
+  // 푸른 계열 두 가지를 포함해 명도와 색상의 차이를 말로 구분하게 한다.
+  const draw = pool => pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+  const cool = ['sky', 'iris', 'navy', 'jade'], warm = ['rose', 'coral', 'amber', 'lemon'];
+  const pool = [draw(cool), draw(cool), draw(warm), draw(warm)];
+  const result = PAIR_FLOWERS.map(() => draw(pool));
+  if (previous && result.every((value, i) => value === previous[i])) result.reverse();
+  return result;
+}
+
+// 같은 수면에 꽃잎만 바꿔 그린다. 관찰자와 화가에게 같은 구도를 보여 준다.
+let pairWater;
+function paintPairWater() {
+  const canvas = mk(1120, 560), c = canvas.getContext('2d');
+  const { wash, mark, haze, stroke, oval } = landscapeBrushes(c);
+  const R = rng(2704), rand = (a,b) => a + R() * (b-a);
+  const water = ['#213d58','#376678','#7198aa','#9fbfc5','#537fa5','#857ea0','#b8aec3'];
+  const greens = ['#183f43','#285e5b','#5c8665','#8ea469','#c7c879'];
+  wash(0, 0, 1120, 560, ['#7ba3a4','#507795','#243c61']);
+  haze(535, 99, 453, 590, '#ffe7b9', .87);
+  for (let i = 0; i < 900; i++) {
+    const x = R()*1120, y = R()*560;
+    stroke(x, y, x+rand(-19,19), y+rand(30,138), pick(R, water), rand(3,29), .14, rand(-17,17));
+  }
+  for (let i = 0; i < 4500; i++) {
+    const x = R()*1120, y = R()*560;
+    const glint = Math.abs(x - 528) < R() * 260;
+    mark(x, y, rand(6,74), rand(2,10), glint ? pick(R,['#ffe9ba','#fff4cc','#f6c38b']) : pick(R,water), rand(.09,.58), rand(-.12,.12));
+  }
+  function pad(x, y, r) {
+    c.save();
+    c.translate(x,y);
+    c.rotate(rand(-.22,.22));
+    c.scale(1,.36);
+    oval(0,10,r+3,r,'#142848',.54);
+    c.beginPath();
+    const a = R()*TAU;
+    c.moveTo(0,0);
+    c.arc(0,0,r,a,a+TAU-.29);
+    c.closePath();
+    c.fillStyle = pick(R,greens.slice(1,4));
+    c.globalAlpha = 1;
+    c.fill();
+    c.clip();
+    for (let j = 0; j < 36; j++) {
+      const v = rand(-r,r);
+      mark(rand(-r,r),v,r*rand(.22,.93),r*rand(.1,.4),pick(R, v < 0 ? greens.slice(2) : greens.slice(0,3)),.61,rand(-.55,.55));
+    }
+    mark(0,-r*.7,1.55*r,r*.09,'#e6edb7',.9);
+    c.restore();
+  }
+  for (let i=0; i<64; i++) {
+    const [cx,cy] = pick(R, [[45,100],[244,240],[780,70],[1090,454],[346,555]]);
+    pad(cx+rand(-165,165), cy+rand(-102,102), rand(23,77));
+  }
+  for (let i=0; i<86; i++) {
+    const x = R()<.5 ? rand(-25,340) : rand(785,1140);
+    const height = rand(35,190)*Math.abs(x-557)/560;
+    const purple = i % 4 === 0;
+    const tilt = rand(-31,12);
+    stroke(x,0,x+tilt,height,greens[0],2,.65,-6);
+    for (let y=0; y<height; y+=5) {
+      const u = x + tilt*y/height + rand(-8,8);
+      stroke(u,y,u+rand(-13,6),y+rand(8,22),pick(R,purple ? ['#534991','#9581c1','#ddbbe6'] : greens),rand(3,9),.83,2);
+    }
+  }
+  for (const [x,y] of PAIR_FLOWERS) {
+    oval(x,y+16,134,36,'#d2edf0',.47,2);
+    pad(x-54,y-3,90);
+    pad(x+42,y+13,94);
+    oval(x,y,97,24,'#152938',.47);
+  }
+  return canvas;
+}
+
+function drawPair(canvas, colors) {
+  const c = canvas.getContext('2d');
+  c.drawImage(pairWater ||= paintPairWater(), 0, 0);
+  const { mark, stroke } = landscapeBrushes(c);
+  const R = rng(118);
+  PAIR_FLOWERS.forEach(([x,y], i) => {
+    const tones = PAIR_PAINTS[colors[i]] || ['', '#768187', '#d4d9ce', '#faf3df', '#fffff2'];
+    c.save();
+    c.translate(x,y);
+    for (let n=0; n<46; n++) {
+      mark((R()-.5)*129,44+R()*58,10+R()*42,1+R()*7,tones[1+n%4],.46,(R()-.5)*.16);
+    }
+    for (let row=0; row<3; row++) {
+      for (let j=-4; j<=4; j++) {
+        const len = (122 - row*29) * (.9+R()*.15);
+        c.save();
+        c.translate(j*2, row*6);
+        c.rotate(j*.326+(R()-.5)*.16);
+        const g = c.createLinearGradient(0, 4, 0, -len);
+        g.addColorStop(0, tones[1]);
+        g.addColorStop(.55, tones[2]);
+        g.addColorStop(1, tones[3]);
+        c.beginPath();
+        c.moveTo(0,3);
+        c.bezierCurveTo(-28,-len*.31,-19,-len*.73,0,-len);
+        c.bezierCurveTo(18,-len*.64,31,-len*.22,0,3);
+        c.globalAlpha = 1;
+        c.fillStyle = g;
+        c.fill();
+        c.strokeStyle = tones[1];
+        c.lineWidth = 2;
+        c.stroke();
+        stroke(5,-7,0,-len+6,tones[4],4,.9,13);
+        stroke(-3,-3,-1,-len*.8,tones[2],6,.7,-9);
+        c.restore();
+      }
+    }
+    for (let n=0; n<44; n++) mark((R()-.5)*51,6-R()*21,4+R()*9,7,n%2 ? '#ffb423' : '#fff294',1);
+    c.restore();
+  });
+}
+
+const pairAction = (text, onclick, primary = false) => h('button', { class: primary ? 'btn primary' : 'btn', onclick }, text);
+const pairActions = (...buttons) => h('div', { class:'pair-actions' }, buttons);
+function pairSheet(step, build) {
+  openSheet(PAIR_TITLE, 'La palette à deux  ·  ' + step, build, 'pair-sheet');
+}
+function pairBoard(colors, place, matches) {
+  const canvas = mk(1120,560);
+  const board = h('div', { class:'pair-board' }, canvas);
+  drawPair(canvas, colors);
+  PAIR_FLOWERS.forEach(([x,y], i) => {
+    const hit = matches?.[i];
+    const painted = PAIR_PAINTS[colors[i]];
+    const badge = h('span', null, i+1, matches && (hit ? ' ✓' : ' ×'));
+    const name = (i+1) + '번 수련 · ' + (painted ? painted[place ? 0 : 5] : '색칠 전') +
+      (matches ? hit ? ' · 일치' : ' · 다시 살펴보기' : '');
+    const attrs = {
+      class:'pair-patch' + (matches ? hit ? ' hit' : ' miss' : ''),
+      style:{left:x/11.2+'%', top:y/5.6+'%'}, 'aria-label':name
+    };
+    board.append(place
+      ? h('button', {...attrs, 'data-patch':i, onclick:() => place(i)}, badge)
+      : h('div', {...attrs, role:'img'}, badge));
+  });
+  return board;
+}
+function pairIntro(mode = 'duo', repeat = false) {
+  pairSheet('준비', body => {
+    const detail = h('p', { class:'pair-lead', 'aria-live':'polite' });
+    const choice = h('div', {class:'pair-mode', role:'group', 'aria-label':'참여 방법'});
+    function select(value) {
+      mode = value;
+      [...choice.children].forEach(x => x.setAttribute('aria-pressed', String(x.dataset.mode === mode)));
+      detail.textContent = mode === 'duo'
+        ? '관찰자만 12초 동안 그림을 봅니다. 화가는 잠시 눈을 돌렸다가 친구의 설명을 듣고 네 송이에 색을 입혀 주세요.'
+        : '12초 동안 네 송이의 번호와 꽃잎 색을 기억하세요. 그림이 가려지면 기억을 떠올려 직접 칠해 보세요.';
+    }
+    for (const [key, text] of [['duo','둘이서'], ['solo','혼자서']]) {
+      choice.append(h('button', {'data-mode':key, onclick:() => select(key)}, text));
+    }
+    select(mode);
+    const assist = h('input',{ type:'checkbox', checked:S.pair?.words });
+    const view = () => {
+      const prior = S.pair;
+      S.pair = {
+        mode, words:assist.checked, phase:'covered', solved:!!prior?.solved, reward:prior?.reward,
+        target:repeat ? prior.target : newPairColors(prior?.target),
+        placed:repeat ? prior.placed : [null,null,null,null]
+      };
+      save();
+      revealPair();
+    };
+    body.append(pairBoard([null,null,null,null]), choice, detail,
+      h('label', {class:'pair-assist'}, assist, '그림을 볼 때 색 설명도 함께 표시'),
+      pairActions(repeat && pairAction('돌아가기', openPair), pairAction('그림 보기', view, true)));
+  });
+}
+
+// 관찰 중에도 저장된 화면은 가림막이다. 창을 닫거나 탭을 전환해도 원본이 다시 나타나지 않는다.
+let pairVisible = false;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && pairVisible) passPair();
+});
+function revealPair() {
+  const p = S.pair;
+  pairSheet(p.mode === 'duo' ? '관찰자 차례' : '기억하기', body => {
+    pairVisible = true;
+    const bar = h('i'), time = h('strong',{role:'timer'}, PAIR_SECONDS+'초');
+    body.append(h('div',{class:'pair-clock'}, h('span',null,bar),time), pairBoard(p.target));
+    if (p.words) body.append(h('ol',{class:'pair-words'},p.target.map(key => h('li',null,PAIR_PAINTS[key][5]))));
+    body.append(
+      h('p',{class:'pair-lead'}, p.mode === 'duo' ? '몇 번 꽃이 어떤 색인가요? 친구가 떠올릴 수 있게 말해 보세요.' : '왼쪽부터 꽃잎 색을 마음속으로 불러 보세요.'),
+      pairActions(pairAction('그림 가리기', passPair, true)));
+    const end = performance.now() + PAIR_SECONDS*1000;
+    function tick(now) {
+      const left = (end-now)/1000;
+      if (left <= 0) return passPair();
+      bar.style.transform = 'scaleX(' + Math.min(1,left/PAIR_SECONDS) + ')';
+      time.textContent = Math.min(PAIR_SECONDS, Math.ceil(left)) + '초';
+      anim = requestAnimationFrame(tick);
+    }
+    anim = requestAnimationFrame(tick);
+  });
+}
+function passPair() {
+  const p = S.pair, duo = p.mode === 'duo', resume = p.phase === 'paint';
+  pairSheet(duo ? '화가 차례' : '기억한 색 찾기', body => {
+    body.append(h('div', {class:'pair-cover'}, icon('palette'),
+      h('h3', null, resume ? '칠하던 그림이 있어요' : duo ? '화가에게 화면을 건네주세요' : '그림을 가렸어요'),
+      h('p', null, duo ? '화가는 친구에게 꽃의 번호와 색을 물어보세요.' : '시간 제한 없이 네 송이의 색을 채워 보세요.'),
+      duo && h('p',{class:'pair-say'},'“어떤 파랑이야? 하늘처럼 밝아, 아니면 보랏빛이 돌아?”')),
+      pairActions(pairAction('그림 다시 보기', () => pairIntro(p.mode,true)),
+        pairAction(resume ? '이어서 배치하기' : '색 배치 시작', placePair, true)));
+  });
+}
+function placePair() {
+  const p = S.pair;
+  p.phase = 'paint';
+  save();
+  pairSheet(p.mode === 'duo' ? '설명을 듣고 칠하기' : '기억한 대로 칠하기', body => {
+    let selected;
+    const prompt = h('p',{ class:'pair-lead', role:'status' },'물감을 고른 뒤 꽃의 번호를 누르세요.');
+    const palette = h('div',{class:'pair-palette', role:'group', 'aria-label':'물감 여덟 가지'});
+    const compare = pairAction('그림 비교하기', comparePair, true);
+    compare.disabled = p.placed.includes(null);
+    const board = pairBoard(p.placed, i => {
+      if (!selected) {
+        prompt.textContent = '아래에서 물감을 먼저 골라 주세요.';
+        return;
+      }
+      p.placed[i] = selected;
+      save();
+      drawPair(board.firstElementChild, p.placed);
+      const label = (i+1) + '번 수련 · ' + PAIR_PAINTS[selected][0];
+      board.querySelector('[data-patch="' + i + '"]').setAttribute('aria-label',label);
+      compare.disabled = p.placed.includes(null);
+      prompt.textContent = label + '  /  ' + (compare.disabled ? '다음 물감을 고르세요.' : '네 송이를 모두 칠했어요. 그림을 비교해 보세요.');
+    });
+    for (const [key, [label,dark,base,light]] of Object.entries(PAIR_PAINTS)) {
+      const btn = h('button', {
+        'data-pigment':key, 'aria-pressed':'false', title:PAIR_PAINTS[key][5], onclick:() => {
+          selected = key;
+          for (const el of palette.children) el.setAttribute('aria-pressed',String(el===btn));
+          prompt.textContent = label + ' 물감으로 칠할 꽃을 누르세요.';
+        }
+      }, h('i',{style:{'--dark':dark,'--base':base,'--light':light}, 'aria-hidden':'true'}), label);
+      palette.append(btn);
+    }
+    body.append(board, prompt, palette,
+      pairActions(pairAction('그림 다시 보기', () => pairIntro(p.mode,true)),compare));
+  });
+}
+function comparePair() {
+  const p = S.pair;
+  const matches = p.placed.map((value,i) => value === p.target[i]);
+  const correct = matches.filter(Boolean).length, won = correct === matches.length;
+  p.phase = won ? 'done' : 'retry';
+  if (won) {
+    p.solved = true;
+    p.reward = p.target.slice();
+  }
+  save();
+  pairSheet(won ? '네 빛을 찾았어요' : '색 비교하기', body => {
+    const again = () => {
+      p.placed = p.placed.map((color,i) => matches[i] ? color : null);
+      placePair();
+    };
+    const feedback = won
+      ? '마지막 수련 그림에서 꽃잎 색을 ‘네 빛’으로 고르면 지금 맞춘 네 가지 색이 함께 피어납니다.'
+      : (p.mode === 'duo' ? '× 표시가 난 꽃을 다시 설명해 보세요. 처음 고른 색보다 밝았나요? 다른 색이 조금 섞여 보였나요?' : '× 표시가 난 꽃의 색을 다시 떠올려 보세요. 맞힌 꽃은 그대로 남습니다.');
+    body.append(pairBoard(p.placed, null, matches),
+      h('div',{class:'pair-result',role:'status'},
+        h('strong',null, correct+' / 4  ·  '+(won ? '네 송이 모두 완성!' : '꽃잎 색을 다시 살펴봐요')),
+        h('p',null,feedback)));
+    if (won) body.append(h('p',{class:'pair-lead'},p.mode === 'duo' ? '어떤 설명이 가장 잘 통했나요? 역할을 바꿔 한 번 더 해 보세요.' : '어떤 색이 가장 기억에 남았나요?'));
+    body.append(won ? pairActions(pairAction('다른 그림으로 도전', () => pairIntro(p.mode)),pairAction('계속 탐색하기',closeSheet,true))
+          : pairActions(pairAction('그림 다시 보기', () => pairIntro(p.mode,true)),pairAction('다시 도전하기',again,true)));
+  });
+}
+function openPair() {
+  S.seen['entrance.pair'] = true;
+  save();
+  if (!S.pair) return pairIntro();
+  if (S.pair.phase === 'done' || S.pair.phase === 'retry') return comparePair();
+  passPair();
+}
 
 /* 모네의 고양이 · 수첩과 수련 그림에 같은 얼굴을 그린다. 발밑 중앙이 원점이다. */
 function drawCat(c, x, y, size, t = 0, happy = false, step = 0) {
@@ -1931,6 +2308,7 @@ function addItem(id, label) { if (S.items[id]) return; S.items[id] = true; save(
 /* ================= 시트 ================= */
 let anim = null;
 function stopAnims() {
+  pairVisible = false;
   if (anim) { cancelAnimationFrame(anim); anim = null; }
   $('#cat-purr').pause();
 }
@@ -2902,7 +3280,7 @@ function printArtwork(canvas, scene, art) {
   c.fillText(workTitle(art), 66, 1221, 1220);
   c.fillStyle = '#766755';
   c.font = '31px "Gowun Dodum", sans-serif';
-  const desc = [POND_LIGHT[art.time][0], POND_WEATHER[art.weather], POND_BLOOM[art.bloom][0] + ' 수련'].join('  ·  ');
+  const desc = [POND_LIGHT[art.time][0], POND_WEATHER[art.weather], bloomChoices()[art.bloom][0] + ' 수련'].join('  ·  ');
   c.fillText((art.ink.length ? artistName() : '지베르니의 빛') + '    /    ' + desc, 68, 1278, 1270);
   if (art.ink.length) {
     c.translate(1400, 1166);
@@ -2970,7 +3348,9 @@ function openAtelier() {
           const btn = h(
             'button',
             { 'aria-pressed': String(value === art[key]) },
-            key === 'bloom' ? h('i', { style: { background: opt[3] }, 'aria-hidden': 'true' }) : null,
+            key === 'bloom' ? h('i', { style: { background: value === 'quartet'
+              ? 'conic-gradient(' + opt.slice(1).map((color, i) => color + ' ' + i*25 + '% ' + (i+1)*25 + '%').join(',') + ')'
+              : opt[3] }, 'aria-hidden': 'true' }) : null,
             Array.isArray(opt) ? opt[0] : opt
           );
           btn.onclick = () => {
@@ -3017,7 +3397,7 @@ function openAtelier() {
             { class: 'art-options' },
             choices('time', S.flags.watchClue ? '시간대 · 회중시계로 찾은 새벽' : '시간대', POND_LIGHT),
             choices('weather', '날씨', POND_WEATHER),
-            choices('bloom', '수련 꽃잎', POND_BLOOM),
+            choices('bloom', S.pair?.solved ? '수련 꽃잎 · 두 화가의 팔레트로 찾은 네 빛' : '수련 꽃잎', bloomChoices()),
             catEnding() && choices('cat', '여덟 발자국 · 모네의 고양이', { on: '함께 그리기', off: '풍경만 그리기' }),
             h('div', null, h('label', { for: 'art-title' }, '작품 제목'), title),
             signPad(art, () => update()),
@@ -3057,6 +3437,9 @@ function openNotebook(tab = 'notes') {
       } else if (which === 'sketch') {
         pane.append(sketchPage());
       } else if (which === 'notes') {
+        if (S.phase === 'play') pane.append(h('button', {class:'pair-link', onclick:openPair},
+          icon('palette'), h('span', null, h('strong',null,PAIR_TITLE),
+            h('small',null,S.pair?.solved ? '네 빛을 찾았어요 · 다시 도전하기' : '둘이서 설명하기 · 혼자서 기억하기'))));
         if (!S.notes.length) pane.append(h('p', { class: 'muted' }, '아직 적은 것이 없다. 방 안의 물건을 살펴보면 중요한 내용이 자동으로 적힌다.'));
         else pane.append(h('ul', { class: 'notes' }, S.notes.slice().reverse().map(n => h('li', null, h('span', { class: 'where' }, ROOMS[n.room] ? ROOMS[n.room].name : ''), h('span', null, n.text)))));
       } else {
@@ -3563,6 +3946,37 @@ const WALLS = {
   bedroom: { up: [238, 234, 226], low: [204, 194, 216], rail: [246, 242, 236], wain: .9, pattern: 'dots' },
   studio: { up: [236, 232, 222], low: [214, 206, 190], rail: [224, 216, 200], wain: 1.1 },
 };
+// 현관 벽에 걸린 나무 팔레트. 여덟 물감은 퍼즐과 같은 순서로 놓는다.
+function hangPairPalette(p, sp) {
+  const g = onWall(p, sp, 'N', .42, 2.02, .055);
+  g.scale.setScalar(.88);
+  const hook = toon('#7e552d');
+  for (const side of [-1, 1]) CY(g,.006,.006,.225,hook,[side*.084,.262,-.02],{rot:[0,0,side*.86]});
+  SPH(g,.022,hook,[0,.338,-.025]);
+  const wood = new T.Shape();
+  wood.moveTo(.25, .13);
+  wood.bezierCurveTo(.09,.32,-.34,.19,-.36,-.02);
+  wood.bezierCurveTo(-.38,-.21,-.085,-.29,-.02,-.18);
+  wood.bezierCurveTo(.04,-.07,.08,-.095,.19,-.11);
+  wood.bezierCurveTo(.37,-.13,.38,.005,.25,.13);
+  const hole = new T.Path();
+  hole.absellipse(-.118,-.091,.042,.033,0,TAU,false);
+  wood.holes.push(hole);
+  M(g, new T.ExtrudeGeometry(wood, { depth:.03, bevelSegments:2, bevelSize:.006, bevelThickness:.005 }), toon('#b77739'));
+  Object.values(PAIR_PAINTS).forEach((tones,i) => {
+    const a = -.13 + .51*i;
+    const daub = SPH(g,.046,toon(tones[2]),[.274*Math.cos(a)-.014,.155*Math.sin(a),.049],{scale:[1.12,.92,.54]});
+    daub.material.emissive.copy(lin(tones[2])).multiplyScalar(.24);
+    daub.rotation.z = a;
+  });
+  const brush = grp(g,[.06,-.055,.083]);
+  brush.rotation.z = -.73;
+  CY(brush,.015,.008,.58,toon('#3c3426'),[0,-.048,0]);
+  CY(brush,.023,.017,.087,toon('#efc778'),[0,.271,0]);
+  SPH(brush,.024,toon('#503129'),[0,.351,0],{scale:[1,2.4,1]});
+  hotspot(g,'pair');
+}
+
 const SCN = {
   entrance: {
     spec: { key: 'entrance', w: 5, d: 6, h: 3.4, floor: 'tomette', floorRep: 1.4, ceil: '#e8e2d6', trim: '#ece6da', openings: [
@@ -3575,6 +3989,7 @@ const SCN = {
     build(P) {
       const sp = this.spec;
       table(P, [-.55, 0, -2.72], 1.15, .42, .86, '#5a3d2a');
+      hangPairPalette(P, sp);
       hotspot(artFrame(P, 'sunrise', paintSunrise, 1.15, .82, wp(sp, 'N', -.55, 1.85)), 'sunrise');
       const L = grp(P, [-.85, .865, -2.68], .2); B(L, .26, .01, .17, toon('#f1e6cf'), [0, .005, 0]); CY(L, .028, .028, .012, toon('#9c2a22'), [0, .016, 0], { seg: 12 }); hotspot(L, 'letter');
       if (!S.items.glasses) { const gl = grp(P, [-.3, .87, -2.66], -.3), fm = toon('#2b2b2e'); for (const s of [-1, 1]) { M(gl, new T.TorusGeometry(.04, .007, 8, 24), fm, [s * .048, .042, 0]); M(gl, new T.CircleGeometry(.037, 20), basic({ color: lin('#8d9298'), transparent: true, opacity: .75 }), [s * .048, .042, 0], { cast: false }); B(gl, .005, .005, .13, fm, [s * .088, .045, -.065], { ink: false }); } B(gl, .03, .007, .007, fm, [0, .05, 0], { ink: false }); hotspot(gl, 'glasses'); }
@@ -4269,6 +4684,11 @@ function openTeacher() {
           h('li', null, '도입 5분: 「인상, 해돋이」 원작을 화면에 띄우고 “무엇이 보이나요?”만 묻습니다. 정답은 게임 속에서 찾게 합니다.'),
           h('li', null, '전개 35분: 게임 진행. 막히면 상단 ‘힌트’ 버튼(방마다 3단계)을 쓰게 하고, 사용 횟수는 결과 화면에 남습니다.'),
           h('li', null, '정리 10분: 결과 화면의 ‘수업 정리’ 질문으로 3문장 글쓰기. 탈출 기록 화면을 캡처해 제출하게 합니다.'))),
+        h('div', null, h('h3', null, '두 화가의 팔레트로 색 설명하기'), h('ul', null,
+          h('li', null, '현관 벽의 팔레트나 수첩의 ‘관찰 노트’에서 시작합니다. 한 기기로 ‘둘이서’를 고르고 관찰자만 12초 동안 그림을 봅니다. 화가는 그림이 가려진 뒤 친구의 설명을 듣고 물감과 꽃을 차례로 누릅니다.'),
+          h('li', null, '“파랑이라고 했는데, 하늘처럼 밝아? 보랏빛도 돌아?”라고 되물어 보세요. 밝고 어두운 정도인 명도와 색의 기운인 색상을 구분해 설명하고, 어떤 표현이 서로 통했는지 이야기합니다.'),
+          h('li', null, '필요하면 ‘색 설명도 함께 표시’를 켜세요. 네 송이를 맞힌 뒤에는 다른 그림으로 역할을 바꿔 봅니다. 혼자 할 때는 ‘혼자서’를 선택해 기억한 색을 칠합니다.'),
+          h('li', null, '다시 보거나 재도전해도 힌트 횟수가 늘지 않는 선택 활동입니다. 성공하면 탈출 작품의 꽃잎 색에서 ‘네 빛’을 골라 마지막으로 맞힌 네 가지 색을 쓸 수 있습니다.'))),
         h('div', null, h('h3', null, '마법의 시계로 보는 건초더미 연작'), h('ul', null,
           h('li', null, '살롱의 이젤 옆 회중시계를 누릅니다. 한 학생이 아침에서 한낮으로 바늘을 돌리기 전에 다른 학생이 그림자가 어떻게 달라질지 예상해 봅니다.'),
           h('li', null, '“아침과 해 질 녘에는 그림자가 어느 쪽에 있나요? 모네가 이 들판을 다시 그린다면 어떤 물감을 바꿔야 할까요?”'),
