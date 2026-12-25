@@ -261,11 +261,59 @@ body.wearing .paint-css{filter:grayscale(1)}
 
 /* 빛 조각 획득 */
 .reveal{display:grid;justify-items:center;text-align:center;gap:14px;padding-top:8px}
-.orb{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 38% 34%,rgba(255,255,255,.75),var(--c) 42%,rgba(0,0,0,.25) 100%);box-shadow:0 0 60px var(--c),0 0 120px var(--c)}
+.reveal-light{display:flex;gap:18px;align-items:center;text-align:left}
+.orb{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 38% 34%,rgba(255,255,255,.75),var(--c) 42%,rgba(0,0,0,.25) 100%);box-shadow:0 0 32px var(--c)}
 @media (prefers-reduced-motion:no-preference){.orb{animation:bloom 1.1s ease-out}}
 @keyframes bloom{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 .reveal h3{font-family:var(--f-display);font-weight:400;font-size:1.8rem;margin:0}
 .reveal .txt{max-width:56ch;text-align:left}
+
+/* 연못 스케치와 마지막 채색 */
+.sketch-link{display:flex;align-items:center;gap:16px;text-align:left;background:none;border:0;padding:0;font-size:.9rem;line-height:1.55}
+.sketch-link canvas{width:26%;max-width:122px;transform:rotate(-3deg);border:4px solid var(--paper);box-shadow:0 5px 14px #0005}
+.sketch-link strong{display:block;color:var(--rose-hi);font-weight:400;font-size:1rem}
+.sketch-link:hover strong{text-decoration:underline}
+.study{width:100%;margin:0;display:grid;gap:10px;justify-items:center;text-align:center;word-break:keep-all}
+.study-frame{width:100%;position:relative;border:7px solid var(--paper);box-shadow:0 8px 22px #0004}
+.reveal .study-frame{max-width:488px}
+.study-frame canvas,.print{display:block;width:100%;height:auto}
+.study-frame canvas+canvas{position:absolute;inset:0;animation:develop 1.7s ease-in-out both}
+@keyframes develop{0%,15%{opacity:1}100%{opacity:0}}
+.study figcaption{color:var(--rose-hi)}
+.study-steps{display:flex;align-items:center;justify-content:center;gap:12px;font-size:.9rem}
+.study-steps button{min-width:44px}
+.study-steps button:disabled{opacity:.38}
+.sheet.studio-edit{max-width:1060px}
+.studio-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(324px,1fr);align-items:start;gap:24px}
+.studio-view{display:grid;gap:12px;position:sticky;top:10px}
+.studio-view p{font:1.6rem/1.35 var(--f-hand);color:var(--rose-hi);text-align:center;word-break:keep-all}
+.print{box-shadow:0 10px 30px #0005}
+.art-options{display:grid;gap:12px;min-width:0}
+.art-options fieldset{margin:0;padding:0;border:0;min-width:0}
+.art-options legend,.art-options label,.pen-label{font-size:.91rem;color:var(--muted);padding:0 0 4px}
+.choices{display:flex;gap:5px}
+.choices button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:9px;padding:5px 2px;min-height:42px;background:var(--ground);border:1px solid var(--line-2);font-size:.92rem}
+.choices button[aria-pressed=true]{border-color:var(--paper);background:var(--paper);color:var(--paper-ink);font-weight:700}
+.choices i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}
+.art-options input{font:inherit;width:100%;padding:8px 12px;border-radius:8px;background:var(--ground);color:var(--text);border:1px solid var(--line-2)}
+.pen-label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pen-label button{color:var(--rose-hi);background:none;border:none;text-decoration:underline;padding:4px}
+.pen-pad{display:block;width:100%;height:100px;border-radius:8px;background:var(--paper);touch-action:none;cursor:crosshair}
+.art-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.art-actions .primary{flex:1}
+.ending .print{max-width:100%}
+@media(max-width:870px){
+  .studio-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .studio-view{position:static;justify-items:center}
+  .studio-view p{font-size:1.35rem}
+  .studio-view .print{max-width:560px}
+  .art-options{gap:9px}
+}
+@media(max-width:400px){
+  .choices button{font-size:.85rem;gap:3px}
+  .choices i{width:9px;height:9px}
+  .tabs button[role=tab]{padding:0 9px;font-size:.86rem}
+}
 
 /* 수첩 */
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
@@ -355,8 +403,8 @@ body:not(.three) .vignette,body:not(.three) .hud,body:not(.three) .ui3d,body:not
 .t3d .game-title{text-shadow:0 4px 30px rgba(0,0,0,.5)}
 .t3d .start-card{background:rgba(23,43,38,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 @media (max-width:760px){.t3d{background:linear-gradient(0deg,rgba(8,14,12,.95) 0,rgba(8,14,12,.8) 62%,rgba(8,14,12,.1) 100%)}.t3d-in{padding-top:34vh;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
-.end3d{position:absolute;inset:0;overflow-y:auto;padding:30vh max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(10,18,16,0) 0,rgba(10,18,16,.72) 26vh,rgba(10,18,16,.94) 52vh)}
-.end3d .ending{max-width:880px;margin:0 auto}
+.end3d{position:absolute;inset:0;overflow-y:auto;padding:6vh max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(10,18,16,.65),rgba(10,18,16,.94) 52vh)}
+.end3d .ending{max-width:800px;margin:0 auto}
 /* 청사진 평면도 */
 .gl{stroke:#33524a}
 .sheet.bp{background-color:#1d4f88;border-color:#8fb6e2;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px}
@@ -812,6 +860,392 @@ function paintPanorama(ctx, w, hh) {
   }
   rst(ctx);
 }
+/* 수첩의 연못. 채색 여부와 무관하게 같은 자리에 같은 붓질을 놓는다. */
+const POND_LIGHT = {
+  dawn: ['아침', '#8fadd2', '#ffd7c4', '#ffa488', '#80bfb7', '#729bc5', '#4b657d', '#93bd77', '#80769a', '#254a58', '#fff4bc'],
+  noon: ['한낮', '#408dd1', '#a9e3ee', '#fff5ce', '#46bdc3', '#2f88b9', '#28597e', '#aabb52', '#675790', '#164e49', '#fffbc3'],
+  sunset: ['해 질 녘', '#a581ad', '#ffbb83', '#ff8163', '#9794bf', '#605e9a', '#3a456b', '#9fae5e', '#764984', '#1f4850', '#ffe086'],
+  night: ['달밤', '#121f50', '#8e9ad0', '#bbe5fb', '#435e92', '#292b5f', '#16183d', '#558a82', '#594982', '#102a40', '#e1f6fc'],
+};
+const POND_WEATHER = { clear: '맑음', mist: '물안개', rain: '비' };
+const POND_BLOOM = {
+  rose: ['분홍', '#a12654', '#fc6181', '#ffa8b7', '#fff2de'],
+  white: ['흰색', '#666798', '#c4cdea', '#f5f1ff', '#fffdeb'],
+  gold: ['노랑', '#aa492e', '#f69822', '#ffda5b', '#fffad4'],
+  lilac: ['보라', '#51207c', '#9753e0', '#ce9fff', '#f7e5ff'],
+};
+const BRUSH_NOTES = {
+  orange: '연필선 너머로 노을이 번졌다.',
+  violet: '다리 위로 등꽃이 늘어지고 수련 아래 보랏빛 그림자가 졌다.',
+  yellow: '햇살이 잔물결을 따라 금빛으로 반짝인다.',
+  blue: '푸른 물빛에 다리와 하늘이 비친다.',
+  red: '붉은 꽃잎이 수면 위로 고개를 내밀었다.',
+  green: '버드나무 가지와 둥근 수련 잎에 초록빛이 돌았다.',
+};
+function newArtwork() {
+  return { time: 'sunset', weather: 'clear', bloom: 'rose', title: '', ink: [] };
+}
+function pondCanvas(shards, art = newArtwork(), width = 1200) {
+  const canvas = mk(width, width * 0.6),
+    c = canvas.getContext('2d');
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute(
+    'aria-label',
+    shards.length === 6
+      ? [POND_LIGHT[art.time][0], POND_WEATHER[art.weather], POND_BLOOM[art.bloom][0] + ' 수련이 핀 연못'].join(' · ')
+      : '다리와 수련이 있는 연못 스케치, 빛 조각 ' + shards.length + '개'
+  );
+  const k = width / 1200;
+  c.scale(k, k);
+  const has = id => shards.includes(id);
+  const orange = has('orange'),
+    blue = has('blue'),
+    purple = has('violet'),
+    green = has('green'),
+    red = has('red'),
+    gold = has('yellow');
+  const [, sky, glow, sun, water, deep, shadow, leaf, violet, pine, light] = POND_LIGHT[art.time];
+  const night = art.time === 'night',
+    paper = '#f6ebd5',
+    graphite = '#736354';
+  const R = rng(1814),
+    rand = (a, b) => a + R() * (b - a);
+  function wash(x, y, w, height, colors) {
+    const g = c.createLinearGradient(x, y, x, y + height);
+    colors.forEach((col, i) => g.addColorStop(i / (colors.length - 1), col));
+    c.fillStyle = g;
+    c.fillRect(x, y, w, height);
+  }
+  function haze(x, y, rx, ry, col, a) {
+    c.save();
+    c.translate(x, y);
+    c.scale(rx, ry);
+    c.globalAlpha = a;
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0, col);
+    g.addColorStop(1, col + '00');
+    c.fillStyle = g;
+    c.fillRect(-1, -1, 2, 2);
+    c.restore();
+  }
+  // 끝이 갈라지는 붓 자국
+  function mark(x, y, w, h, col, a = 1, tilt = 0) {
+    const dx = w * 0.5,
+      dy = dx * tilt;
+    c.globalAlpha = a;
+    c.fillStyle = col;
+    c.beginPath();
+    c.moveTo(x - dx, y - dy);
+    c.lineTo(x - dx * 0.73, y - dy * 0.73 - h * 0.48);
+    c.lineTo(x + dx * 0.65, y + dy * 0.65 - h * 0.37);
+    c.lineTo(x + dx, y + dy - h * 0.53);
+    c.lineTo(x + dx * 0.83, y + dy * 0.83 + h * 0.3);
+    c.lineTo(x - dx * 0.48, y - dy * 0.48 + h * 0.5);
+    c.lineTo(x - dx * 1.1, y - dy * 1.1 + h * 0.35);
+    c.fill();
+  }
+  function stroke(x, y, u, v, col, width, a = 1, bend = 0) {
+    c.beginPath();
+    c.moveTo(x, y);
+    c.quadraticCurveTo((x + u) / 2 + bend, (y + v) / 2, u, v);
+    c.lineWidth = width;
+    c.strokeStyle = col;
+    c.globalAlpha = a;
+    c.stroke();
+  }
+  function oval(x, y, rx, ry, col, opacity = 1, edge = 0) {
+    c.globalAlpha = opacity;
+    c.beginPath();
+    c.ellipse(x, y, rx, ry, 0, 0, TAU);
+    if (edge) {
+      c.lineWidth = edge;
+      c.strokeStyle = col;
+      c.stroke();
+    } else {
+      c.fillStyle = col;
+      c.fill();
+    }
+  }
+  c.lineCap = 'round';
+  wash(0, 0, 1200, 720, [paper, '#fdf6e2', '#e5d7bb']);
+  const sunY = { dawn: 105, noon: 41, sunset: 94, night: 76 }[art.time];
+  if (orange) {
+    wash(0, 0, 1200, 318, [sky, glow, sun]);
+    haze(441, sunY, 335, 193, light, night ? 0.35 : 0.8);
+  }
+  for (let i = 0; i < 1650; i++) {
+    const x = R() * 1200,
+      y = R() * 290,
+      col = pick(R, [sky, glow, sun, light]);
+    mark(x, y, rand(9, 74), rand(1, 10), orange ? col : graphite, orange ? R() * 0.21 : R() * 0.06, rand(-0.13, 0.05));
+  }
+  oval(442, sunY, 34, 34, orange ? '#fff7ce' : graphite, 0.98, orange ? 0 : 1.6);
+  if (orange) haze(442, sunY, 90, 82, light, 0.65);
+  if (night) {
+    const star = rng(39);
+    for (let i = 0; i < 95; i++) oval(star() * 1200, star() * 171, star() * 1.7, 1, light, 0.8);
+  }
+  // 먼 숲과 양쪽 물가
+  function grove(x, y, w, h, count, colors, colored) {
+    for (let i = 0; i < count; i++) {
+      const t = R() * TAU,
+        r = Math.sqrt(R()),
+        v = r * Math.sin(t);
+      const X = x + w * r * Math.cos(t),
+        Y = y + v * h,
+        col = colors[Math.floor(clamp((0.57 - v * 0.36 + rand(-0.36, 0.36)) * colors.length, 0, colors.length - 1))];
+      const len = rand(6, 28),
+        d = rand(3, 15),
+        slope = rand(-1, 0.6);
+      mark(X, Y, len, colored ? d : 1.1, colored ? col : graphite, colored ? 0.69 : 0.42, slope);
+    }
+    c.globalAlpha = 1;
+  }
+  for (let i = 0; i < 37; i++) {
+    const x = i * 34,
+      height = rand(38, 101) + Math.abs(x - 430) * 0.13;
+    grove(x, 267 - height / 2, 70, height * 0.59, 170, [shadow, deep, water, sky, glow], blue);
+  }
+  if (orange) haze(450, 230, 370, 132, glow, 0.85);
+  const forest = [pine, shadow, night ? '#2f5266' : '#40746a', leaf, night ? '#78a9af' : '#dfd76f'];
+  for (const [x, y, w, h] of [
+    [35, 160, 212, 170],
+    [185, 207, 114, 98],
+    [987, 155, 180, 161],
+    [1130, 151, 170, 178],
+    [735, 210, 103, 68],
+  ]) {
+    for (let j = 0; j < 12; j++) {
+      const X = x + rand(-w * 0.7, w * 0.7),
+        Y = y + rand(-h, h * 0.3);
+      const tip = X + rand(-50, 45),
+        trunk = rand(3, 13);
+      stroke(X, 291, tip, Y, green ? pine : graphite, green ? trunk : 1.4, 0.63, rand(-35, 35));
+    }
+    grove(x, y, w, h, Math.floor((w * h) / 12), forest, green);
+  }
+  // 다리 너머의 먼 물가. 붓 자국은 채색 단계가 바뀌어도 같은 자리에 둔다.
+  const bank = rng(330);
+  for (let i = 0; i < 1400; i++) {
+    const x = 260 + bank() * 640, depth = Math.abs(x - 450) / 450;
+    const y = 283 + Math.sin(x / 45) * 5 + depth * 9 + (bank() - .5) * (16 + depth * 35);
+    const tone = pick(bank, [deep, water, shadow, sky, glow]);
+    mark(x, y, 5 + bank() * 21, blue ? 8 : 1, blue ? tone : graphite, blue ? .44 : .22, bank() - .6);
+  }
+  for (let i = 0; i < 630; i++) {
+    const x = 250 + bank() * 660, y = 292 + bank() * 31;
+    const tone = pick(bank, [glow, deep, sky, water]);
+    mark(x, y, 6 + bank() * 34, blue ? 3 : 1, blue ? tone : graphite, blue ? .42 : .11);
+  }
+  c.globalAlpha = 1;
+  if (orange) haze(443, 288, 260, 100, glow, .74);
+  // 앞뒤 난간과 아치
+  function bridge() {
+    const iron = green ? pine : graphite,
+      patina = green ? (night ? '#48838b' : '#63a48b') : paper;
+    const arch = x => 213 + 0.00044 * (x - 536) ** 2;
+    function rail(offset, thickness, color, opacity = 1) {
+      c.beginPath();
+      c.moveTo(62, arch(62) + offset);
+      c.quadraticCurveTo(536, 114 + offset, 1010, arch(1010) + offset);
+      c.strokeStyle = color;
+      c.lineWidth = thickness;
+      c.globalAlpha = opacity;
+      c.stroke();
+    }
+    for (const dy of [-15, 0]) {
+      for (let x = 80; x <= 1000; x += 92) {
+        const y = arch(x) + dy;
+        stroke(x, y, x, y - 58, iron, green ? 11 : 7);
+        stroke(x - 1, y - 1, x - 1, y - 60, patina, 5);
+        stroke(x - 3, y - 57, x + 4, y - 57, iron, 3);
+      }
+      rail(dy - 50, 10, iron);
+      rail(dy - 51, 6, patina);
+      rail(dy - 54, 1.7, gold ? light : iron, 0.8);
+      rail(dy - 25, 4, iron);
+      rail(dy - 26, 2, patina);
+      rail(dy + 8, 21, iron);
+      rail(dy + 7, 16, patina);
+      rail(dy, 3, gold ? light : iron);
+    }
+    for (let i = 0; i < 860; i++) {
+      const x = rand(62, 1010),
+        col = pick(R, [pine, leaf, shadow, light]);
+      mark(x, arch(x) + rand(1, 16), rand(4, 25), green ? 3 : 1, green ? col : graphite, 0.35, (x - 536) * 0.00088);
+    }
+    for (const x of [198, 246, 803, 855]) {
+      stroke(x, arch(x) + 18, x, 315, iron, 15);
+      stroke(x - 2, arch(x) + 19, x - 2, 315, patina, 10);
+    }
+    c.globalAlpha = 1;
+  }
+  bridge();
+  for (const x of [32, 124, 227, 945, 1070, 1184]) grove(x, 297, 133, 48, 610, forest, green);
+  for (let i = 0; i < 280; i++) {
+    const x = R() < 0.5 ? rand(0, 301) : rand(849, 1200),
+      y = rand(270, 324),
+      col = pick(R, ['#fc7a74', '#fccbb4', '#b93557']);
+    mark(x, y, rand(3, 11), rand(2, 6), red ? col : graphite, red ? 0.85 : 0.13, rand(-1, 0.45));
+  }
+  c.globalAlpha = 1;
+  // 위쪽 풍경을 가느다란 띠로 나누어 수면에 비춘다.
+  const reflection = mk(width, Math.ceil(319 * k));
+  reflection.getContext('2d').drawImage(canvas, 0, 0);
+  wash(0, 319, 1200, 401, blue ? [water, deep, shadow] : [paper, '#fff8e4', '#ecdfc9']);
+  for (let i = 0; i < 319; i += 2) {
+    c.globalAlpha = blue ? 0.53 : 0.13;
+    c.drawImage(reflection, 0, Math.max(0, 317 - i) * k, width, 2 * k, rand(-1, 1) * (3 + i * 0.07), 319 + i, 1200, 2.3);
+  }
+  c.globalAlpha = 1;
+  if (orange) haze(451, 438, 241, 442, glow, blue ? 0.76 : 0.72);
+  for (let i = 0; i < 4700; i++) {
+    const x = R() * 1200,
+      y = rand(319, 727),
+      w = rand(8, 60),
+      col = pick(R, [water, deep, shadow, sky, glow]);
+    mark(x, y, w, blue ? rand(1, 9) : rand(0.4, 1.7), blue ? col : graphite, blue ? R() * 0.53 : R() * 0.21, rand(-0.09, 0.09));
+  }
+  for (let i = 0; i < 680; i++) {
+    const y = rand(326, 720),
+      x = 446 + (R() + R() + R() - 1.5) * (58 + (y - 319) * 0.24);
+    const col = i % 3 === 0 ? sun : light,
+      on = i % 3 === 0 ? orange : gold;
+    mark(x, y, rand(4, 50), rand(1, 6), on ? col : graphite, on ? rand(0.3, 0.96) : R() * 0.09, rand(-0.09, 0.09));
+  }
+  const mist = rng(822);
+  if (art.weather !== 'clear') {
+    c.globalAlpha = art.weather === 'rain' ? 0.37 : 0.15;
+    c.fillStyle = night ? '#202541' : '#688093';
+    c.fillRect(0, 0, 1200, 720);
+    for (let i = 0; i < 25; i++)
+      haze(mist() * 1200, 86 + mist() * 326, 220 + mist() * 390, 33 + mist() * 84, night ? '#adbdd8' : '#fff5ed', art.weather === 'mist' ? 0.36 : 0.09);
+  }
+  // 버드나무와 등꽃
+  for (let i = 0; i < 104; i++) {
+    const x = R() < 0.5 ? rand(-30, 299) : rand(720, 1250),
+      h = rand(0.2, 1) * (x < 400 ? 310 - x * 0.88 : 48 + (x - 720) * 0.61);
+    const vine = i % 3 === 1,
+      on = vine ? purple : green;
+    const bend = rand(-33, 14);
+    stroke(x, 0, x + bend, h, on ? pine : graphite, on ? 2 : 0.8, 0.59, 9);
+    for (let j = 0; j < h; j += 3) {
+      const X = x + ((18 * j) / h) * (1 - j / h) + (bend * j) / h,
+        dx = rand(-13, 13) * (1.2 - (j / h) * 0.7);
+      const col = pick(R, vine ? [violet, '#b997d4', '#edd6f8', deep] : forest);
+      const tip = j + rand(5, 20),
+        thickness = rand(2, 8);
+      stroke(X, j, X + dx, tip, on ? col : graphite, on ? thickness : 0.9, on ? 0.84 : 0.52, rand(-5, 5));
+    }
+  }
+  const groups = [
+    [62, 381, 0.43, 22],
+    [335, 354, 0.28, 9],
+    [705, 377, 0.42, 14],
+    [1101, 391, 0.53, 23],
+    [182, 506, 0.79, 18],
+    [885, 508, 0.82, 23],
+    [53, 686, 1.24, 15],
+    [552, 648, 1.13, 16],
+    [1163, 628, 1.09, 13],
+  ];
+  const pads = [],
+    flowers = [];
+  for (const [x, y, s, n] of groups) {
+    for (let j = 0; j < n; j++) {
+      const t = j * 2.4,
+        r = Math.sqrt(j) * s,
+        X = x + Math.cos(t) * r * 54,
+        Y = y + Math.sin(t) * r * 23;
+      pads.push([X, Y, s * rand(33, 71)]);
+      if (j === 0 || j === 5 || (j === 11 && n > 16)) flowers.push([X, Y, s * (j === 0 ? 1 : 0.69)]);
+    }
+  }
+  for (const [x, y, r] of pads) {
+    oval(x + 6, y + r * 0.21, r * 1.22, r * 0.42, purple ? violet : graphite, purple ? 0.78 : 0.1);
+    for (let i = 0; i < 13; i++) mark(x + rand(-r, r), y + r * rand(0.16, 0.7), r * rand(0.18, 1.13), rand(1, 5), purple ? shadow : graphite, purple ? 0.58 : 0.18);
+  }
+  for (const [x, y, r] of pads.sort((a, b) => a[1] - b[1])) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(rand(-0.14, 0.14));
+    c.scale(1, rand(0.25, 0.45));
+    const a = rand(0.35, 2.9);
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.arc(0, 0, r, a, a + TAU - 0.29);
+    c.closePath();
+    const padColor = pick(R, forest);
+    c.globalAlpha = 1;
+    c.fillStyle = green ? padColor : paper;
+    c.fill();
+    c.strokeStyle = green ? pine : graphite;
+    c.lineWidth = green ? 3 : 2;
+    c.stroke();
+    c.clip();
+    for (let j = 0; j < 31; j++) {
+      const X = rand(-r, r),
+        Y = rand(-r, r),
+        col = pick(R, Y < 0 ? forest.slice(2) : forest.slice(0, 4));
+      mark(X, Y, r * rand(0.24, 1), green ? r * 0.32 : 1.6, green ? col : graphite, green ? 0.63 : 0.39, rand(-0.42, 0.42));
+    }
+    c.restore();
+    mark(x - r * 0.28, y - r * 0.28, r * 0.69, 1.8, gold ? light : graphite, 0.73, -0.06);
+  }
+  const petals = POND_BLOOM[art.bloom];
+  for (const [x, y, s] of flowers.sort((a, b) => a[1] - b[1])) {
+    for (let i = 0; i < 39; i++) {
+      const col = petals[1 + (i % 4)];
+      mark(x + rand(-24, 24) * s, y + rand(8, 67) * s, rand(3, 25) * s, rand(1, 6) * s, red ? col : graphite, red ? 0.41 : 0.09);
+    }
+    c.save();
+    c.translate(x, y);
+    c.scale(s, s);
+    for (let j = 0; j < 18; j++) {
+      const angle = ((j % 9) - 4) * 0.34 + rand(-0.17, 0.17),
+        l = rand(40, 57) * (j > 8 ? 0.68 : 1);
+      c.save();
+      c.rotate(angle);
+      c.beginPath();
+      c.moveTo(0, 4);
+      c.quadraticCurveTo(-19, -l * 0.49, 0, -l);
+      c.quadraticCurveTo(17, -l * 0.6, 0, 4);
+      c.globalAlpha = 1;
+      c.fillStyle = red ? petals[j < 9 ? 2 : 3] : paper;
+      c.fill();
+      c.lineWidth = 1.5;
+      c.strokeStyle = red ? petals[1] : graphite;
+      c.stroke();
+      stroke(0, 0, 0, -l * 0.83, red ? petals[1] : graphite, red ? 6 : 1.2, 0.6, -7);
+      stroke(3, -4, 1, -l + 2, red ? petals[4] : paper, 4, 0.96, 9);
+      c.restore();
+    }
+    for (let j = 0; j < 28; j++) mark(rand(-13, 12), rand(-12, 0), rand(2, 7), 5, gold ? (j % 2 ? '#ffb72b' : '#fff098') : graphite, 0.94);
+    c.restore();
+  }
+  if (art.weather === 'rain') {
+    for (let i = 0; i < 94; i++) {
+      const x = R() * 1200,
+        y = rand(337, 718),
+        r = rand(8, 33);
+      oval(x, y, r, r * 0.23, '#e5f4ff', 0.55, 1.7);
+      oval(x, y, r * 0.7, r * 0.16, '#d1edff', 0.44, 1);
+    }
+    for (let i = 0; i < 860; i++) {
+      const x = R() * 1200,
+        y = R() * 720;
+      stroke(x, y, x - 6, y + rand(11, 32), '#d5efff', rand(0.5, 1.5), rand(0.12, 0.54));
+    }
+  }
+  // 종이의 결
+  for (let i = 0; i < 18000; i++) {
+    c.fillStyle = i % 2 ? '#fff7dc' : '#261936';
+    c.globalAlpha = 0.11;
+    c.fillRect(R() * 1200, R() * 720, rand(0.6, 4), rand(0.6, 1.5));
+  }
+  return canvas;
+}
+
 function paintDiningBanner(ctx, w, hh) {
   const R = rng(131), u = w / 1000;
   ctx.fillStyle = C(236, 198, 70); ctx.fillRect(0, 0, w, hh);
@@ -1003,6 +1437,48 @@ function glassesToggle(onChange) {
 }
 function setWearing(v) { S.wearing = v; document.body.classList.toggle('wearing', v); repaintAll(); save(); if (use3D()) { if (G && G.mode === 'play') renderHUD(); } else if (S.phase !== 'title' && mainEl) { renderMain(); renderSide(); renderTop(); } }
 
+/* ----- 수련 스케치 ----- */
+function sketchPage(reveal = false) {
+  const total = S.shards.length;
+  const frame = h('div', { class: 'study-frame' });
+  const caption = h('figcaption', { 'aria-live': 'polite' });
+  const figure = h('figure', { class: 'study' }, frame, caption);
+  const prev = h('button', { class: 'btn small', 'aria-label': '이전 단계' }, '←');
+  const next = h('button', { class: 'btn small', 'aria-label': '다음 단계' }, '→');
+  const count = h('span');
+  let stage = total;
+  function show(n) {
+    stage = n;
+    const colors = S.shards.slice(0, n);
+    frame.replaceChildren(pondCanvas(colors, undefined, 960));
+    caption.textContent = n ? BRUSH_NOTES[colors[n - 1]] : '폐관 종이 울릴 때까지 그리던 수련 연못이다.';
+    prev.disabled = n === 0;
+    next.disabled = n === total;
+    count.textContent = n ? '빛 조각 ' + n + ' / 6' : '처음 스케치';
+  }
+  show(total);
+  if (reveal && !RM) {
+    const before = pondCanvas(S.shards.slice(0, -1), undefined, 960);
+    before.setAttribute('aria-hidden', 'true');
+    before.addEventListener('animationend', () => before.remove(), { once: true });
+    frame.append(before);
+  } else if (!reveal && total) {
+    prev.onclick = () => show(stage - 1);
+    next.onclick = () => show(stage + 1);
+    figure.append(h('div', { class: 'study-steps' }, prev, count, next));
+  }
+  const hint =
+    total === 6
+      ? '여섯 빛이 모두 모였다. 수련 아틀리에에서 마지막 빛을 고르자.'
+      : total
+        ? '수첩의 ‘내 스케치’에서 처음부터 다시 볼 수 있다.'
+        : '빛 조각을 찾을 때마다 수첩 속 연못에 색이 돌아온다.';
+  if (S.phase !== 'end' && (!total || total === 6 || (reveal && total === 1))) {
+    figure.append(h('p', { class: 'muted small' }, hint));
+  }
+  return figure;
+}
+
 /* ----- 빛 조각 획득 ----- */
 function gainShard(id, room, paras, extra) {
   if (!S.shards.includes(id)) S.shards.push(id);
@@ -1010,9 +1486,9 @@ function gainShard(id, room, paras, extra) {
   const sh = SHARDS[id];
   openSheet('빛 조각을 찾았다', ROOMS[room].name, body => {
     body.append(h('div', { class: 'reveal' },
-      h('div', { class: 'orb', style: { '--c': sh.col } }),
-      h('h3', null, sh.title),
-      h('p', { class: 'muted' }, `빛 조각 ${S.shards.length} / 6`),
+      h('div', { class: 'reveal-light' }, h('div', { class: 'orb', style: { '--c': sh.col } }),
+        h('div', null, h('h3', null, sh.title), h('p', { class: 'muted' }, `빛 조각 ${S.shards.length} / 6`))),
+      sketchPage(true),
       h('div', { class: 'txt' }, paras.map(p => h('p', { style: { marginBottom: '.7em' } }, p))),
       extra || null,
       h('button', { class: 'btn primary', onclick: closeSheet }, '계속 탐색하기')));
@@ -1535,9 +2011,10 @@ function wheelOK(arr) {
   return idx.every((v, i) => (idx[(i + 1) % 6] - v + 6) % 6 === 1) || idx.every((v, i) => (v - idx[(i + 1) % 6] + 6) % 6 === 1);
 }
 function openWheelDoor() {
+  if (S.phase === 'play' && wheelOK(S.wheel)) { openAtelier(); return; }
   openSheet('빛의 문', 'La porte de lumière', b => {
     if (S.solved.studio) { b.append(p_('문은 활짝 열려 있다.'), h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => { closeSheet(); render(); } }, '엔딩 다시 보기'))); return; }
-    let sel = null;
+    let sel = null, spinning = false;
     const m = msgEl();
     const svgWrap = h('div');
     const tray = h('div', { class: 'tray', role: 'group', 'aria-label': '가진 빛 조각' });
@@ -1559,6 +2036,7 @@ function openWheelDoor() {
         btn.addEventListener('click', () => { sel = sel === k ? null : k; draw(); }); tray.append(btn); });
     };
     const clickSlot = i => {
+      if (spinning) return;
       if (sel) { const prev = S.wheel.indexOf(sel); if (prev >= 0) S.wheel[prev] = null; S.wheel[i] = sel; sel = null; }
       else if (S.wheel[i]) S.wheel[i] = null;
       else { setMsg(m, '아래에서 빛 조각을 먼저 고르세요.', 'bad'); return; }
@@ -1568,9 +2046,13 @@ function openWheelDoor() {
       const filled = S.wheel.filter(Boolean).length;
       if (filled < 6) { setMsg(m, S.shards.length < 6 ? `빛 조각 ${S.shards.length} / 6. 아직 찾지 못한 빛이 있다.` : `${filled} / 6 칸을 채웠다.`, ''); return; }
       if (wheelOK(S.wheel)) {
+        spinning = true;
+        S.endTime = S.elapsed; S.endDate = new Date().toISOString().slice(0, 10); save();
         setMsg(m, '고리가 천천히 돌기 시작한다…', 'good');
         const ring = svgWrap.querySelector('#ring'); if (ring) ring.classList.add('spin');
-        setTimeout(finishGame, RM ? 400 : 2300);
+        setTimeout(() => {
+          if (svgWrap.isConnected && !$('#overlay').hidden) openAtelier();
+        }, RM ? 400 : 2300);
       } else {
         const pairs = [0, 1, 2].filter(i => COMP[S.wheel[i]] === S.wheel[i + 3]).length;
         setMsg(m, `고리가 멈칫하더니 다시 풀린다. 마주 보는 보색 쌍 ${pairs} / 3.`, 'bad'); shake(svgWrap);
@@ -1583,9 +2065,231 @@ function openWheelDoor() {
     draw(); evaluate();
   });
 }
+/* ----- 마지막 빛과 서명 ----- */
+const workTitle = art => art.title.trim() || '수련, ' + POND_LIGHT[art.time][0];
+const artistName = () => S.name || '이름 없는 젊은 화가';
+
+// 서명은 화면 크기와 상관없이 360 × 100 좌표계의 획으로 저장한다.
+function drawInk(c, strokes) {
+  c.lineWidth = 2.7;
+  c.lineCap = 'round';
+  c.lineJoin = 'round';
+  c.strokeStyle = '#34313c';
+  for (const line of strokes) {
+    c.beginPath();
+    c.moveTo(line[0], line[1]);
+    if (line.length === 2) c.lineTo(line[0] + 0.1, line[1]);
+    for (let i = 2; i < line.length; i += 2) c.lineTo(line[i], line[i + 1]);
+    c.stroke();
+  }
+}
+function signPad(art, onChange) {
+  const pad = mk(720, 200),
+    c = pad.getContext('2d');
+  pad.className = 'pen-pad';
+  pad.setAttribute('aria-label', '손가락이나 마우스로 서명하기');
+  c.scale(2, 2);
+  let pen = null;
+  function refresh() {
+    c.clearRect(0, 0, 360, 100);
+    if (art.ink.length) drawInk(c, art.ink);
+    else {
+      c.fillStyle = '#776b5d';
+      c.textAlign = 'center';
+      c.font = '18px "Gowun Dodum", sans-serif';
+      c.fillText('여기에 직접 서명해 보세요', 180, 56);
+    }
+  }
+  function point(e) {
+    if (e.pointerId !== pen) return;
+    const r = pad.getBoundingClientRect(),
+      line = art.ink[art.ink.length - 1];
+    const x = Math.round(clamp(((e.clientX - r.left) / r.width) * 360, 0, 360));
+    const y = Math.round(clamp(((e.clientY - r.top) / r.height) * 100, 0, 100));
+    if (line.length >= 2048 || (line[line.length - 2] === x && line[line.length - 1] === y)) return;
+    line.push(x, y);
+    refresh();
+  }
+  pad.onpointerdown = e => {
+    if (pen !== null || e.button !== 0) return;
+    if (art.ink.length >= 100) {
+      toast('서명란이 가득 찼습니다. 지우고 다시 써 주세요.');
+      return;
+    }
+    pen = e.pointerId;
+    pad.setPointerCapture(pen);
+    art.ink.push([]);
+    point(e);
+  };
+  pad.onpointermove = point;
+  pad.onlostpointercapture = e => {
+    if (e.pointerId === pen) {
+      pen = null;
+      onChange();
+    }
+  };
+  const erase = h(
+    'button',
+    {
+      onclick: () => {
+        pen = null;
+        art.ink = [];
+        refresh();
+        onChange();
+      },
+    },
+    '서명 지우기'
+  );
+  refresh();
+  return h('div', null, h('div', { class: 'pen-label' }, '서명 · 비워 두면 이름으로 서명해요', erase), pad);
+}
+
+function printArtwork(canvas, scene, art) {
+  const c = canvas.getContext('2d'),
+    scale = canvas.width / 1920;
+  c.save();
+  c.scale(scale, scale);
+  c.fillStyle = '#faf2e2';
+  c.fillRect(0, 0, 1920, 1320);
+  c.drawImage(scene, 60, 60, 1800, 1080);
+  c.fillStyle = '#253d39';
+  c.font = '56px "Song Myung", serif';
+  c.fillText(workTitle(art), 66, 1221, 1220);
+  c.fillStyle = '#766755';
+  c.font = '31px "Gowun Dodum", sans-serif';
+  const desc = [POND_LIGHT[art.time][0], POND_WEATHER[art.weather], POND_BLOOM[art.bloom][0] + ' 수련'].join('  ·  ');
+  c.fillText((art.ink.length ? artistName() : '지베르니의 빛') + '    /    ' + desc, 68, 1278, 1270);
+  if (art.ink.length) {
+    c.translate(1400, 1166);
+    c.scale(1.25, 1.25);
+    drawInk(c, art.ink);
+  } else {
+    c.textAlign = 'right';
+    c.fillStyle = '#353342';
+    c.font = '68px "Nanum Pen Script", cursive';
+    c.fillText(artistName(), 1846, 1253, 482);
+  }
+  c.restore();
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', workTitle(art) + ' · ' + artistName() + ' · ' + desc);
+}
+function artworkPrint(art, fullSize = false) {
+  const canvas = mk(fullSize ? 1920 : 1280, fullSize ? 1320 : 880);
+  canvas.className = 'print';
+  printArtwork(canvas, pondCanvas(WHEEL, art, fullSize ? 1800 : 1200), art);
+  return canvas;
+}
+function downloadArtwork(art) {
+  const file = (workTitle(art) + ' - ' + artistName()).replace(/[\\/:*?"<>|]/g, '_') + '.png';
+  const image = artworkPrint(art, true);
+  image.toBlob(blob => {
+    if (!blob) {
+      toast('그림을 저장하지 못했습니다. 다시 시도해 주세요.');
+      return;
+    }
+    const url = URL.createObjectURL(blob);
+    const link = h('a', { download: file, href: url });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }, 'image/png');
+}
+function openAtelier() {
+  const editing = S.phase === 'end';
+  if (!editing && S.endTime == null) {
+    S.endTime = S.elapsed;
+    S.endDate = new Date().toISOString().slice(0, 10);
+  }
+  // 탈출 전에는 작업 중에도 저장한다. 완성작을 다시 열면 적용 전까지 원본을 둔다.
+  const art = editing ? JSON.parse(JSON.stringify(S.artwork || newArtwork())) : (S.artwork ||= newArtwork());
+  openSheet(
+    '내 수련 완성하기',
+    'Les Nymphéas',
+    body => {
+      const preview = mk(1280, 880);
+      preview.className = 'print';
+      const title = h('input', { id: 'art-title', maxlength: 30, value: art.title });
+      let scene;
+      function update(repaint = false) {
+        if (repaint) scene = pondCanvas(WHEEL, art);
+        title.placeholder = '수련, ' + POND_LIGHT[art.time][0];
+        printArtwork(preview, scene, art);
+        if (!editing) save();
+      }
+      function choices(key, label, options) {
+        const group = h('div', { class: 'choices' });
+        for (const [value, opt] of Object.entries(options)) {
+          const btn = h(
+            'button',
+            { 'aria-pressed': String(value === art[key]) },
+            key === 'bloom' ? h('i', { style: { background: opt[3] }, 'aria-hidden': 'true' }) : null,
+            Array.isArray(opt) ? opt[0] : opt
+          );
+          btn.onclick = () => {
+            if (art[key] === value) return;
+            art[key] = value;
+            for (const child of group.children) child.setAttribute('aria-pressed', String(child === btn));
+            update(true);
+          };
+          group.append(btn);
+        }
+        return h('fieldset', null, h('legend', null, label), group);
+      }
+      title.oninput = () => {
+        art.title = title.value;
+        update();
+      };
+      const done = h(
+        'button',
+        {
+          class: 'btn primary',
+          onclick: () => {
+            done.disabled = true;
+            S.artwork = art;
+            save();
+            if (editing) {
+              closeSheet();
+              if (use3D()) {
+                mainEl.replaceChildren();
+                renderEnding();
+              }
+            } else finishGame();
+          },
+        },
+        editing ? '작품에 반영하기' : '완성하고 빛의 문 열기'
+      );
+      update(true);
+      body.append(
+        h(
+          'div',
+          { class: 'studio-grid' },
+          h('div', { class: 'studio-view' }, preview, h('p', null, '“젊은 화가여, 자네는 어떤 빛을 기억하고 싶은가?”')),
+          h(
+            'div',
+            { class: 'art-options' },
+            choices('time', '시간대', POND_LIGHT),
+            choices('weather', '날씨', POND_WEATHER),
+            choices('bloom', '수련 꽃잎', POND_BLOOM),
+            h('div', null, h('label', { for: 'art-title' }, '작품 제목'), title),
+            signPad(art, () => update()),
+            h('div', { class: 'art-actions' }, done),
+            h(
+              'p',
+              { class: 'muted small' },
+              editing ? '닫으면 수정한 내용은 반영되지 않습니다.' : '탈출 시계가 멈췄습니다. 완성한 그림은 다음 화면에서 저장하거나 다시 그릴 수 있습니다.'
+            )
+          )
+        )
+      );
+    },
+    'studio-edit'
+  );
+}
+
 function finishGame() {
   if (use3D()) return finishGame3D();
-  S.solved.studio = true; S.phase = 'end'; S.endTime = S.elapsed; S.endDate = new Date().toISOString().slice(0, 10); addCard('orangerie'); save();
+  S.solved.studio = true; S.phase = 'end'; addCard('orangerie'); save();
   closeSheet(); window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
 }
 
@@ -1598,7 +2302,9 @@ function openNotebook(tab = 'notes') {
     const show = which => {
       tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x.dataset.t === which));
       pane.innerHTML = '';
-      if (which === 'notes') {
+      if (which === 'sketch') {
+        pane.append(sketchPage());
+      } else if (which === 'notes') {
         if (!S.notes.length) pane.append(h('p', { class: 'muted' }, '아직 적은 것이 없다. 방 안의 물건을 살펴보면 중요한 내용이 자동으로 적힌다.'));
         else pane.append(h('ul', { class: 'notes' }, S.notes.slice().reverse().map(n => h('li', null, h('span', { class: 'where' }, ROOMS[n.room] ? ROOMS[n.room].name : ''), h('span', null, n.text)))));
       } else {
@@ -1612,7 +2318,7 @@ function openNotebook(tab = 'notes') {
         })));
       }
     };
-    [['notes', '관찰 노트'], ['cards', '작품 도감']].forEach(([k, l]) => { const btn = h('button', { role: 'tab', 'data-t': k }, l); btn.addEventListener('click', () => show(k)); tabs.append(btn); });
+    [['notes', '관찰 노트'], ['cards', '작품 도감'], ['sketch', '내 스케치']].forEach(([k, l]) => { const btn = h('button', { role: 'tab', 'data-t': k }, l); btn.addEventListener('click', () => show(k)); tabs.append(btn); });
     b.append(tabs, pane); show(tab);
   });
 }
@@ -2465,11 +3171,11 @@ function title3D() {
   ui.append(h('div', { class: 't3d' }, h('div', { class: 't3d-in' }, parts.head, parts.card)));
 }
 function finishGame3D() {
-  S.solved.studio = true; save(); closeSheet(); G.busy = true;
+  S.solved.studio = true; closeSheet(); G.busy = true; $('#hud').hidden = true;
   setTimeout(() => {
     const L = G.hots.find(x => x.userData.hot.id === 'door'), tp = L ? L.getWorldPosition(new T.Vector3()) : new T.Vector3(6.5, 0, 0); tp.y = 1.7;
     camTo(tp.clone().add(new T.Vector3(-.6, 0, 0)), -PI / 2, .05, 2600);
-    fadeTo(1, 2400, () => { S.phase = 'end'; S.endTime = S.elapsed; S.endDate = new Date().toISOString().slice(0, 10); addCard('orangerie'); save(); G.busy = false; render(); fadeTo(0, 1200, null, true); }, true);
+    fadeTo(1, 2400, () => { S.phase = 'end'; addCard('orangerie'); save(); G.busy = false; render(); fadeTo(0, 1200, null, true); }, true);
   }, 700);
 }
 
@@ -2556,10 +3262,15 @@ function resetButton() {
 }
 function renderEnding() {
   const cv = paint(panoFn, 1500, 500, { cls: '', label: '끝없이 이어지는 수련 연못' });
-  const name = S.name || '이름 없는 젊은 화가';
+  const name = artistName(), art = S.artwork || newArtwork();
   mainEl.append(h('section', { class: 'ending' },
-    h('div', { class: 'pano' }, cv),
     h('div', null, h('div', { class: 'muted', style: { fontFamily: 'var(--f-latin)', fontStyle: 'italic', fontSize: '1.15rem', color: 'var(--rose)' } }, 'Les Nymphéas'), h('h1', null, '빛의 문이 열렸다')),
+    artworkPrint(art),
+    h('div', { class: 'art-actions' },
+      h('button', { class: 'btn primary', onclick: () => downloadArtwork(art) }, '작품 저장 · PNG'),
+      h('button', { class: 'btn', onclick: openAtelier }, '다시 꾸미기')),
+    h('p', null, '폐관 종소리에 덮어 두었던 수첩을 펼쳤다. 여섯 빛이 깃든 나만의 연못이 한 페이지를 가득 채우고 있다.'),
+    h('div', { class: 'pano' }, cv),
     h('div', { class: 'epi' },
       p_('여섯 빛이 고리를 따라 돌자 문이 소리 없이 열린다. 문 너머로 수평선도 하늘도 없이 수련과 물빛만 끝없이 이어진다.'),
       p_('1918년 11월 12일, 제1차 세계대전 휴전 다음 날. 모네는 친구이자 총리였던 조르주 클레망소에게 편지를 보내, 수련 그림을 평화의 기념비로 나라에 바치겠다고 했다.'),
@@ -2583,16 +3294,18 @@ function titleParts() {
   const start = h('button', { class: 'btn primary' }, '모네의 집에 들어가기');
   start.addEventListener('click', () => { const n = inp.value.trim(), cl = S.classic; S = fresh(); S.name = n; S.classic = cl; S.phase = 'play'; KCACHE = null; save(); if (use3D()) fadeTo(1, 300, () => { render(); fadeTo(0, 700); }); else { render(); window.scrollTo(0, 0); } });
   const cont = inProgress ? h('button', { class: 'btn' }, `이어서 하기 · ${saved.name || '이름 없음'} · ${fmt(saved.elapsed)}`) : null;
-  cont && cont.addEventListener('click', () => { const cl = S.classic; S = saved; S.classic = cl; render(); window.scrollTo(0, 0); });
+  cont && cont.addEventListener('click', () => { const cl = S.classic; S = saved; S.classic = cl; render(); window.scrollTo(0, 0); resumeArtwork(); });
   const head = h('div', null,
     h('h1', { class: 'game-title' }, '지베르니의 빛', h('span', { class: 'fr' }, 'La lumière de Giverny · 모네의 집 방탈출')),
     h('div', { class: 'story' },
       p_('미술반 체험학습으로 프랑스 지베르니의 ‘모네의 집’을 찾았다. 수련 연못 앞에서 스케치에 빠져 있던 사이, 폐관을 알리는 종이 울렸다.'),
       p_('서둘러 돌아왔지만 문은 모두 잠겨 있다. 현관 탁자 위에 처음 보는 봉투 하나. 겉봉에는 단정한 글씨로 이렇게 적혀 있다.'),
-      h('p', { style: { fontFamily: 'var(--f-hand)', fontSize: '1.7rem', color: 'var(--rose)', lineHeight: '1.3' } }, '“빛을 찾으러 온 젊은 화가에게.”')),
+      h('p', { style: { fontFamily: 'var(--f-hand)', fontSize: '1.7rem', color: 'var(--rose)', lineHeight: '1.3' } }, '“빛을 찾으러 온 젊은 화가에게.”'),
+      h('button', { class: 'sketch-link', onclick: () => openSheet('미완성 스케치', 'Le carnet', b => b.append(sketchPage())) },
+        pondCanvas([], undefined, 300), h('span', null, h('strong', null, '미완성 스케치 펼치기 ↗'), '여섯 빛을 찾아 이 연못을 완성해 보세요.'))),
     h('div', { class: 'facts-line' }, h('span', null, h('b', null, '40분'), ' 안팎'), h('span', null, '방 ', h('b', null, '8'), '개'), h('span', null, '빛 조각 ', h('b', null, '6'), '개'), h('span', null, '만날 작품 ', h('b', null, '9'), '점'), h('span', null, '방마다 힌트 ', h('b', null, '3'), '단계')));
   const card = h('div', { class: 'start-card' },
-    h('label', { for: 'player-name' }, '이름 또는 모둠 이름 (탈출 기록에 남습니다)'), inp, start, cont,
+    h('label', { for: 'player-name' }, '이름 또는 모둠 이름 (작품과 탈출 기록에 남습니다)'), inp, start, cont,
     h('button', { class: 'btn', onclick: openTeacher }, '교사용 안내 · 정답'),
     h('p', { class: 'tiny' }, '진행 상황은 이 기기의 브라우저에 자동 저장됩니다. 명화 이미지는 위키미디어 공용의 퍼블릭 도메인 자료이고, 퍼즐용 습작 캔버스는 게임을 위해 그린 것입니다.'));
   return { head, card };
@@ -2636,6 +3349,10 @@ function openTeacher() {
           h('li', null, '도입 5분: 「인상, 해돋이」 원작을 화면에 띄우고 “무엇이 보이나요?”만 묻습니다. 정답은 게임 속에서 찾게 합니다.'),
           h('li', null, '전개 35분: 게임 진행. 막히면 상단 ‘힌트’ 버튼(방마다 3단계)을 쓰게 하고, 사용 횟수는 결과 화면에 남습니다.'),
           h('li', null, '정리 10분: 결과 화면의 ‘수업 정리’ 질문으로 3문장 글쓰기. 탈출 기록 화면을 캡처해 제출하게 합니다.'))),
+        h('div', null, h('h3', null, '우리 모둠의 수련 연작'), h('ul', null,
+          h('li', null, '수첩의 ‘내 스케치’에서 앞뒤 단계를 비교하며 빛 조각 하나가 그림의 어디를 바꿨는지 찾아봅니다.'),
+          h('li', null, '색상환을 맞추면 탈출 시계가 멈춥니다. 시간대와 날씨, 꽃잎 색을 모둠에서 정하고 제목과 서명을 남겨 보세요.'),
+          h('li', null, '결과 화면에서 작품을 PNG로 저장합니다. ‘다시 꾸미기’로 시간대만 바꿔 한 장 더 저장하고, 두 작품의 물빛과 그림자가 어떻게 달라졌는지 이야기합니다.'))),
         h('details', null, h('summary', null, '방별 퍼즐과 정답 펼치기 (학생 열람 주의)'),
           h('div', { class: 'scroll', style: { marginTop: '10px' } }, h('table', null, h('thead', null, h('tr', null, ['방', '퍼즐', '핵심 개념', '정답'].map(x => h('th', null, x)))), h('tbody', null, rows.map(r => h('tr', null, r.map(x => h('td', null, x))))))),
           h('p', { class: 'small muted', style: { marginTop: '10px' } }, '숨은 연결: 살롱 이젤을 완성하면 침실 열쇠가 나오고, 식당 판화를 완성하면 부엌 비밀번호가 보입니다. 정원 세 곳은 부엌 뒷문을 열어야 나타납니다.')),
@@ -2657,18 +3374,22 @@ function loadFonts() {
   return Promise.race([Promise.all(list.map(([f, t]) => document.fonts.load(f, t).catch(() => null))), new Promise(r => setTimeout(r, 3500))]).catch(() => null);
 }
 setInterval(() => {
-  if (S.phase !== 'play' || document.hidden) return;
+  if (S.phase !== 'play' || S.endTime != null || document.hidden) return;
   S.elapsed++; const c = $('#clock'); if (c) c.textContent = fmt(S.elapsed);
   if (++saveT % 5 === 0) save();
 }, 1000);
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 
+function resumeArtwork() {
+  if (S.phase === 'play' && S.room === 'studio' && wheelOK(S.wheel)) openAtelier();
+}
 function boot(data) {
   const saved = (data && data.v === 1) ? data : null;
   if (saved && saved.phase !== 'title') { S = saved; }
   FONTS = Promise.all([loadFonts(), loadArt()]);
   FONTS.then(() => { if (S.phase === 'title') return; Object.keys(bannerCache).forEach(k => delete bannerCache[k]); });
-  if (use3D()) { app.innerHTML = '<p class="loading">모네의 집 문을 여는 중…</p>'; FONTS.then(() => render()); } else render();
+  const start = () => { render(); resumeArtwork(); };
+  if (use3D()) { app.innerHTML = '<p class="loading">모네의 집 문을 여는 중…</p>'; FONTS.then(start); } else start();
 }
 if (window.claude && window.claude.hot) { try { window.claude.hot.snapshot(() => S); } catch (e) {} }
 const hot = window.claude && window.claude.hot;
