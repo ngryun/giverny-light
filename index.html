@@ -82,7 +82,6 @@ a{color:var(--rose)}
 .map-btn{display:none}
 @media (max-width:920px){.map-btn{display:inline-flex}}
 @media (max-width:560px){.brand{font-size:1.15rem}.top-actions .btn{padding:0 12px}}
-@media (max-width:370px){.top-actions{gap:5px}.top-actions .btn{padding:0 9px}}
 
 /* ---------- 본문 ---------- */
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;padding-block:24px 72px}
@@ -156,58 +155,6 @@ a{color:var(--rose)}
 .sheet-body>*{min-width:0}
 .sheet-body p{margin:0}
 @media (max-width:560px){.sheet-head,.sheet-body{padding-left:16px;padding-right:16px}}
-
-/* 살롱의 회중시계 */
-.sheet.watch-sheet{max-width:1000px}
-.watch-sheet h2{word-break:keep-all}
-.overlay:not([hidden]):has(.watch-sheet) ~ .toasts{visibility:hidden}
-.watch-sheet .sheet-body{gap:14px;word-break:keep-all}
-.watch-layout{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:26px;align-items:center}
-.watch-landscape{margin:0;display:grid;gap:13px;min-width:0}
-.watch-window{position:relative;margin:5px;border:4px solid #74532f;box-shadow:0 0 0 1px #efc989,0 0 0 5px #443221,0 9px 24px #0005}
-.watch-window canvas{display:block;width:100%;height:auto}
-.watch-window::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px #f7d290,inset 0 2px 12px #291b1d66;pointer-events:none}
-.watch-landscape figcaption{font-size:.94rem;color:#d0dcd2;min-height:1.65em;text-align:center}
-.snow-star{position:absolute;width:52px;height:52px;transform:translate(-50%,-50%);display:grid;place-items:center;border:0;padding:0;background:transparent;color:#6b4938;line-height:1;font-size:26px;text-shadow:0 0 3px #fff,0 0 6px #fff}
-.snow-star.lit{color:#fff9d6;font-size:38px;background:radial-gradient(#fff7b3,#ffc34499 34%,transparent 69%);text-shadow:0 1px 5px #7d4305}
-@media(prefers-reduced-motion:no-preference){.snow-star.lit{animation:sparkle 1.2s ease-in-out alternate infinite}}
-@keyframes sparkle{to{filter:drop-shadow(0 0 12px #ffe67a);transform:translate(-50%,-50%) scale(1.16)}}
-.watch-controls{display:grid;justify-items:center;gap:10px;align-content:center}
-.watch-face{display:block;width:100%;max-width:220px;touch-action:none;cursor:grab;outline-offset:3px;border-radius:44%;filter:drop-shadow(0 8px 10px #071412a0)}
-.watch-face:active{cursor:grabbing}
-.watch-readout{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
-.watch-readout output{font-family:var(--f-mono);font-size:1.4rem;color:#ffdda0;line-height:1.35;text-align:center}
-.watch-readout small{display:block;color:var(--text);font:1rem var(--f-body)}
-.watch-readout .btn{width:44px;height:44px;font-size:1.25rem;padding:0}
-.watch-controls>p{font-size:.85rem;text-align:center;color:var(--muted)}
-.watch-stops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
-.watch-stops button{background:var(--ground);border:1px solid var(--line-2);border-radius:9px;display:flex;align-items:center;justify-content:center;gap:9px;padding:8px 2px;min-height:44px}
-.watch-stops i{display:block;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1px #fff3}
-.watch-stops button[aria-pressed=true]{background:#f4e2bb;color:#2f2b23;border-color:#efd29a;font-weight:700}
-.watch-riddle{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:13px 16px;background:var(--panel-2);border-radius:10px}
-.watch-riddle p{flex:1 1 300px}
-.watch-riddle strong{color:#ffdc95}
-@media(max-width:760px){
-  .watch-sheet .sheet-head h2{font-size:1.45rem}
-  .watch-layout{grid-template-columns:minmax(0,1fr);gap:7px}
-  .watch-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;max-width:405px;justify-self:center}
-  .watch-face{grid-row:1/3;max-width:166px}
-  .watch-controls>p{align-self:start}
-  .watch-readout{align-self:end;gap:2px}
-  .watch-readout output{font-size:1.04rem}
-  .watch-readout .btn{width:36px;height:40px;min-height:40px}
-  .watch-stops{gap:4px}
-  .watch-stops button{font-size:.85rem;flex-direction:column;gap:4px;line-height:1.3}
-  .watch-stops i{width:18px;height:18px}
-  .watch-landscape figcaption{font-size:.85rem}
-  .watch-riddle{font-size:.94rem}
-  .watch-sheet .sheet-body{gap:10px}
-}
-@media(max-width:370px){
-  .watch-controls{grid-template-columns:45% minmax(0,1fr);column-gap:6px}
-  .watch-stops button{font-size:.78rem}
-  .art-options .choices button{font-size:.78rem;white-space:nowrap;flex-basis:auto}
-}
 
 .note{background:var(--paper);color:var(--paper-ink);font-family:var(--f-hand);font-size:1.62rem;line-height:1.32;padding:22px 26px;border-radius:3px;box-shadow:0 12px 28px rgba(0,0,0,.4);transform:rotate(-.5deg)}
 .note p{margin:0 0 .55em}
@@ -314,59 +261,11 @@ body.wearing .paint-css{filter:grayscale(1)}
 
 /* 빛 조각 획득 */
 .reveal{display:grid;justify-items:center;text-align:center;gap:14px;padding-top:8px}
-.reveal-light{display:flex;gap:18px;align-items:center;text-align:left}
-.orb{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 38% 34%,rgba(255,255,255,.75),var(--c) 42%,rgba(0,0,0,.25) 100%);box-shadow:0 0 32px var(--c)}
+.orb{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 38% 34%,rgba(255,255,255,.75),var(--c) 42%,rgba(0,0,0,.25) 100%);box-shadow:0 0 60px var(--c),0 0 120px var(--c)}
 @media (prefers-reduced-motion:no-preference){.orb{animation:bloom 1.1s ease-out}}
 @keyframes bloom{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 .reveal h3{font-family:var(--f-display);font-weight:400;font-size:1.8rem;margin:0}
 .reveal .txt{max-width:56ch;text-align:left}
-
-/* 연못 스케치와 마지막 채색 */
-.sketch-link{display:flex;align-items:center;gap:16px;text-align:left;background:none;border:0;padding:0;font-size:.9rem;line-height:1.55}
-.sketch-link canvas{width:26%;max-width:122px;transform:rotate(-3deg);border:4px solid var(--paper);box-shadow:0 5px 14px #0005}
-.sketch-link strong{display:block;color:var(--rose-hi);font-weight:400;font-size:1rem}
-.sketch-link:hover strong{text-decoration:underline}
-.study{width:100%;margin:0;display:grid;gap:10px;justify-items:center;text-align:center;word-break:keep-all}
-.study-frame{width:100%;position:relative;border:7px solid var(--paper);box-shadow:0 8px 22px #0004}
-.reveal .study-frame{max-width:488px}
-.study-frame canvas,.print{display:block;width:100%;height:auto}
-.study-frame canvas+canvas{position:absolute;inset:0;animation:develop 1.7s ease-in-out both}
-@keyframes develop{0%,15%{opacity:1}100%{opacity:0}}
-.study figcaption{color:var(--rose-hi)}
-.study-steps{display:flex;align-items:center;justify-content:center;gap:12px;font-size:.9rem}
-.study-steps button{min-width:44px}
-.study-steps button:disabled{opacity:.38}
-.sheet.studio-edit{max-width:1060px}
-.studio-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(324px,1fr);align-items:start;gap:24px}
-.studio-view{display:grid;gap:12px;position:sticky;top:10px}
-.studio-view p{font:1.6rem/1.35 var(--f-hand);color:var(--rose-hi);text-align:center;word-break:keep-all}
-.print{box-shadow:0 10px 30px #0005}
-.art-options{display:grid;gap:12px;min-width:0}
-.art-options fieldset{margin:0;padding:0;border:0;min-width:0}
-.art-options legend,.art-options label,.pen-label{font-size:.91rem;color:var(--muted);padding:0 0 4px}
-.choices{display:flex;gap:5px}
-.choices button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:9px;padding:5px 2px;min-height:42px;background:var(--ground);border:1px solid var(--line-2);font-size:.92rem}
-.choices button[aria-pressed=true]{border-color:var(--paper);background:var(--paper);color:var(--paper-ink);font-weight:700}
-.choices i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}
-.art-options input{font:inherit;width:100%;padding:8px 12px;border-radius:8px;background:var(--ground);color:var(--text);border:1px solid var(--line-2)}
-.pen-label{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.pen-label button{color:var(--rose-hi);background:none;border:none;text-decoration:underline;padding:4px}
-.pen-pad{display:block;width:100%;height:100px;border-radius:8px;background:var(--paper);touch-action:none;cursor:crosshair}
-.art-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.art-actions .primary{flex:1}
-.ending .print{max-width:100%}
-@media(max-width:870px){
-  .studio-grid{grid-template-columns:minmax(0,1fr);gap:16px}
-  .studio-view{position:static;justify-items:center}
-  .studio-view p{font-size:1.35rem}
-  .studio-view .print{max-width:560px}
-  .art-options{gap:9px}
-}
-@media(max-width:400px){
-  .choices button{font-size:.85rem;gap:3px}
-  .choices i{width:9px;height:9px}
-  .tabs button[role=tab]{padding:0 9px;font-size:.86rem}
-}
 
 /* 수첩 */
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
@@ -402,12 +301,10 @@ body.wearing .paint-css{filter:grayscale(1)}
 .tg th,.tg td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
 .tg th{color:var(--muted);font-weight:400;font-size:.8rem;letter-spacing:.06em}
 .tg .scroll{overflow-x:auto}
-.tg details{min-width:0;background:var(--panel-2);border-radius:10px;padding:12px 16px}
+.tg details{background:var(--panel-2);border-radius:10px;padding:12px 16px}
 .tg summary{cursor:pointer;color:var(--chrome)}
 .tg ol,.tg ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
 .tg h3{font-family:var(--f-display);font-weight:400;font-size:1.25rem;margin:0 0 6px}
-.tg .fact{word-break:keep-all;overflow-wrap:anywhere}
-.tg h4{color:var(--rose);font-size:1rem;margin:10px 0 2px}
 
 /* 토스트 */
 .toasts{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:grid;gap:8px;width:min(440px,calc(100% - 32px));pointer-events:none}
@@ -456,8 +353,8 @@ body:not(.three) .vignette,body:not(.three) .hud,body:not(.three) .ui3d,body:not
 .t3d .game-title{text-shadow:0 4px 30px rgba(0,0,0,.5)}
 .t3d .start-card{background:rgba(23,43,38,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 @media (max-width:760px){.t3d{background:linear-gradient(0deg,rgba(8,14,12,.95) 0,rgba(8,14,12,.8) 62%,rgba(8,14,12,.1) 100%)}.t3d-in{padding-top:34vh;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
-.end3d{position:absolute;inset:0;overflow-y:auto;padding:6vh max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(10,18,16,.65),rgba(10,18,16,.94) 52vh)}
-.end3d .ending{max-width:800px;margin:0 auto}
+.end3d{position:absolute;inset:0;overflow-y:auto;padding:30vh max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(10,18,16,0) 0,rgba(10,18,16,.72) 26vh,rgba(10,18,16,.94) 52vh)}
+.end3d .ending{max-width:880px;margin:0 auto}
 /* 청사진 평면도 */
 .gl{stroke:#33524a}
 .sheet.bp{background-color:#1d4f88;border-color:#8fb6e2;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px}
@@ -479,83 +376,6 @@ body:not(.three) .vignette,body:not(.three) .hud,body:not(.three) .ui3d,body:not
 .bp .map .m-house{fill:rgba(255,255,255,.05);stroke:#fff}
 .bp .map .pond{fill:rgba(255,255,255,.08);stroke:#cfe2f7}
 .bp .m-road,.bp .allee{stroke:#cfe2f7}
-/* 두 화가의 팔레트 */
-.sheet.pair-sheet{max-width:718px;word-break:keep-all}
-.pair-sheet .sheet-body{gap:14px}
-.overlay:not([hidden]):has(.pair-sheet) ~ .toasts{visibility:hidden}
-.pair-board{position:relative;isolation:isolate;margin:4px;aspect-ratio:2;border:2px solid #f5d594;background:#255453;box-shadow:0 0 0 3px #71503a,0 0 0 4px #c69e61,0 6px 18px #0004;line-height:1}
-.pair-board canvas{position:absolute;inset:0;width:100%;height:100%}
-.pair-patch{position:absolute;transform:translate(-50%,-62%);width:23%;height:43%;padding:0;border:0;background:none;display:flex;align-items:flex-end;justify-content:center;touch-action:manipulation;border-radius:44%}
-.pair-patch span{display:grid;place-items:center;min-width:30px;height:30px;padding-inline:5px;border-radius:25px;color:#fff5da;background:#10201c;border:1.5px solid #ffe3ac;box-shadow:0 2px 8px #07273488;font:600 16px var(--f-mono)}
-button.pair-patch:is(:hover,:focus-visible) span,.pair-patch.hit span{color:var(--paper-ink);background:#ffe4ac}
-button.pair-patch:active span{transform:scale(.88)}
-.pair-patch.miss span{color:white;background:#9c3329}
-.pair-mode,.pair-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
-.pair-mode{width:min(100%,340px);justify-self:center;background:#0d1e1b;padding:4px;gap:4px;border-radius:30px}
-.pair-mode button{flex:1;min-height:40px;border-radius:30px;background:none;border:0;color:var(--muted)}
-.pair-mode button[aria-pressed=true]{background:var(--paper);color:var(--paper-ink);font-weight:bold}
-.pair-lead{justify-self:center;text-align:center;max-width:51ch}
-.pair-assist{display:flex;gap:7px;align-items:center;justify-content:center;font-size:.91rem;color:#c8d8d0;cursor:pointer;min-height:32px}
-.pair-assist input{width:17px;height:17px;accent-color:var(--rose)}
-.pair-clock{display:flex;align-items:center;gap:12px;color:#ffdf98}
-.pair-clock strong{min-width:3.2em;text-align:right;font:600 1.1rem var(--f-mono)}
-.pair-clock span{flex:1;overflow:hidden;border-radius:8px;background:var(--line)}
-.pair-clock i{display:block;transform-origin:left;height:7px;background:linear-gradient(to right,#fc9e8a,#ffe8a4)}
-.pair-words{margin:0;padding:0 0 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:2px 24px}
-.pair-words li::marker{color:var(--rose-hi)}
-.pair-cover,.pair-result{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;display:grid;gap:9px;justify-items:center;text-align:center;padding:18px}
-.pair-cover{padding:34px 15px}
-.pair-cover .ico{width:66px;height:66px;stroke:var(--rose-hi)}
-.pair-cover h3{margin:0;color:#ffe4af;font:400 clamp(1.25rem,4vw,1.65rem)/1.4 var(--f-display)}
-.pair-sheet .pair-say{color:var(--rose-hi);font:1.55rem/1.22 var(--f-hand);margin-top:12px}
-.pair-result strong{color:#ffe0a2;font-size:1.16rem}
-.pair-palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.pair-palette button{display:flex;gap:8px;justify-content:center;align-items:center;padding:8px 2px;border-radius:10px;min-height:56px;background:var(--ground);border:1px solid var(--line-2);font-size:.94rem}
-.pair-palette button:hover{border-color:var(--rose-hi)}
-.pair-palette button[aria-pressed=true]{background:var(--paper);color:var(--paper-ink);font-weight:bold}
-.pair-palette i{display:block;width:35px;height:29px;transform:rotate(-14deg);border-radius:68% 23% 60% 40%;background:radial-gradient(ellipse at 33% 22%,#fff9 3%,transparent 16%),linear-gradient(150deg,var(--light),var(--base) 39% 62%,var(--dark));box-shadow:0 2px 4px #0004,inset 0 1px #fff6}
-.pair-link{width:100%;display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:16px;border:1px solid var(--line-2);border-radius:12px;background:var(--panel-2);padding:10px 12px}
-.pair-link .ico{background:var(--ground);stroke:#ffdf9e;flex:none}
-.pair-link small{display:block;color:#c6d7ce}
-.pair-link:after{content:"›";font-size:1.5rem;margin-left:auto;color:var(--rose-hi)}
-.pair-link:hover{border-color:var(--rose)}
-@media(max-width:580px){
-  .pair-sheet .sheet-body{gap:12px;padding:10px 14px 18px;font-size:.94rem}
-  .pair-sheet .sheet-head h2{font-size:1.42rem}
-  .pair-palette{gap:5px}
-  .pair-palette button{flex-direction:column;font-size:.8rem;gap:5px;line-height:1.25}
-  .pair-palette i{width:31px;height:24px}
-  .pair-patch span{font-size:13px;min-width:22px;height:22px;padding-inline:4px}
-  .pair-actions .btn{font-size:.87rem;padding:0 10px}
-  .pair-actions .btn:only-child{flex:1}
-  .pair-words{grid-template-columns:1fr;font-size:.89rem}
-  .pair-result{padding:10px}
-  .pair-lead{font-size:.91rem}
-}
-@media(max-width:365px){.pair-actions .btn{padding:0 7px;font-size:.8rem}.pair-actions{gap:5px}.pair-assist{font-size:.82rem}}
-@media(max-height:540px) and (min-width:600px){
-  .pair-sheet .sheet-head{padding-top:10px}
-  .pair-sheet .sheet-head h2{font-size:1.35rem}
-  .pair-sheet .sheet-head .kicker{font-size:.9rem}
-  .pair-sheet .sheet-body{grid-template-columns:1.2fr 1fr;gap:8px 16px;padding:7px 16px 14px;font-size:.9rem;align-items:center}
-  .pair-sheet .pair-board{grid-column:1;grid-row:1 / span 5;align-self:center}
-  .pair-sheet .pair-cover,.pair-sheet .pair-cover+.pair-actions{grid-column:1 / -1}
-  .pair-cover{padding:8px}
-  .pair-cover .ico{display:none}
-  .pair-palette{gap:4px}
-  .pair-palette button{flex-direction:column;font-size:.8rem;gap:3px;padding:2px;min-height:49px}
-  .pair-palette i{width:24px;height:19px}
-  .pair-actions{gap:5px}
-  .pair-actions .btn{padding:0 8px;min-height:39px;font-size:.8rem}
-  .pair-words{grid-template-columns:1fr;font-size:.85rem}
-  .pair-result{padding:8px}
-}
-
-@media(max-width:430px){
-  .tabs[role=tablist]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .tabs[role=tablist] button{padding-inline:3px}
-}
-
 </style>
 </head>
 <body>
@@ -633,16 +453,7 @@ function cpt(p0, p1, p2, p3, t) { const a = 1 - t; return [a*a*a*p0[0] + 3*a*a*t
 /* ================= 상태 ================= */
 const fresh = () => ({ v: 1, phase: 'title', name: '', elapsed: 0, hints: 0, room: 'entrance', discovered: { entrance: true }, solved: {}, shards: [], items: {}, wearing: false, flags: {}, notes: [], cards: [], hintLv: {}, seen: {}, wheel: [null, null, null, null, null, null], endTime: null, endDate: null });
 let S = fresh();
-function savedGame(data) {
-  if (data?.v !== 1) return null;
-  // 이전 저장본에서 현재 게임에 쓰이는 설정과 관찰 기록, 작품 속성만 이어받는다.
-  const keep = (source, keys) => Object.fromEntries(keys.filter(key => source?.[key] !== undefined).map(key => [key, source[key]]));
-  data.flags = keep(data.flags, ['dragged', 'noMarkers', 'kento', 'palette', 'watchClue', 'watchHour', 'wind']);
-  data.seen = keep(data.seen, ROOM_ORDER.flatMap(id => ['room.' + id, ...OBJ[id].map(obj => id + '.' + obj.id)]));
-  if (data.artwork) data.artwork = keep(data.artwork, Object.keys(newArtwork()));
-  return data;
-}
-function load() { try { return savedGame(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return null; } }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return s; } catch (e) {} return null; }
 let saveT = 0;
 function save() { if (S.phase === 'title') return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function clearSave() { try { localStorage.removeItem(KEY); } catch (e) {} }
@@ -689,7 +500,6 @@ const CARD_ART = { sunrise: 'sunrise', parasol: 'parasol', haystack: 'haystack',
 const CARD_ORDER = ['sunrise', 'parasol', 'haystack', 'wave', 'kameido', 'lateBridge', 'poppies', 'bridge', 'orangerie'];
 
 const ICONS = {
-  watch: 'M12 6a8 8 0 1 0 0 16a8 8 0 1 0 0-16 M10 2h4 M12 2v4 M12 9v5l3 2',
   letter: 'M3 6h18v12H3z M3 7l9 6 9-6',
   frame: 'M4 4h16v16H4z M7 16l3-4 3 3 2-2 2 3 M8 8.5h.01',
   news: 'M4 5h13v14H4z M17 8h3v9a2 2 0 0 1-2 2 M7 9h7 M7 12h7 M7 15h4',
@@ -816,180 +626,6 @@ function paintHaystack(ctx, w, hh, opt = {}) {
   }
   rst(ctx);
 }
-/* 살롱의 연작. 같은 눈밭에 하늘, 햇빛, 눈, 그림자, 지푸라기, 먼 산의 색만 바꾼다. */
-const WATCH_STOPS = [
-  [5, '새벽'],
-  [9, '아침'],
-  [12, '한낮'],
-  [17, '해 질 녘'],
-  [21, '밤'],
-];
-const WATCH_LIGHT = [
-  [0, '101737', '354b78', 'd8eeff', '627baa', '293260', '958d9d', '212640'],
-  [4, '303b74', '8798c8', 'beddfc', '839dc8', '464c91', 'ae95a2', '425284'],
-  [5, '536fab', 'efb6b1', 'ffe9bd', 'aac5db', '636daa', 'ce9a8c', '586393'],
-  [6, '8a9bc7', 'ffb67a', 'fff0a7', 'f3caca', '745590', 'e68f57', '946784'],
-  [8, '91b5d6', 'ffe3ad', 'fff5ba', 'ffefd4', '7657ab', 'eda044', '9089a2'],
-  [12, '3489c6', 'd8eff8', 'fffce2', 'f6fafa', '7198c7', 'e8b053', '507a8f'],
-  [15, '6499ca', 'ffe0b2', 'fff4ac', 'ffeece', '8271af', 'e89742', '777998'],
-  [17, '8c659f', 'ff9369', 'ffda82', 'ffb39c', '6e458c', 'f37c38', '874974'],
-  [18, '683b81', 'ed7363', 'ffbb74', 'db8b9b', '543775', 'b44e42', '56325d'],
-  [19, '332e69', 'ac5777', 'ffd9ae', '91729c', '392c61', '946073', '422d55'],
-  [21, '131c4c', '526dab', 'e5f4ff', '7695c2', '27326c', 'ab9da1', '2f3961'],
-];
-function watchLight(hour) {
-  let i = WATCH_LIGHT.length - 1;
-  while (i > 0 && WATCH_LIGHT[i][0] > hour) i--;
-  const a = WATCH_LIGHT[i],
-    b = WATCH_LIGHT[i + 1] || WATCH_LIGHT[0];
-  const t = (hour - a[0]) / ((b[0] || 24) - a[0]);
-  return a.slice(1).map((hex, j) => {
-    const rgb = [0, 2, 4].map(p => {
-      const value = str => parseInt(str.slice(p, p + 2), 16);
-      return Math.round(value(hex) * (1 - t) + value(b[j + 1]) * t)
-        .toString(16)
-        .padStart(2, '0');
-    });
-    return '#' + rgb.join('');
-  });
-}
-const SECRET_HOUR = 8;
-const watchHour = () => S.flags.watchHour ?? 12;
-function shadowTip(hour) {
-  const distance = 12 - hour;
-  return [450 + distance * 90, 502 - Math.abs(distance) * 4];
-}
-function paintWatchField(c, w, hh, hour) {
-  const [sky, rim, shine, snow, shade, hay, wood] = watchLight(hour);
-  const { wash, haze, mark, stroke, oval } = landscapeBrushes(c);
-  const R = rng(1891),
-    range = (a, b) => a + (b - a) * R();
-  const night = hour < 5 || hour > 19,
-    mist = hour >= 4 && hour <= 6;
-  const sunX = 500 + (hour - 12) * 76,
-    sunY = 265 - 212 * Math.sin(((hour - 6) * Math.PI) / 12);
-  c.save();
-  c.scale(w / 1000, hh / 600);
-  c.lineCap = 'round';
-  wash(0, 0, 1000, 305, [sky, rim]);
-  for (let i = 0; i < 1100; i++) {
-    const x = R() * 1000,
-      y = R() * 288;
-    mark(x, y, range(12, 94), range(2, 11), pick(R, [sky, rim, shine]), R() * 0.16, range(-0.13, 0.04));
-  }
-  const celestial = rng(118);
-  if (night) {
-    for (let i = 0; i < 140; i++) oval(celestial() * 1000, celestial() * 245, 1.5 * celestial(), 1.2, shine, 0.82);
-    const moonX = 745 - ((hour + 4) % 24) * 55;
-    haze(moonX, 88, 122, 122, shine, 0.51);
-    oval(moonX, 88, 27, 27, shine);
-  } else if (hour >= 6 && hour <= 18) {
-    haze(sunX, sunY, 285, 193, shine, 0.85);
-    oval(sunX, sunY, 29, 29, shine);
-    haze(sunX, sunY, 64, 64, '#ffffff', 0.4);
-  }
-  // 먼 산과 마을
-  for (let i = 0; i < 2200; i++) {
-    const x = R() * 1000,
-      y = 239 + Math.sin(x * 0.014) * 13 + Math.sin(x * 0.008) * 16 + range(0, 65);
-    mark(x, y, range(7, 27), range(4, 16), pick(R, [wood, shade, wood, rim]), 0.58, range(-0.65, 0.45));
-  }
-  for (const [x, y, s] of [
-    [98, 272, 0.85],
-    [155, 260, 0.7],
-    [645, 251, 0.61],
-    [710, 254, 1],
-    [783, 253, 0.72],
-    [965, 273, 1],
-  ]) {
-    c.fillStyle = wood;
-    c.globalAlpha = 1;
-    c.fillRect(x, y - 24 * s, 56 * s, 46 * s);
-    stroke(x + 39 * s, y - 39 * s, x + 39 * s, y - 56 * s, wood, 6 * s);
-    mark(x + 27 * s, y - 31 * s, 61 * s, 18 * s, night ? shade : hay, 0.96, -0.02);
-    mark(x + 27 * s, y - 40 * s, 58 * s, 6 * s, snow, 0.85);
-    for (let j = 0; j < 3; j++) mark(x + (9 + j * 17) * s, y - 12 * s, 7 * s, 10 * s, shine, night ? 0.95 : 0.55);
-  }
-  for (const [x, height] of [
-    [49, 118],
-    [71, 86],
-    [201, 59],
-    [676, 71],
-    [860, 150],
-    [896, 198],
-    [932, 127],
-  ]) {
-    stroke(x, 291, x - 5, 286 - height, wood, 4, 0.96);
-    for (let i = 0; i < 200; i++) {
-      const t = R(),
-        X = x + range(-17, 17) * Math.sin(Math.PI * t),
-        Y = 280 - height * t;
-      stroke(X, Y, X + range(-4, 4), Y - range(6, 24), pick(R, [wood, wood, shade, hay]), range(1, 4), 0.69);
-    }
-  }
-  c.globalAlpha = 1;
-  wash(0, 284, 1000, 316, [snow, snow, shade]);
-  for (let i = 0; i < 3200; i++) {
-    const x = R() * 1000,
-      y = range(279, 610);
-    mark(x, y, range(7, 76), range(2, 12), pick(R, [snow, snow, shine, shade, sky]), range(0.09, 0.43), range(-0.13, 0.09));
-  }
-  if (mist) for (let i = 0; i < 8; i++) haze(i * 147, 277 + Math.sin(i) * 21, 400, 112, '#d2e4fc', 0.44);
-  if (!night) haze(sunX, 307, 246, 111, shine, 0.39);
-  // 해의 반대편으로 그림자가 뻗고 정오에 가장 짧아진다.
-  const [tipX, tipY] = shadowTip(hour);
-  if (hour >= 6 && hour <= 18) {
-    c.save();
-    c.beginPath();
-    c.moveTo(300, 442);
-    c.lineTo(tipX - 57, tipY - 12);
-    c.quadraticCurveTo(tipX, tipY + 26, tipX + 57, tipY - 11);
-    c.lineTo(600, 442);
-    c.closePath();
-    c.clip();
-    c.globalAlpha = 0.94;
-    c.fillStyle = shade;
-    c.fillRect(0, 438, 1000, 110);
-    const grain = rng(199);
-    for (let i = 0; i < 430; i++) mark(grain() * 1000, 440 + grain() * 77, 8 + grain() * 42, 2 + grain() * 7, grain() < 0.5 ? wood : snow, 0.28, -0.08);
-    c.restore();
-  }
-  oval(450, 448, 158, 13, shade, 0.85);
-  const stack = haystackPaths(1000, 600).stack;
-  c.save();
-  c.clip(stack);
-  c.globalAlpha = 1;
-  c.fillStyle = wood;
-  c.fillRect(280, 190, 340, 280);
-  const side = clamp((hour - 12) / 4, -1, 1);
-  for (let i = 0; i < 3550; i++) {
-    const x = range(294, 606),
-      y = range(206, 464);
-    const sunlit = !night && (x - 450) * side + (12 - Math.abs(hour - 12) * 11) + range(-55, 55) > 0;
-    const tint = sunlit ? [hay, hay, shine, hay, wood] : [shade, wood, wood, shade, hay];
-    const slant = (x - 452) * 0.09 + range(-5, 5);
-    stroke(x, y, x + slant, y + range(5, 26), pick(R, tint), range(1.4, 6), range(0.33, 0.95));
-  }
-  c.restore();
-  for (let i = 0; i < 425; i++) {
-    const x = range(336, 568),
-      y = 219 + Math.abs(x - 456) * 0.62 + range(-6, 17);
-    if (HIT.isPointInPath(stack, x, y)) mark(x, y, range(5, 22), range(3, 9), pick(R, [snow, snow, shine, shade]), 0.84, (x - 454) / 140);
-  }
-  for (let i = 0; i < 460; i++) {
-    const x = range(284, 619),
-      y = range(432, 465);
-    mark(x, y, range(4, 22), range(1, 7), pick(R, [snow, wood, hay, shade]), 0.6, range(-0.7, 0.7));
-  }
-  for (let i = 0; i < 420; i++) {
-    const x = R() * 1000,
-      y = range(520, 635),
-      length = range(2, 34);
-    stroke(x, y, x + range(-14, 8), y - length, pick(R, [wood, shine, hay, shade]), range(1, 3), R() * 0.85);
-  }
-  c.restore();
-}
-
 function paintParasol(ctx, w, hh) {
   const R = rng(41), u = w / 1000;
   const g = ctx.createLinearGradient(0, 0, 0, hh); g.addColorStop(0, C(118, 160, 212)); g.addColorStop(.7, C(196, 212, 230)); g.addColorStop(1, C(210, 220, 228));
@@ -1174,407 +810,6 @@ function paintPanorama(ctx, w, hh) {
   }
   rst(ctx);
 }
-/* 수첩의 연못. 채색 여부와 무관하게 같은 자리에 같은 붓질을 놓는다. */
-const POND_LIGHT = {
-  firstLight: ['새벽', '#47568d', '#ecb1b9', '#ed8966', '#afb2d3', '#657ba7', '#38436e', '#779788', '#6d5b99', '#243b58', '#ffdfbd'],
-  dawn: ['아침', '#8fadd2', '#ffd7c4', '#ffa488', '#80bfb7', '#729bc5', '#4b657d', '#93bd77', '#80769a', '#254a58', '#fff4bc'],
-  noon: ['한낮', '#408dd1', '#a9e3ee', '#fff5ce', '#46bdc3', '#2f88b9', '#28597e', '#aabb52', '#675790', '#164e49', '#fffbc3'],
-  sunset: ['해 질 녘', '#a581ad', '#ffbb83', '#ff8163', '#9794bf', '#605e9a', '#3a456b', '#9fae5e', '#764984', '#1f4850', '#ffe086'],
-  night: ['달밤', '#121f50', '#8e9ad0', '#bbe5fb', '#435e92', '#292b5f', '#16183d', '#558a82', '#594982', '#102a40', '#e1f6fc'],
-};
-const POND_WEATHER = { clear: '맑음', mist: '물안개', rain: '비' };
-const POND_BLOOM = {
-  rose: ['분홍', '#a12654', '#fc6181', '#ffa8b7', '#fff2de'],
-  white: ['흰색', '#666798', '#c4cdea', '#f5f1ff', '#fffdeb'],
-  gold: ['노랑', '#aa492e', '#f69822', '#ffda5b', '#fffad4'],
-  lilac: ['보라', '#51207c', '#9753e0', '#ce9fff', '#f7e5ff'],
-};
-function bloomChoices() {
-  if (!S.pair?.solved) return POND_BLOOM;
-  const colors = S.pair.reward.map(id => PAIR_PAINTS[id][2]);
-  return { ...POND_BLOOM, quartet:['네 빛', ...colors] };
-}
-const BRUSH_NOTES = {
-  orange: '연필선 너머로 노을이 번졌다.',
-  violet: '다리 위로 등꽃이 늘어지고 수련 아래 보랏빛 그림자가 졌다.',
-  yellow: '햇살이 잔물결을 따라 금빛으로 반짝인다.',
-  blue: '푸른 물빛에 다리와 하늘이 비친다.',
-  red: '붉은 꽃잎이 수면 위로 고개를 내밀었다.',
-  green: '버드나무 가지와 둥근 수련 잎에 초록빛이 돌았다.',
-};
-function newArtwork() {
-  return { time: 'sunset', weather: 'clear', bloom: 'rose', title: '', ink: [] };
-}
-function landscapeBrushes(c) {
-  function wash(x, y, w, height, colors) {
-    const g = c.createLinearGradient(x, y, x, y + height);
-    colors.forEach((col, i) => g.addColorStop(i / (colors.length - 1), col));
-    c.fillStyle = g;
-    c.fillRect(x, y, w, height);
-  }
-  function haze(x, y, rx, ry, col, a) {
-    c.save();
-    c.translate(x, y);
-    c.scale(rx, ry);
-    c.globalAlpha = a;
-    const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
-    g.addColorStop(0, col);
-    g.addColorStop(1, col + '00');
-    c.fillStyle = g;
-    c.fillRect(-1, -1, 2, 2);
-    c.restore();
-  }
-  // 끝이 갈라지는 붓 자국
-  function mark(x, y, w, h, col, a = 1, tilt = 0) {
-    const dx = w * 0.5,
-      dy = dx * tilt;
-    c.globalAlpha = a;
-    c.fillStyle = col;
-    c.beginPath();
-    c.moveTo(x - dx, y - dy);
-    c.lineTo(x - dx * 0.73, y - dy * 0.73 - h * 0.48);
-    c.lineTo(x + dx * 0.65, y + dy * 0.65 - h * 0.37);
-    c.lineTo(x + dx, y + dy - h * 0.53);
-    c.lineTo(x + dx * 0.83, y + dy * 0.83 + h * 0.3);
-    c.lineTo(x - dx * 0.48, y - dy * 0.48 + h * 0.5);
-    c.lineTo(x - dx * 1.1, y - dy * 1.1 + h * 0.35);
-    c.fill();
-  }
-  function stroke(x, y, u, v, col, width, a = 1, bend = 0) {
-    c.beginPath();
-    c.moveTo(x, y);
-    c.quadraticCurveTo((x + u) / 2 + bend, (y + v) / 2, u, v);
-    c.lineWidth = width;
-    c.strokeStyle = col;
-    c.globalAlpha = a;
-    c.stroke();
-  }
-  function oval(x, y, rx, ry, col, opacity = 1, edge = 0) {
-    c.globalAlpha = opacity;
-    c.beginPath();
-    c.ellipse(x, y, rx, ry, 0, 0, TAU);
-    if (edge) {
-      c.lineWidth = edge;
-      c.strokeStyle = col;
-      c.stroke();
-    } else {
-      c.fillStyle = col;
-      c.fill();
-    }
-  }
-  return { wash, haze, mark, stroke, oval };
-}
-function pondCanvas(shards, art = newArtwork(), width = 1200) {
-  const canvas = mk(width, width * 0.6),
-    c = canvas.getContext('2d');
-  canvas.setAttribute('role', 'img');
-  canvas.setAttribute(
-    'aria-label',
-    shards.length === 6
-      ? [POND_LIGHT[art.time][0], POND_WEATHER[art.weather], bloomChoices()[art.bloom][0] + ' 수련이 핀 연못'].join(' · ')
-      : '다리와 수련이 있는 연못 스케치, 빛 조각 ' + shards.length + '개'
-  );
-  const k = width / 1200;
-  c.scale(k, k);
-  const has = id => shards.includes(id);
-  const orange = has('orange'),
-    blue = has('blue'),
-    purple = has('violet'),
-    green = has('green'),
-    red = has('red'),
-    gold = has('yellow');
-  const [, sky, glow, sun, water, deep, shadow, leaf, violet, pine, light] = POND_LIGHT[art.time];
-  const night = art.time === 'night',
-    paper = '#f6ebd5',
-    graphite = '#736354';
-  const R = rng(1814),
-    rand = (a, b) => a + R() * (b - a);
-  const { wash, haze, mark, stroke, oval } = landscapeBrushes(c);
-  c.lineCap = 'round';
-  wash(0, 0, 1200, 720, [paper, '#fdf6e2', '#e5d7bb']);
-  const sunY = { firstLight: 136, dawn: 105, noon: 41, sunset: 94, night: 76 }[art.time];
-  if (orange) {
-    wash(0, 0, 1200, 318, [sky, glow, sun]);
-    haze(441, sunY, 335, 193, light, night ? 0.35 : 0.8);
-  }
-  for (let i = 0; i < 1650; i++) {
-    const x = R() * 1200,
-      y = R() * 290,
-      col = pick(R, [sky, glow, sun, light]);
-    mark(x, y, rand(9, 74), rand(1, 10), orange ? col : graphite, orange ? R() * 0.21 : R() * 0.06, rand(-0.13, 0.05));
-  }
-  oval(442, sunY, 34, 34, orange ? '#fff7ce' : graphite, 0.98, orange ? 0 : 1.6);
-  if (orange) haze(442, sunY, 90, 82, light, 0.65);
-  if (night) {
-    const star = rng(39);
-    for (let i = 0; i < 95; i++) oval(star() * 1200, star() * 171, star() * 1.7, 1, light, 0.8);
-  }
-  // 먼 숲과 양쪽 물가
-  function grove(x, y, w, h, count, colors, colored) {
-    for (let i = 0; i < count; i++) {
-      const t = R() * TAU,
-        r = Math.sqrt(R()),
-        v = r * Math.sin(t);
-      const X = x + w * r * Math.cos(t),
-        Y = y + v * h,
-        col = colors[Math.floor(clamp((0.57 - v * 0.36 + rand(-0.36, 0.36)) * colors.length, 0, colors.length - 1))];
-      const len = rand(6, 28),
-        d = rand(3, 15),
-        slope = rand(-1, 0.6);
-      mark(X, Y, len, colored ? d : 1.1, colored ? col : graphite, colored ? 0.69 : 0.42, slope);
-    }
-    c.globalAlpha = 1;
-  }
-  for (let i = 0; i < 37; i++) {
-    const x = i * 34,
-      height = rand(38, 101) + Math.abs(x - 430) * 0.13;
-    grove(x, 267 - height / 2, 70, height * 0.59, 170, [shadow, deep, water, sky, glow], blue);
-  }
-  if (orange) haze(450, 230, 370, 132, glow, 0.85);
-  const forest = [pine, shadow, night ? '#2f5266' : '#40746a', leaf, night ? '#78a9af' : '#dfd76f'];
-  for (const [x, y, w, h] of [
-    [35, 160, 212, 170],
-    [185, 207, 114, 98],
-    [987, 155, 180, 161],
-    [1130, 151, 170, 178],
-    [735, 210, 103, 68],
-  ]) {
-    for (let j = 0; j < 12; j++) {
-      const X = x + rand(-w * 0.7, w * 0.7),
-        Y = y + rand(-h, h * 0.3);
-      const tip = X + rand(-50, 45),
-        trunk = rand(3, 13);
-      stroke(X, 291, tip, Y, green ? pine : graphite, green ? trunk : 1.4, 0.63, rand(-35, 35));
-    }
-    grove(x, y, w, h, Math.floor((w * h) / 12), forest, green);
-  }
-  // 다리 너머의 먼 물가. 붓 자국은 채색 단계가 바뀌어도 같은 자리에 둔다.
-  const bank = rng(330);
-  for (let i = 0; i < 1400; i++) {
-    const x = 260 + bank() * 640, depth = Math.abs(x - 450) / 450;
-    const y = 283 + Math.sin(x / 45) * 5 + depth * 9 + (bank() - .5) * (16 + depth * 35);
-    const tone = pick(bank, [deep, water, shadow, sky, glow]);
-    mark(x, y, 5 + bank() * 21, blue ? 8 : 1, blue ? tone : graphite, blue ? .44 : .22, bank() - .6);
-  }
-  for (let i = 0; i < 630; i++) {
-    const x = 250 + bank() * 660, y = 292 + bank() * 31;
-    const tone = pick(bank, [glow, deep, sky, water]);
-    mark(x, y, 6 + bank() * 34, blue ? 3 : 1, blue ? tone : graphite, blue ? .42 : .11);
-  }
-  c.globalAlpha = 1;
-  if (orange) haze(443, 288, 260, 100, glow, .74);
-  // 앞뒤 난간과 아치
-  function bridge() {
-    const iron = green ? pine : graphite,
-      patina = green ? (night ? '#48838b' : '#63a48b') : paper;
-    const arch = x => 213 + 0.00044 * (x - 536) ** 2;
-    function rail(offset, thickness, color, opacity = 1) {
-      c.beginPath();
-      c.moveTo(62, arch(62) + offset);
-      c.quadraticCurveTo(536, 114 + offset, 1010, arch(1010) + offset);
-      c.strokeStyle = color;
-      c.lineWidth = thickness;
-      c.globalAlpha = opacity;
-      c.stroke();
-    }
-    for (const dy of [-15, 0]) {
-      for (let x = 80; x <= 1000; x += 92) {
-        const y = arch(x) + dy;
-        stroke(x, y, x, y - 58, iron, green ? 11 : 7);
-        stroke(x - 1, y - 1, x - 1, y - 60, patina, 5);
-        stroke(x - 3, y - 57, x + 4, y - 57, iron, 3);
-      }
-      rail(dy - 50, 10, iron);
-      rail(dy - 51, 6, patina);
-      rail(dy - 54, 1.7, gold ? light : iron, 0.8);
-      rail(dy - 25, 4, iron);
-      rail(dy - 26, 2, patina);
-      rail(dy + 8, 21, iron);
-      rail(dy + 7, 16, patina);
-      rail(dy, 3, gold ? light : iron);
-    }
-    for (let i = 0; i < 860; i++) {
-      const x = rand(62, 1010),
-        col = pick(R, [pine, leaf, shadow, light]);
-      mark(x, arch(x) + rand(1, 16), rand(4, 25), green ? 3 : 1, green ? col : graphite, 0.35, (x - 536) * 0.00088);
-    }
-    for (const x of [198, 246, 803, 855]) {
-      stroke(x, arch(x) + 18, x, 315, iron, 15);
-      stroke(x - 2, arch(x) + 19, x - 2, 315, patina, 10);
-    }
-    c.globalAlpha = 1;
-  }
-  bridge();
-  for (const x of [32, 124, 227, 945, 1070, 1184]) grove(x, 297, 133, 48, 610, forest, green);
-  for (let i = 0; i < 280; i++) {
-    const x = R() < 0.5 ? rand(0, 301) : rand(849, 1200),
-      y = rand(270, 324),
-      col = pick(R, ['#fc7a74', '#fccbb4', '#b93557']);
-    mark(x, y, rand(3, 11), rand(2, 6), red ? col : graphite, red ? 0.85 : 0.13, rand(-1, 0.45));
-  }
-  c.globalAlpha = 1;
-  // 위쪽 풍경을 가느다란 띠로 나누어 수면에 비춘다.
-  const reflection = mk(width, Math.ceil(319 * k));
-  reflection.getContext('2d').drawImage(canvas, 0, 0);
-  wash(0, 319, 1200, 401, blue ? [water, deep, shadow] : [paper, '#fff8e4', '#ecdfc9']);
-  for (let i = 0; i < 319; i += 2) {
-    c.globalAlpha = blue ? 0.53 : 0.13;
-    c.drawImage(reflection, 0, Math.max(0, 317 - i) * k, width, 2 * k, rand(-1, 1) * (3 + i * 0.07), 319 + i, 1200, 2.3);
-  }
-  c.globalAlpha = 1;
-  if (orange) haze(451, 438, 241, 442, glow, blue ? 0.76 : 0.72);
-  for (let i = 0; i < 4700; i++) {
-    const x = R() * 1200,
-      y = rand(319, 727),
-      w = rand(8, 60),
-      col = pick(R, [water, deep, shadow, sky, glow]);
-    mark(x, y, w, blue ? rand(1, 9) : rand(0.4, 1.7), blue ? col : graphite, blue ? R() * 0.53 : R() * 0.21, rand(-0.09, 0.09));
-  }
-  for (let i = 0; i < 680; i++) {
-    const y = rand(326, 720),
-      x = 446 + (R() + R() + R() - 1.5) * (58 + (y - 319) * 0.24);
-    const col = i % 3 === 0 ? sun : light,
-      on = i % 3 === 0 ? orange : gold;
-    mark(x, y, rand(4, 50), rand(1, 6), on ? col : graphite, on ? rand(0.3, 0.96) : R() * 0.09, rand(-0.09, 0.09));
-  }
-  const mist = rng(822);
-  if (art.time === 'firstLight') {
-    haze(495, 315, 860, 120, '#f2d4eb', .62);
-    haze(365, 395, 760, 75, '#cdd8fb', .42);
-  }
-  if (art.weather !== 'clear') {
-    c.globalAlpha = art.weather === 'rain' ? 0.37 : 0.15;
-    c.fillStyle = night ? '#202541' : '#688093';
-    c.fillRect(0, 0, 1200, 720);
-    for (let i = 0; i < 25; i++)
-      haze(mist() * 1200, 86 + mist() * 326, 220 + mist() * 390, 33 + mist() * 84, night ? '#adbdd8' : '#fff5ed', art.weather === 'mist' ? 0.36 : 0.09);
-  }
-  // 버드나무와 등꽃
-  for (let i = 0; i < 104; i++) {
-    const x = R() < 0.5 ? rand(-30, 299) : rand(720, 1250),
-      h = rand(0.2, 1) * (x < 400 ? 310 - x * 0.88 : 48 + (x - 720) * 0.61);
-    const vine = i % 3 === 1,
-      on = vine ? purple : green;
-    const bend = rand(-33, 14);
-    stroke(x, 0, x + bend, h, on ? pine : graphite, on ? 2 : 0.8, 0.59, 9);
-    for (let j = 0; j < h; j += 3) {
-      const X = x + ((18 * j) / h) * (1 - j / h) + (bend * j) / h,
-        dx = rand(-13, 13) * (1.2 - (j / h) * 0.7);
-      const col = pick(R, vine ? [violet, '#b997d4', '#edd6f8', deep] : forest);
-      const tip = j + rand(5, 20),
-        thickness = rand(2, 8);
-      stroke(X, j, X + dx, tip, on ? col : graphite, on ? thickness : 0.9, on ? 0.84 : 0.52, rand(-5, 5));
-    }
-  }
-  const groups = [
-    [62, 381, 0.43, 22],
-    [335, 354, 0.28, 9],
-    [705, 377, 0.42, 14],
-    [1101, 391, 0.53, 23],
-    [182, 506, 0.79, 18],
-    [885, 508, 0.82, 23],
-    [53, 686, 1.24, 15],
-    [552, 648, 1.13, 16],
-    [1163, 628, 1.09, 13],
-  ];
-  const pads = [],
-    flowers = [];
-  for (const [x, y, s, n] of groups) {
-    for (let j = 0; j < n; j++) {
-      const t = j * 2.4,
-        r = Math.sqrt(j) * s,
-        X = x + Math.cos(t) * r * 54,
-        Y = y + Math.sin(t) * r * 23;
-      pads.push([X, Y, s * rand(33, 71)]);
-      if (j === 0 || j === 5 || (j === 11 && n > 16)) flowers.push([X, Y, s * (j === 0 ? 1 : 0.69)]);
-    }
-  }
-  for (const [x, y, r] of pads) {
-    oval(x + 6, y + r * 0.21, r * 1.22, r * 0.42, purple ? violet : graphite, purple ? 0.78 : 0.1);
-    for (let i = 0; i < 13; i++) mark(x + rand(-r, r), y + r * rand(0.16, 0.7), r * rand(0.18, 1.13), rand(1, 5), purple ? shadow : graphite, purple ? 0.58 : 0.18);
-  }
-  for (const [x, y, r] of pads.sort((a, b) => a[1] - b[1])) {
-    c.save();
-    c.translate(x, y);
-    c.rotate(rand(-0.14, 0.14));
-    c.scale(1, rand(0.25, 0.45));
-    const a = rand(0.35, 2.9);
-    c.beginPath();
-    c.moveTo(0, 0);
-    c.arc(0, 0, r, a, a + TAU - 0.29);
-    c.closePath();
-    const padColor = pick(R, forest);
-    c.globalAlpha = 1;
-    c.fillStyle = green ? padColor : paper;
-    c.fill();
-    c.strokeStyle = green ? pine : graphite;
-    c.lineWidth = green ? 3 : 2;
-    c.stroke();
-    c.clip();
-    for (let j = 0; j < 31; j++) {
-      const X = rand(-r, r),
-        Y = rand(-r, r),
-        col = pick(R, Y < 0 ? forest.slice(2) : forest.slice(0, 4));
-      mark(X, Y, r * rand(0.24, 1), green ? r * 0.32 : 1.6, green ? col : graphite, green ? 0.63 : 0.39, rand(-0.42, 0.42));
-    }
-    c.restore();
-    mark(x - r * 0.28, y - r * 0.28, r * 0.69, 1.8, gold ? light : graphite, 0.73, -0.06);
-  }
-  let blossom = 0;
-  for (const [x, y, s] of flowers.sort((a, b) => a[1] - b[1])) {
-    const petals = art.bloom === 'quartet' ? PAIR_PAINTS[S.pair.reward[blossom++ % 4]] : POND_BLOOM[art.bloom];
-    for (let i = 0; i < 39; i++) {
-      const col = petals[1 + (i % 4)];
-      mark(x + rand(-24, 24) * s, y + rand(8, 67) * s, rand(3, 25) * s, rand(1, 6) * s, red ? col : graphite, red ? 0.41 : 0.09);
-    }
-    c.save();
-    c.translate(x, y);
-    c.scale(s, s);
-    for (let j = 0; j < 18; j++) {
-      const angle = ((j % 9) - 4) * 0.34 + rand(-0.17, 0.17),
-        l = rand(40, 57) * (j > 8 ? 0.68 : 1);
-      c.save();
-      c.rotate(angle);
-      c.beginPath();
-      c.moveTo(0, 4);
-      c.quadraticCurveTo(-19, -l * 0.49, 0, -l);
-      c.quadraticCurveTo(17, -l * 0.6, 0, 4);
-      c.globalAlpha = 1;
-      c.fillStyle = red ? petals[j < 9 ? 2 : 3] : paper;
-      c.fill();
-      c.lineWidth = 1.5;
-      c.strokeStyle = red ? petals[1] : graphite;
-      c.stroke();
-      stroke(0, 0, 0, -l * 0.83, red ? petals[1] : graphite, red ? 6 : 1.2, 0.6, -7);
-      stroke(3, -4, 1, -l + 2, red ? petals[4] : paper, 4, 0.96, 9);
-      c.restore();
-    }
-    for (let j = 0; j < 28; j++) mark(rand(-13, 12), rand(-12, 0), rand(2, 7), 5, gold ? (j % 2 ? '#ffb72b' : '#fff098') : graphite, 0.94);
-    c.restore();
-  }
-  if (art.weather === 'rain') {
-    for (let i = 0; i < 94; i++) {
-      const x = R() * 1200,
-        y = rand(337, 718),
-        r = rand(8, 33);
-      oval(x, y, r, r * 0.23, '#e5f4ff', 0.55, 1.7);
-      oval(x, y, r * 0.7, r * 0.16, '#d1edff', 0.44, 1);
-    }
-    for (let i = 0; i < 860; i++) {
-      const x = R() * 1200,
-        y = R() * 720;
-      stroke(x, y, x - 6, y + rand(11, 32), '#d5efff', rand(0.5, 1.5), rand(0.12, 0.54));
-    }
-  }
-  // 종이의 결
-  for (let i = 0; i < 18000; i++) {
-    c.fillStyle = i % 2 ? '#fff7dc' : '#261936';
-    c.globalAlpha = 0.11;
-    c.fillRect(R() * 1200, R() * 720, rand(0.6, 4), rand(0.6, 1.5));
-  }
-  return canvas;
-}
-
 function paintDiningBanner(ctx, w, hh) {
   const R = rng(131), u = w / 1000;
   ctx.fillStyle = C(236, 198, 70); ctx.fillRect(0, 0, w, hh);
@@ -1638,8 +873,8 @@ const ROOMS = {
     desc: '현관은 좁고 서늘하다. 초록 덧창 틈으로 마지막 햇빛이 비스듬히 들어와 바닥 타일 위에 주황색 줄을 긋는다. 벽에는 안개 낀 항구 그림과 액자에 넣은 낡은 신문 조각이 걸려 있다. 안쪽 복도로 통하는 문에는 놋쇠 숫자 자물쇠가 달려 있다.',
     hints: ['신문과 그림은 이야기를, 안경은 도구를 줍니다. 탁자 위 회색 안경부터 챙기세요.', '안경을 쓴 채로 「습작 캔버스」를 보세요. 색을 빼면 사라지는 숫자와 남는 숫자가 있습니다.', '흑백에서 사라지는 숫자를 왼쪽부터 읽으면 1872. 「인상, 해돋이」를 그린 해입니다.'] },
   salon: { name: '살롱-아틀리에', short: '살롱', fr: 'Le salon-atelier', floor: '1층', shard: 'violet',
-    desc: '모네가 처음 작업실로 쓰던 방이다. 벽에는 그가 팔지 않고 간직한 그림이 빼곡하다. 창가 이젤에는 그림자만 비어 있는 건초더미 그림이 서 있다. 옆에는 금빛 회중시계가 멈춰 있다.',
-    hints: ['「물감 쪽지」에 모네가 실제로 쓴 여섯 가지 색이 적혀 있습니다. 상자에서 그 색만 골라 팔레트에 짜세요.', '마법의 시계로 아침을 찾아보세요. 그림자 끝이 별에 닿도록 한 시간씩 조절하세요. 벽의 색상환도 단서입니다.', '시계의 비밀은 아침 8시, 빛나는 별을 누르면 풀립니다. 이젤에서는 코발트 블루와 진한 매더를 섞어 보라색 그림자를 칠하세요.'] },
+    desc: '모네가 처음 작업실로 쓰던 방이다. 나중에는 손님을 맞는 응접실이 되었고, 벽마다 그가 팔지 않고 간직한 그림이 빼곡하다. 창가 이젤에는 그림자 부분만 텅 빈 캔버스가 서 있고, 탁자 위 나무 상자에는 물감 튜브가 뒤섞여 있다.',
+    hints: ['「물감 쪽지」에 모네가 실제로 쓴 여섯 가지 색이 적혀 있습니다. 상자에서 그 색만 골라 팔레트에 짜세요.', '팔레트를 채웠다면 이젤로 가세요. 「벽의 색상환」에서 노란 햇빛의 맞은편 색을 찾으면 그림자 색이 나옵니다.', '노랑의 보색은 보라입니다. 코발트 블루와 진한 매더를 섞어 그림자를 칠하세요.'] },
   dining: { name: '노란 식당', fr: 'La salle à manger', floor: '1층', shard: 'yellow',
     desc: '벽도, 찬장도, 의자도 두 가지 톤의 노란색이다. 해가 진 뒤에도 방 안이 환하다. 벽을 따라 일본 목판화가 줄지어 걸려 있다. 식탁 위에는 색이 다른 얇은 나무판 세 장과 빈 종이 한 장이 놓여 있다.',
     hints: ['「판목 세 장」은 색마다 따로 깎은 나무판입니다. 판마다 찍힌 모서리 표시를 종이의 회색 홈에 맞추세요.', '판을 하나씩 고른 뒤 화살표로 옮기세요. ㄱ자 표시와 일자 표시가 회색 홈에 정확히 겹치면 그 판이 고정됩니다.', '세 판을 모두 맞추면 다리 아래 물결에 숫자가 드러납니다. 그 숫자는 부엌 정원 문의 비밀번호입니다.'] },
@@ -1675,11 +910,9 @@ function updateDiscovery() {
   if (S.solved.kitchen) ['flower', 'water', 'studio'].forEach(r => S.discovered[r] = true);
 }
 
-const PAIR_TITLE = '두 화가의 팔레트';
 const OBJ = {
   entrance: [
     { id: 'letter', name: '모네의 편지', ts: '겉봉에 “빛을 찾으러 온 젊은 화가에게”', icon: 'letter', open: openLetter },
-    { id: 'pair', name: PAIR_TITLE, ts: '둘이서 색을 설명하거나 혼자 기억해 보기', icon: 'palette', open: openPair, state: () => S.pair?.solved ? ['done','네 빛 발견'] : S.pair && ['item','도전 중'] },
     { id: 'sunrise', name: '항구 그림', ts: '안개 속에 뜬 주황색 해', icon: 'frame', open: openSunrise },
     { id: 'news', name: '신문 조각', ts: '1874년 4월 25일 자 『르 샤리바리』', icon: 'news', open: openNews },
     { id: 'glasses', name: '회색 안경', ts: '탁자 위에 놓인 동그란 안경', icon: 'glasses', open: openGlasses, state: () => S.items.glasses && ['item', '가방에 있음'] },
@@ -1687,7 +920,6 @@ const OBJ = {
     { id: 'lock', name: '복도 문 자물쇠', ts: '놋쇠 다이얼 네 칸', icon: 'lock', open: openEntranceLock, state: () => S.solved.entrance && ['done', '열림'] },
   ],
   salon: [
-    { id: 'watch', name: '마법의 시계', ts: '창밖의 시간을 바꾸는 회중시계', icon: 'watch', open: openMagicWatch, state: () => S.flags.watchClue && ['done', '새벽빛 발견'] },
     { id: 'quote', name: '물감 쪽지', ts: '모네가 쓰는 색 목록', icon: 'note', open: openPaletteQuote },
     { id: 'tubes', name: '물감 상자', ts: '뒤섞인 튜브 열 개', icon: 'tubes', open: openTubes, state: () => S.flags.palette && ['done', '팔레트 완성'] },
     { id: 'easel', name: '이젤 위 건초더미', ts: '그림자만 비어 있는 눈밭', icon: 'easel', open: openEasel, state: () => S.solved.salon && ['done', '완성'] },
@@ -1728,303 +960,6 @@ const OBJ = {
   ],
 };
 
-/* 두 화가의 팔레트 · 물감의 음영, 기본색, 밝은 면, 하이라이트, 관찰자의 색 표현 */
-const PAIR_PAINTS = {
-  sky:    ['하늘색', '#216d9d', '#50c6fa', '#a8e7ff', '#ebffff', '아주 밝고 맑은 파랑'],
-  iris:   ['붓꽃색', '#3f3489', '#7764e9', '#b1a2ff', '#e9e3ff', '보라 기운이 감도는 파랑'],
-  navy:   ['남색', '#142750', '#24499d', '#5976c1', '#c1d4ff', '밤하늘처럼 짙은 파랑'],
-  jade:   ['청록색', '#10525a', '#1dba9b', '#7ee3cc', '#c9fff2', '초록과 파랑이 섞인 색'],
-  rose:   ['장미색', '#952150', '#e74289', '#ff98c5', '#ffe1ed', '보라 기운이 도는 진한 분홍'],
-  coral:  ['다홍색', '#a53320', '#fa563b', '#ff9781', '#ffe3ce', '주황 기운이 도는 빨강'],
-  amber:  ['귤색', '#ab4a15', '#ff9427', '#ffc462', '#ffebbc', '잘 익은 귤처럼 짙은 주황'],
-  lemon:  ['레몬색', '#a78b18', '#f8e543', '#fff488', '#fffbd6', '햇살처럼 환한 노랑']
-};
-const PAIR_FLOWERS = [[151,382], [422,238], [696,389], [967,229]];
-const PAIR_SECONDS = 12;
-
-function newPairColors(previous) {
-  // 푸른 계열 두 가지를 포함해 명도와 색상의 차이를 말로 구분하게 한다.
-  const draw = pool => pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
-  const cool = ['sky', 'iris', 'navy', 'jade'], warm = ['rose', 'coral', 'amber', 'lemon'];
-  const pool = [draw(cool), draw(cool), draw(warm), draw(warm)];
-  const result = PAIR_FLOWERS.map(() => draw(pool));
-  if (previous && result.every((value, i) => value === previous[i])) result.reverse();
-  return result;
-}
-
-// 같은 수면에 꽃잎만 바꿔 그린다. 관찰자와 화가에게 같은 구도를 보여 준다.
-let pairWater;
-function paintPairWater() {
-  const canvas = mk(1120, 560), c = canvas.getContext('2d');
-  const { wash, mark, haze, stroke, oval } = landscapeBrushes(c);
-  const R = rng(2704), rand = (a,b) => a + R() * (b-a);
-  const water = ['#213d58','#376678','#7198aa','#9fbfc5','#537fa5','#857ea0','#b8aec3'];
-  const greens = ['#183f43','#285e5b','#5c8665','#8ea469','#c7c879'];
-  wash(0, 0, 1120, 560, ['#7ba3a4','#507795','#243c61']);
-  haze(535, 99, 453, 590, '#ffe7b9', .87);
-  for (let i = 0; i < 900; i++) {
-    const x = R()*1120, y = R()*560;
-    stroke(x, y, x+rand(-19,19), y+rand(30,138), pick(R, water), rand(3,29), .14, rand(-17,17));
-  }
-  for (let i = 0; i < 4500; i++) {
-    const x = R()*1120, y = R()*560;
-    const glint = Math.abs(x - 528) < R() * 260;
-    mark(x, y, rand(6,74), rand(2,10), glint ? pick(R,['#ffe9ba','#fff4cc','#f6c38b']) : pick(R,water), rand(.09,.58), rand(-.12,.12));
-  }
-  function pad(x, y, r) {
-    c.save();
-    c.translate(x,y);
-    c.rotate(rand(-.22,.22));
-    c.scale(1,.36);
-    oval(0,10,r+3,r,'#142848',.54);
-    c.beginPath();
-    const a = R()*TAU;
-    c.moveTo(0,0);
-    c.arc(0,0,r,a,a+TAU-.29);
-    c.closePath();
-    c.fillStyle = pick(R,greens.slice(1,4));
-    c.globalAlpha = 1;
-    c.fill();
-    c.clip();
-    for (let j = 0; j < 36; j++) {
-      const v = rand(-r,r);
-      mark(rand(-r,r),v,r*rand(.22,.93),r*rand(.1,.4),pick(R, v < 0 ? greens.slice(2) : greens.slice(0,3)),.61,rand(-.55,.55));
-    }
-    mark(0,-r*.7,1.55*r,r*.09,'#e6edb7',.9);
-    c.restore();
-  }
-  for (let i=0; i<64; i++) {
-    const [cx,cy] = pick(R, [[45,100],[244,240],[780,70],[1090,454],[346,555]]);
-    pad(cx+rand(-165,165), cy+rand(-102,102), rand(23,77));
-  }
-  for (let i=0; i<86; i++) {
-    const x = R()<.5 ? rand(-25,340) : rand(785,1140);
-    const height = rand(35,190)*Math.abs(x-557)/560;
-    const purple = i % 4 === 0;
-    const tilt = rand(-31,12);
-    stroke(x,0,x+tilt,height,greens[0],2,.65,-6);
-    for (let y=0; y<height; y+=5) {
-      const u = x + tilt*y/height + rand(-8,8);
-      stroke(u,y,u+rand(-13,6),y+rand(8,22),pick(R,purple ? ['#534991','#9581c1','#ddbbe6'] : greens),rand(3,9),.83,2);
-    }
-  }
-  for (const [x,y] of PAIR_FLOWERS) {
-    oval(x,y+16,134,36,'#d2edf0',.47,2);
-    pad(x-54,y-3,90);
-    pad(x+42,y+13,94);
-    oval(x,y,97,24,'#152938',.47);
-  }
-  return canvas;
-}
-
-function drawPair(canvas, colors) {
-  const c = canvas.getContext('2d');
-  c.drawImage(pairWater ||= paintPairWater(), 0, 0);
-  const { mark, stroke } = landscapeBrushes(c);
-  const R = rng(118);
-  PAIR_FLOWERS.forEach(([x,y], i) => {
-    const tones = PAIR_PAINTS[colors[i]] || ['', '#768187', '#d4d9ce', '#faf3df', '#fffff2'];
-    c.save();
-    c.translate(x,y);
-    for (let n=0; n<46; n++) {
-      mark((R()-.5)*129,44+R()*58,10+R()*42,1+R()*7,tones[1+n%4],.46,(R()-.5)*.16);
-    }
-    for (let row=0; row<3; row++) {
-      for (let j=-4; j<=4; j++) {
-        const len = (122 - row*29) * (.9+R()*.15);
-        c.save();
-        c.translate(j*2, row*6);
-        c.rotate(j*.326+(R()-.5)*.16);
-        const g = c.createLinearGradient(0, 4, 0, -len);
-        g.addColorStop(0, tones[1]);
-        g.addColorStop(.55, tones[2]);
-        g.addColorStop(1, tones[3]);
-        c.beginPath();
-        c.moveTo(0,3);
-        c.bezierCurveTo(-28,-len*.31,-19,-len*.73,0,-len);
-        c.bezierCurveTo(18,-len*.64,31,-len*.22,0,3);
-        c.globalAlpha = 1;
-        c.fillStyle = g;
-        c.fill();
-        c.strokeStyle = tones[1];
-        c.lineWidth = 2;
-        c.stroke();
-        stroke(5,-7,0,-len+6,tones[4],4,.9,13);
-        stroke(-3,-3,-1,-len*.8,tones[2],6,.7,-9);
-        c.restore();
-      }
-    }
-    for (let n=0; n<44; n++) mark((R()-.5)*51,6-R()*21,4+R()*9,7,n%2 ? '#ffb423' : '#fff294',1);
-    c.restore();
-  });
-}
-
-const pairAction = (text, onclick, primary = false) => h('button', { class: primary ? 'btn primary' : 'btn', onclick }, text);
-const pairActions = (...buttons) => h('div', { class:'pair-actions' }, buttons);
-function pairSheet(step, build) {
-  openSheet(PAIR_TITLE, 'La palette à deux  ·  ' + step, build, 'pair-sheet');
-}
-function pairBoard(colors, place, matches) {
-  const canvas = mk(1120,560);
-  const board = h('div', { class:'pair-board' }, canvas);
-  drawPair(canvas, colors);
-  PAIR_FLOWERS.forEach(([x,y], i) => {
-    const hit = matches?.[i];
-    const painted = PAIR_PAINTS[colors[i]];
-    const badge = h('span', null, i+1, matches && (hit ? ' ✓' : ' ×'));
-    const name = (i+1) + '번 수련 · ' + (painted ? painted[place ? 0 : 5] : '색칠 전') +
-      (matches ? hit ? ' · 일치' : ' · 다시 살펴보기' : '');
-    const attrs = {
-      class:'pair-patch' + (matches ? hit ? ' hit' : ' miss' : ''),
-      style:{left:x/11.2+'%', top:y/5.6+'%'}, 'aria-label':name
-    };
-    board.append(place
-      ? h('button', {...attrs, 'data-patch':i, onclick:() => place(i)}, badge)
-      : h('div', {...attrs, role:'img'}, badge));
-  });
-  return board;
-}
-function pairIntro(mode = 'duo', repeat = false) {
-  pairSheet('준비', body => {
-    const detail = h('p', { class:'pair-lead', 'aria-live':'polite' });
-    const choice = h('div', {class:'pair-mode', role:'group', 'aria-label':'참여 방법'});
-    function select(value) {
-      mode = value;
-      [...choice.children].forEach(x => x.setAttribute('aria-pressed', String(x.dataset.mode === mode)));
-      detail.textContent = mode === 'duo'
-        ? '관찰자만 12초 동안 그림을 봅니다. 화가는 잠시 눈을 돌렸다가 친구의 설명을 듣고 네 송이에 색을 입혀 주세요.'
-        : '12초 동안 네 송이의 번호와 꽃잎 색을 기억하세요. 그림이 가려지면 기억을 떠올려 직접 칠해 보세요.';
-    }
-    for (const [key, text] of [['duo','둘이서'], ['solo','혼자서']]) {
-      choice.append(h('button', {'data-mode':key, onclick:() => select(key)}, text));
-    }
-    select(mode);
-    const assist = h('input',{ type:'checkbox', checked:S.pair?.words });
-    const view = () => {
-      const prior = S.pair;
-      S.pair = {
-        mode, words:assist.checked, phase:'covered', solved:!!prior?.solved, reward:prior?.reward,
-        target:repeat ? prior.target : newPairColors(prior?.target),
-        placed:repeat ? prior.placed : [null,null,null,null]
-      };
-      save();
-      revealPair();
-    };
-    body.append(pairBoard([null,null,null,null]), choice, detail,
-      h('label', {class:'pair-assist'}, assist, '그림을 볼 때 색 설명도 함께 표시'),
-      pairActions(repeat && pairAction('돌아가기', openPair), pairAction('그림 보기', view, true)));
-  });
-}
-
-// 관찰 중에도 저장된 화면은 가림막이다. 창을 닫거나 탭을 전환해도 원본이 다시 나타나지 않는다.
-let pairVisible = false;
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden && pairVisible) passPair();
-});
-function revealPair() {
-  const p = S.pair;
-  pairSheet(p.mode === 'duo' ? '관찰자 차례' : '기억하기', body => {
-    pairVisible = true;
-    const bar = h('i'), time = h('strong',{role:'timer'}, PAIR_SECONDS+'초');
-    body.append(h('div',{class:'pair-clock'}, h('span',null,bar),time), pairBoard(p.target));
-    if (p.words) body.append(h('ol',{class:'pair-words'},p.target.map(key => h('li',null,PAIR_PAINTS[key][5]))));
-    body.append(
-      h('p',{class:'pair-lead'}, p.mode === 'duo' ? '몇 번 꽃이 어떤 색인가요? 친구가 떠올릴 수 있게 말해 보세요.' : '왼쪽부터 꽃잎 색을 마음속으로 불러 보세요.'),
-      pairActions(pairAction('그림 가리기', passPair, true)));
-    const end = performance.now() + PAIR_SECONDS*1000;
-    function tick(now) {
-      const left = (end-now)/1000;
-      if (left <= 0) return passPair();
-      bar.style.transform = 'scaleX(' + Math.min(1,left/PAIR_SECONDS) + ')';
-      time.textContent = Math.min(PAIR_SECONDS, Math.ceil(left)) + '초';
-      anim = requestAnimationFrame(tick);
-    }
-    anim = requestAnimationFrame(tick);
-  });
-}
-function passPair() {
-  const p = S.pair, duo = p.mode === 'duo', resume = p.phase === 'paint';
-  pairSheet(duo ? '화가 차례' : '기억한 색 찾기', body => {
-    body.append(h('div', {class:'pair-cover'}, icon('palette'),
-      h('h3', null, resume ? '칠하던 그림이 있어요' : duo ? '화가에게 화면을 건네주세요' : '그림을 가렸어요'),
-      h('p', null, duo ? '화가는 친구에게 꽃의 번호와 색을 물어보세요.' : '시간 제한 없이 네 송이의 색을 채워 보세요.'),
-      duo && h('p',{class:'pair-say'},'“어떤 파랑이야? 하늘처럼 밝아, 아니면 보랏빛이 돌아?”')),
-      pairActions(pairAction('그림 다시 보기', () => pairIntro(p.mode,true)),
-        pairAction(resume ? '이어서 배치하기' : '색 배치 시작', placePair, true)));
-  });
-}
-function placePair() {
-  const p = S.pair;
-  p.phase = 'paint';
-  save();
-  pairSheet(p.mode === 'duo' ? '설명을 듣고 칠하기' : '기억한 대로 칠하기', body => {
-    let selected;
-    const prompt = h('p',{ class:'pair-lead', role:'status' },'물감을 고른 뒤 꽃의 번호를 누르세요.');
-    const palette = h('div',{class:'pair-palette', role:'group', 'aria-label':'물감 여덟 가지'});
-    const compare = pairAction('그림 비교하기', comparePair, true);
-    compare.disabled = p.placed.includes(null);
-    const board = pairBoard(p.placed, i => {
-      if (!selected) {
-        prompt.textContent = '아래에서 물감을 먼저 골라 주세요.';
-        return;
-      }
-      p.placed[i] = selected;
-      save();
-      drawPair(board.firstElementChild, p.placed);
-      const label = (i+1) + '번 수련 · ' + PAIR_PAINTS[selected][0];
-      board.querySelector('[data-patch="' + i + '"]').setAttribute('aria-label',label);
-      compare.disabled = p.placed.includes(null);
-      prompt.textContent = label + '  /  ' + (compare.disabled ? '다음 물감을 고르세요.' : '네 송이를 모두 칠했어요. 그림을 비교해 보세요.');
-    });
-    for (const [key, [label,dark,base,light]] of Object.entries(PAIR_PAINTS)) {
-      const btn = h('button', {
-        'data-pigment':key, 'aria-pressed':'false', title:PAIR_PAINTS[key][5], onclick:() => {
-          selected = key;
-          for (const el of palette.children) el.setAttribute('aria-pressed',String(el===btn));
-          prompt.textContent = label + ' 물감으로 칠할 꽃을 누르세요.';
-        }
-      }, h('i',{style:{'--dark':dark,'--base':base,'--light':light}, 'aria-hidden':'true'}), label);
-      palette.append(btn);
-    }
-    body.append(board, prompt, palette,
-      pairActions(pairAction('그림 다시 보기', () => pairIntro(p.mode,true)),compare));
-  });
-}
-function comparePair() {
-  const p = S.pair;
-  const matches = p.placed.map((value,i) => value === p.target[i]);
-  const correct = matches.filter(Boolean).length, won = correct === matches.length;
-  p.phase = won ? 'done' : 'retry';
-  if (won) {
-    p.solved = true;
-    p.reward = p.target.slice();
-  }
-  save();
-  pairSheet(won ? '네 빛을 찾았어요' : '색 비교하기', body => {
-    const again = () => {
-      p.placed = p.placed.map((color,i) => matches[i] ? color : null);
-      placePair();
-    };
-    const feedback = won
-      ? '마지막 수련 그림에서 꽃잎 색을 ‘네 빛’으로 고르면 지금 맞춘 네 가지 색이 함께 피어납니다.'
-      : (p.mode === 'duo' ? '× 표시가 난 꽃을 다시 설명해 보세요. 처음 고른 색보다 밝았나요? 다른 색이 조금 섞여 보였나요?' : '× 표시가 난 꽃의 색을 다시 떠올려 보세요. 맞힌 꽃은 그대로 남습니다.');
-    body.append(pairBoard(p.placed, null, matches),
-      h('div',{class:'pair-result',role:'status'},
-        h('strong',null, correct+' / 4  ·  '+(won ? '네 송이 모두 완성!' : '꽃잎 색을 다시 살펴봐요')),
-        h('p',null,feedback)));
-    if (won) body.append(h('p',{class:'pair-lead'},p.mode === 'duo' ? '어떤 설명이 가장 잘 통했나요? 역할을 바꿔 한 번 더 해 보세요.' : '어떤 색이 가장 기억에 남았나요?'));
-    body.append(won ? pairActions(pairAction('다른 그림으로 도전', () => pairIntro(p.mode)),pairAction('계속 탐색하기',closeSheet,true))
-          : pairActions(pairAction('그림 다시 보기', () => pairIntro(p.mode,true)),pairAction('다시 도전하기',again,true)));
-  });
-}
-function openPair() {
-  S.seen['entrance.pair'] = true;
-  save();
-  if (!S.pair) return pairIntro();
-  if (S.pair.phase === 'done' || S.pair.phase === 'retry') return comparePair();
-  passPair();
-}
-
 /* ================= 진행 도우미 ================= */
 function toast(msg) { const box = $('#toasts'); while (box.children.length >= 2) box.firstElementChild.remove(); const t = h('div', { class: 'toast' }, msg); box.append(t); setTimeout(() => t.remove(), 2600); }
 function addNote(text, room = S.room) { if (S.notes.some(n => n.text === text)) return; S.notes.push({ room, text, t: S.elapsed }); save(); toast('수첩에 적었다: ' + (text.length > 34 ? text.slice(0, 34) + '…' : text)); }
@@ -2033,10 +968,7 @@ function addItem(id, label) { if (S.items[id]) return; S.items[id] = true; save(
 
 /* ================= 시트 ================= */
 let anim = null;
-function stopAnims() {
-  pairVisible = false;
-  if (anim) { cancelAnimationFrame(anim); anim = null; }
-}
+function stopAnims() { if (anim) { cancelAnimationFrame(anim); anim = null; } }
 let lastFocus = null;
 function openSheet(title, kicker, build, cls) {
   stopAnims();
@@ -2069,48 +1001,6 @@ function glassesToggle(onChange) {
 }
 function setWearing(v) { S.wearing = v; document.body.classList.toggle('wearing', v); repaintAll(); save(); if (use3D()) { if (G && G.mode === 'play') renderHUD(); } else if (S.phase !== 'title' && mainEl) { renderMain(); renderSide(); renderTop(); } }
 
-/* ----- 수련 스케치 ----- */
-function sketchPage(reveal = false) {
-  const total = S.shards.length;
-  const frame = h('div', { class: 'study-frame' });
-  const caption = h('figcaption', { 'aria-live': 'polite' });
-  const figure = h('figure', { class: 'study' }, frame, caption);
-  const prev = h('button', { class: 'btn small', 'aria-label': '이전 단계' }, '←');
-  const next = h('button', { class: 'btn small', 'aria-label': '다음 단계' }, '→');
-  const count = h('span');
-  let stage = total;
-  function show(n) {
-    stage = n;
-    const colors = S.shards.slice(0, n);
-    frame.replaceChildren(pondCanvas(colors, undefined, 960));
-    caption.textContent = n ? BRUSH_NOTES[colors[n - 1]] : '폐관 종이 울릴 때까지 그리던 수련 연못이다.';
-    prev.disabled = n === 0;
-    next.disabled = n === total;
-    count.textContent = n ? '빛 조각 ' + n + ' / 6' : '처음 스케치';
-  }
-  show(total);
-  if (reveal && !RM) {
-    const before = pondCanvas(S.shards.slice(0, -1), undefined, 960);
-    before.setAttribute('aria-hidden', 'true');
-    before.addEventListener('animationend', () => before.remove(), { once: true });
-    frame.append(before);
-  } else if (!reveal && total) {
-    prev.onclick = () => show(stage - 1);
-    next.onclick = () => show(stage + 1);
-    figure.append(h('div', { class: 'study-steps' }, prev, count, next));
-  }
-  const hint =
-    total === 6
-      ? '여섯 빛이 모두 모였다. 수련 아틀리에에서 마지막 빛을 고르자.'
-      : total
-        ? '수첩의 ‘내 스케치’에서 처음부터 다시 볼 수 있다.'
-        : '빛 조각을 찾을 때마다 수첩 속 연못에 색이 돌아온다.';
-  if (S.phase !== 'end' && (!total || total === 6 || (reveal && total === 1))) {
-    figure.append(h('p', { class: 'muted small' }, hint));
-  }
-  return figure;
-}
-
 /* ----- 빛 조각 획득 ----- */
 function gainShard(id, room, paras, extra) {
   if (!S.shards.includes(id)) S.shards.push(id);
@@ -2118,9 +1008,9 @@ function gainShard(id, room, paras, extra) {
   const sh = SHARDS[id];
   openSheet('빛 조각을 찾았다', ROOMS[room].name, body => {
     body.append(h('div', { class: 'reveal' },
-      h('div', { class: 'reveal-light' }, h('div', { class: 'orb', style: { '--c': sh.col } }),
-        h('div', null, h('h3', null, sh.title), h('p', { class: 'muted' }, `빛 조각 ${S.shards.length} / 6`))),
-      sketchPage(true),
+      h('div', { class: 'orb', style: { '--c': sh.col } }),
+      h('h3', null, sh.title),
+      h('p', { class: 'muted' }, `빛 조각 ${S.shards.length} / 6`),
       h('div', { class: 'txt' }, paras.map(p => h('p', { style: { marginBottom: '.7em' } }, p))),
       extra || null,
       h('button', { class: 'btn primary', onclick: closeSheet }, '계속 탐색하기')));
@@ -2264,225 +1154,12 @@ function openTubes() {
   });
 }
 function paletteBoard(list) { return h('div', { class: 'palette-board' }, list.map(t => h('span', { class: 'blob', title: t.ko, style: { '--c': rgbCss(t.c) } }))); }
-// 한 바퀴가 하루다. 정오는 위, 자정은 아래에 놓아 바늘이 해를 따라가게 한다.
-function drawWatchFace(c, hour) {
-  const { stroke, oval } = landscapeBrushes(c);
-  const brass = c.createLinearGradient(-200, -230, 190, 245);
-  ['#865126', '#fce399', '#bd7832', '#fff2b5', '#965327', '#f0b961'].forEach((col, i) => brass.addColorStop(i / 5, col));
-  oval(0, 0, 244, 244, brass);
-  oval(0, 0, 238, 238, '#75421d', 0.9, 4);
-  oval(0, 0, 221, 221, '#37271f');
-  oval(0, 0, 215, 215, '#f6dfac');
-  const dial = c.createLinearGradient(0, -210, 0, 210);
-  dial.addColorStop(0, '#39534e');
-  dial.addColorStop(0.53, '#143233');
-  dial.addColorStop(1, '#111b31');
-  oval(0, 0, 208, 208, dial);
-  oval(0, 0, 129, 129, '#d8b878', 0.64, 2);
-  c.textAlign = 'center';
-  c.textBaseline = 'middle';
-  for (let i = 0; i < 48; i++) {
-    const a = (i * TAU) / 48 + Math.PI / 2,
-      x = Math.cos(a),
-      y = Math.sin(a);
-    const r = i % 4 === 0 ? 179 : i % 2 === 0 ? 185 : 192;
-    stroke(x * r, y * r, x * 200, y * 200, '#f6d99d', i % 4 === 0 ? 4 : 2);
-    if (i % 4 === 0) {
-      c.font = 'bold 32px Georgia,serif';
-      c.fillStyle = '#ffebc7';
-      c.fillText(i / 2, x * 155, y * 155 + 2);
-    }
-  }
-  for (let i = 0; i < 12; i++) {
-    const a = (i * TAU) / 12;
-    stroke(Math.cos(a) * 24, -77 + Math.sin(a) * 24, Math.cos(a) * 33, -77 + Math.sin(a) * 33, '#ffd577', 3);
-  }
-  oval(0, -77, 16, 16, '#ffd577');
-  oval(0, 79, 21, 21, '#e7e4cb');
-  oval(9, 72, 19, 19, '#162635');
-  c.font = 'italic 27px Georgia,serif';
-  c.fillStyle = '#e8c083';
-  c.fillText('Giverny', 0, 36);
-  c.save();
-  c.rotate((hour * TAU) / 24 + Math.PI);
-  c.shadowColor = '#12151b';
-  c.shadowBlur = 9;
-  c.shadowOffsetX = 3;
-  c.shadowOffsetY = 5;
-  c.beginPath();
-  c.moveTo(0, -135);
-  c.lineTo(13, -90);
-  c.lineTo(6, -65);
-  c.lineTo(6, 41);
-  c.lineTo(-6, 41);
-  c.lineTo(-6, -65);
-  c.lineTo(-13, -90);
-  c.closePath();
-  c.fillStyle = '#ffcb60';
-  c.fill();
-  c.shadowBlur = 0;
-  c.shadowOffsetY = c.shadowOffsetX = 0;
-  stroke(0, -116, 0, -11, '#fff7d1', 4);
-  oval(0, 0, 19, 19, '#9c5a30');
-  oval(0, 0, 14, 14, '#ffe3a0');
-  oval(0, 0, 8, 8, '#674321');
-  c.restore();
-}
-function drawPocketWatch(canvas, hour) {
-  const c = canvas.getContext('2d'),
-    { oval, stroke } = landscapeBrushes(c);
-  c.clearRect(0, 0, 500, 610);
-  oval(250, 55, 45, 45, '#a76a31', 1, 14);
-  oval(250, 54, 43, 43, '#f4d491', 1, 6);
-  c.fillStyle = '#c79042';
-  c.fillRect(220, 82, 60, 34);
-  for (let i = 223; i < 280; i += 7) stroke(i, 84, i, 114, '#f5d38d', 3);
-  c.save();
-  c.translate(250, 359);
-  drawWatchFace(c, hour);
-  c.restore();
-}
-function watchPeriod(hour) {
-  if (hour < 4 || hour >= 19) return ['밤', '달빛이 눈밭을 은빛과 짙은 남색으로 나눈다.'];
-  if (hour < 7) return ['새벽', '푸른 안개에 먼 산과 마을의 경계가 흐려진다.'];
-  if (hour < 11) return ['아침', '왼쪽에서 비치는 햇빛이 눈밭에 보랏빛 그림자를 만든다.'];
-  if (hour < 14) return ['한낮', '해가 높아지자 그림자가 건초더미 발밑으로 짧아졌다.'];
-  if (hour < 17) return ['오후', '해가 오른쪽으로 기울면서 그림자는 왼쪽으로 뻗는다.'];
-  return ['해 질 녘', '주황빛이 눈 위에 번지고 그림자가 왼쪽으로 길어진다.'];
-}
-function openMagicWatch() {
-  S.seen['salon.watch'] = true;
-  openSheet(
-    '시간을 움직이는 마법의 시계',
-    'La montre de poche',
-    b => {
-      const scene = mk(1000, 600),
-        dial = mk(500, 610);
-      scene.setAttribute('role', 'img');
-      dial.className = 'watch-face';
-      dial.tabIndex = 0;
-      dial.setAttribute('role', 'slider');
-      dial.setAttribute('aria-label', '회중시계 바늘');
-      dial.setAttribute('aria-valuemin', '0');
-      dial.setAttribute('aria-valuemax', '23');
-      const [x, y] = shadowTip(SECRET_HOUR);
-      const star = h('button', { class: 'snow-star', style: { left: x / 10 + '%', top: y / 6 + '%' }, 'aria-label': '눈밭의 별' }, '✦');
-      const time = h('output'),
-        caption = h('figcaption'),
-        message = h('p', { 'aria-live': 'polite' });
-      const clue = h('div', { class: 'watch-riddle' }, message);
-      const prev = h('button', { class: 'btn', 'aria-label': '한 시간 전', onclick: () => turn(hour - 1) }, '−');
-      const next = h('button', { class: 'btn', 'aria-label': '한 시간 후', onclick: () => turn(hour + 1) }, '+');
-      const stops = h('div', { class: 'watch-stops', role: 'group', 'aria-label': '시간대 바로 가기' });
-      for (const [value, label] of WATCH_STOPS) {
-        const [sky, rim] = watchLight(value);
-        stops.append(h('button', { onclick: () => turn(value) }, h('i', { style: { background: 'linear-gradient(' + sky + ',' + rim + ')' } }), label));
-      }
-      b.append(
-        h(
-          'div',
-          { class: 'watch-layout' },
-          h('figure', { class: 'watch-landscape' }, h('div', { class: 'watch-window' }, scene, star), caption),
-          h(
-            'div',
-            { class: 'watch-controls' },
-            dial,
-            h('div', { class: 'watch-readout' }, prev, time, next),
-            h('p', null, '바늘을 돌리거나 눈금을 눌러 보세요. 한 바퀴가 하루입니다.')
-          )
-        ),
-        stops,
-        clue
-      );
-      let hour;
-      function guide() {
-        clue.replaceChildren(message);
-        if (S.flags.watchClue) {
-          message.replaceChildren(
-            h('strong', null, '새벽빛을 찾았다! '),
-            '코발트 블루와 진한 매더를 섞으면 보랏빛 그림자가 된다. 수첩에 단서를 적었다. 마지막 수련 그림에도 새벽빛을 쓸 수 있다.'
-          );
-          if (!S.solved.salon)
-            clue.append(h('button', { class: 'btn primary', onclick: () => (S.flags.palette ? openEasel() : openTubes()) }, S.flags.palette ? '이젤로 가기' : '물감 상자 열기'));
-        } else if (hour === SECRET_HOUR) {
-          message.replaceChildren(h('strong', null, '별이 빛난다! '), '그림자 끝에 떠오른 별을 눌러 보세요.');
-        } else {
-          message.replaceChildren(h('strong', null, '시계 뒷면의 글귀  '), '“아침 햇살이 비칠 때, 건초더미의 그림자 끝을 눈밭의 별에 맞춰 보게.”');
-        }
-      }
-      function turn(value) {
-        const newHour = (value + 24) % 24;
-        if (newHour === hour) return;
-        hour = newHour;
-        S.flags.watchHour = hour;
-        const [label, detail] = watchPeriod(hour),
-          text = String(hour).padStart(2, '0') + ':00';
-        time.replaceChildren(text, h('small', null, label));
-        dial.setAttribute('aria-valuenow', hour);
-        dial.setAttribute('aria-valuetext', label + ' ' + hour + '시');
-        scene.setAttribute('aria-label', label + '의 건초더미. ' + detail);
-        caption.textContent = detail;
-        paintWatchField(scene.getContext('2d'), scene.width, scene.height, hour);
-        drawPocketWatch(dial, hour);
-        star.classList.toggle('lit', hour === SECRET_HOUR);
-        WATCH_STOPS.forEach(([n], i) => stops.children[i].setAttribute('aria-pressed', String(hour === n)));
-        guide();
-        save();
-      }
-      function point(e) {
-        const rect = dial.getBoundingClientRect(),
-          x = ((e.clientX - rect.left) / rect.width) * 500 - 250,
-          y = ((e.clientY - rect.top) / rect.height) * 610 - 359;
-        if (Math.hypot(x, y) < 36) return;
-        turn(Math.round(((Math.atan2(y, x) - Math.PI / 2) * 24) / TAU));
-      }
-      dial.onpointerdown = e => {
-        if (e.isPrimary && e.button === 0) {
-          dial.setPointerCapture(e.pointerId);
-          point(e);
-        }
-      };
-      dial.onpointermove = e => {
-        if (dial.hasPointerCapture(e.pointerId)) point(e);
-      };
-      dial.onkeydown = e => {
-        const values = { ArrowLeft: hour - 1, ArrowDown: hour - 1, ArrowRight: hour + 1, ArrowUp: hour + 1, Home: 0, End: 23 };
-        if (Object.hasOwn(values, e.key)) {
-          e.preventDefault();
-          turn(values[e.key]);
-        }
-      };
-      star.onclick = () => {
-        if (hour !== SECRET_HOUR) {
-          if (S.flags.watchClue) return turn(SECRET_HOUR);
-          message.textContent =
-            hour === 7
-              ? '그림자가 별을 조금 지나쳤다. 한 시간 뒤를 살펴보자.'
-              : hour === 9
-                ? '그림자가 별에 조금 못 미친다. 한 시간 전을 살펴보자.'
-                : '별은 아직 잠들어 있다. 아침이 되면 한 시간씩 움직여 보자.';
-          return;
-        }
-        if (!S.flags.watchClue) {
-          S.flags.watchClue = true;
-          addNote('아침 8시의 별. 코발트 블루와 진한 매더를 섞으면 보랏빛 그림자가 된다. 수련 그림에 새벽빛을 쓸 수 있다.', 'salon');
-          guide();
-        }
-      };
-      turn(watchHour());
-    },
-    'watch-sheet'
-  );
-}
-
 function openEasel() {
   openSheet('이젤 위 건초더미', 'Meule, effet de neige', b => {
     if (S.solved.salon) { addCard('haystack'); b.append(artWrap(paint((c, w, hh) => paintHaystack(c, w, hh, { shadow: VIOLET }), 960, 600, { label: '보랏빛 그림자가 드리운 눈 속의 건초더미' })), h('p', null, '보랏빛 그림자가 눈밭 위에 길게 누웠다.')); if (hasArt('haystack')) b.append(h('p', { class: 'muted small' }, '모네의 실제 그림과 비교해 보자. 그림자에 어떤 색이 들어 있나?'), artWrap(artCanvas('haystack', paintHaystack, 1100, 1.4, '눈 덮인 들판의 건초더미. 그림자가 푸르고 보랏빛이다')), plate('Meule, effet de neige, le matin', CARDS.haystack.t + ' ' + CARDS.haystack.y + ' · ' + CARDS.haystack.where)); return; }
     let shadow = null;
     const cv = paint((c, w, hh) => paintHaystack(c, w, hh, { shadow }), 960, 600, { label: '그림자 부분이 비어 있는 눈 속의 건초더미' });
     b.append(artWrap(cv), note(['그림자를 칠해 주게. 단, 검정은 금물이야. 햇빛이 무슨 색이었는지 먼저 보게.'], '— C. M.'));
-    if (S.flags.watchClue) b.append(fact('아침 8시의 그림자처럼 코발트 블루와 진한 매더를 섞어 보자.', '회중시계의 단서'));
-    else b.append(h('div', { class: 'row' }, h('button', { class: 'btn', onclick: openMagicWatch }, '마법의 시계로 그림자 살펴보기')));
     if (!S.flags.palette) { b.append(h('p', { class: 'msg bad' }, '팔레트가 비어 있다. 먼저 물감 상자에서 물감을 골라 짜 두어야 한다.')); return; }
     const pal = TUBES.filter(t => t.ok); const sel = [];
     const res = h('div', { class: 'big' }), resName = h('b', null, '두 가지 물감을 고르세요');
@@ -2856,10 +1533,9 @@ function wheelOK(arr) {
   return idx.every((v, i) => (idx[(i + 1) % 6] - v + 6) % 6 === 1) || idx.every((v, i) => (v - idx[(i + 1) % 6] + 6) % 6 === 1);
 }
 function openWheelDoor() {
-  if (S.phase === 'play' && wheelOK(S.wheel)) { openAtelier(); return; }
   openSheet('빛의 문', 'La porte de lumière', b => {
     if (S.solved.studio) { b.append(p_('문은 활짝 열려 있다.'), h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => { closeSheet(); render(); } }, '엔딩 다시 보기'))); return; }
-    let sel = null, spinning = false;
+    let sel = null;
     const m = msgEl();
     const svgWrap = h('div');
     const tray = h('div', { class: 'tray', role: 'group', 'aria-label': '가진 빛 조각' });
@@ -2881,7 +1557,6 @@ function openWheelDoor() {
         btn.addEventListener('click', () => { sel = sel === k ? null : k; draw(); }); tray.append(btn); });
     };
     const clickSlot = i => {
-      if (spinning) return;
       if (sel) { const prev = S.wheel.indexOf(sel); if (prev >= 0) S.wheel[prev] = null; S.wheel[i] = sel; sel = null; }
       else if (S.wheel[i]) S.wheel[i] = null;
       else { setMsg(m, '아래에서 빛 조각을 먼저 고르세요.', 'bad'); return; }
@@ -2891,13 +1566,9 @@ function openWheelDoor() {
       const filled = S.wheel.filter(Boolean).length;
       if (filled < 6) { setMsg(m, S.shards.length < 6 ? `빛 조각 ${S.shards.length} / 6. 아직 찾지 못한 빛이 있다.` : `${filled} / 6 칸을 채웠다.`, ''); return; }
       if (wheelOK(S.wheel)) {
-        spinning = true;
-        S.endTime = S.elapsed; S.endDate = new Date().toISOString().slice(0, 10); save();
         setMsg(m, '고리가 천천히 돌기 시작한다…', 'good');
         const ring = svgWrap.querySelector('#ring'); if (ring) ring.classList.add('spin');
-        setTimeout(() => {
-          if (svgWrap.isConnected && !$('#overlay').hidden) openAtelier();
-        }, RM ? 400 : 2300);
+        setTimeout(finishGame, RM ? 400 : 2300);
       } else {
         const pairs = [0, 1, 2].filter(i => COMP[S.wheel[i]] === S.wheel[i + 3]).length;
         setMsg(m, `고리가 멈칫하더니 다시 풀린다. 마주 보는 보색 쌍 ${pairs} / 3.`, 'bad'); shake(svgWrap);
@@ -2910,234 +1581,9 @@ function openWheelDoor() {
     draw(); evaluate();
   });
 }
-/* ----- 마지막 빛과 서명 ----- */
-const workTitle = art => art.title.trim() || '수련, ' + POND_LIGHT[art.time][0];
-const artistName = () => S.name || '이름 없는 젊은 화가';
-
-// 서명은 화면 크기와 상관없이 360 × 100 좌표계의 획으로 저장한다.
-function drawInk(c, strokes) {
-  c.lineWidth = 2.7;
-  c.lineCap = 'round';
-  c.lineJoin = 'round';
-  c.strokeStyle = '#34313c';
-  for (const line of strokes) {
-    c.beginPath();
-    c.moveTo(line[0], line[1]);
-    if (line.length === 2) c.lineTo(line[0] + 0.1, line[1]);
-    for (let i = 2; i < line.length; i += 2) c.lineTo(line[i], line[i + 1]);
-    c.stroke();
-  }
-}
-function signPad(art, onChange) {
-  const pad = mk(720, 200),
-    c = pad.getContext('2d');
-  pad.className = 'pen-pad';
-  pad.setAttribute('aria-label', '손가락이나 마우스로 서명하기');
-  c.scale(2, 2);
-  let pen = null;
-  function refresh() {
-    c.clearRect(0, 0, 360, 100);
-    if (art.ink.length) drawInk(c, art.ink);
-    else {
-      c.fillStyle = '#776b5d';
-      c.textAlign = 'center';
-      c.font = '18px "Gowun Dodum", sans-serif';
-      c.fillText('여기에 직접 서명해 보세요', 180, 56);
-    }
-  }
-  function point(e) {
-    if (e.pointerId !== pen) return;
-    const r = pad.getBoundingClientRect(),
-      line = art.ink[art.ink.length - 1];
-    const x = Math.round(clamp(((e.clientX - r.left) / r.width) * 360, 0, 360));
-    const y = Math.round(clamp(((e.clientY - r.top) / r.height) * 100, 0, 100));
-    if (line.length >= 2048 || (line[line.length - 2] === x && line[line.length - 1] === y)) return;
-    line.push(x, y);
-    refresh();
-  }
-  pad.onpointerdown = e => {
-    if (pen !== null || e.button !== 0) return;
-    if (art.ink.length >= 100) {
-      toast('서명란이 가득 찼습니다. 지우고 다시 써 주세요.');
-      return;
-    }
-    pen = e.pointerId;
-    pad.setPointerCapture(pen);
-    art.ink.push([]);
-    point(e);
-  };
-  pad.onpointermove = point;
-  pad.onlostpointercapture = e => {
-    if (e.pointerId === pen) {
-      pen = null;
-      onChange();
-    }
-  };
-  const erase = h(
-    'button',
-    {
-      onclick: () => {
-        pen = null;
-        art.ink = [];
-        refresh();
-        onChange();
-      },
-    },
-    '서명 지우기'
-  );
-  refresh();
-  return h('div', null, h('div', { class: 'pen-label' }, '서명 · 비워 두면 이름으로 서명해요', erase), pad);
-}
-
-function printArtwork(canvas, scene, art) {
-  const c = canvas.getContext('2d'),
-    scale = canvas.width / 1920;
-  c.save();
-  c.scale(scale, scale);
-  c.fillStyle = '#faf2e2';
-  c.fillRect(0, 0, 1920, 1320);
-  c.drawImage(scene, 60, 60, 1800, 1080);
-  c.fillStyle = '#253d39';
-  c.font = '56px "Song Myung", serif';
-  c.fillText(workTitle(art), 66, 1221, 1220);
-  c.fillStyle = '#766755';
-  c.font = '31px "Gowun Dodum", sans-serif';
-  const desc = [POND_LIGHT[art.time][0], POND_WEATHER[art.weather], bloomChoices()[art.bloom][0] + ' 수련'].join('  ·  ');
-  c.fillText((art.ink.length ? artistName() : '지베르니의 빛') + '    /    ' + desc, 68, 1278, 1270);
-  if (art.ink.length) {
-    c.translate(1400, 1166);
-    c.scale(1.25, 1.25);
-    drawInk(c, art.ink);
-  } else {
-    c.textAlign = 'right';
-    c.fillStyle = '#353342';
-    c.font = '68px "Nanum Pen Script", cursive';
-    c.fillText(artistName(), 1846, 1253, 482);
-  }
-  c.restore();
-  canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', workTitle(art) + ' · ' + artistName() + ' · ' + desc);
-}
-function artworkPrint(art, fullSize = false) {
-  const canvas = mk(fullSize ? 1920 : 1280, fullSize ? 1320 : 880);
-  canvas.className = 'print';
-  printArtwork(canvas, pondCanvas(WHEEL, art, fullSize ? 1800 : 1200), art);
-  return canvas;
-}
-function downloadArtwork(art) {
-  const file = (workTitle(art) + ' - ' + artistName()).replace(/[\\/:*?"<>|]/g, '_') + '.png';
-  const image = artworkPrint(art, true);
-  image.toBlob(blob => {
-    if (!blob) {
-      toast('그림을 저장하지 못했습니다. 다시 시도해 주세요.');
-      return;
-    }
-    const url = URL.createObjectURL(blob);
-    const link = h('a', { download: file, href: url });
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-  }, 'image/png');
-}
-function openAtelier() {
-  const editing = S.phase === 'end';
-  if (!editing && S.endTime == null) {
-    S.endTime = S.elapsed;
-    S.endDate = new Date().toISOString().slice(0, 10);
-  }
-  // 탈출 전에는 작업 중에도 저장한다. 완성작을 다시 열면 적용 전까지 원본을 둔다.
-  const art = editing ? JSON.parse(JSON.stringify(S.artwork || newArtwork())) : (S.artwork ||= newArtwork());
-  openSheet(
-    '내 수련 완성하기',
-    'Les Nymphéas',
-    body => {
-      const preview = mk(1280, 880);
-      preview.className = 'print';
-      const title = h('input', { id: 'art-title', maxlength: 30, value: art.title });
-      let scene;
-      function update(repaint = false) {
-        if (repaint) scene = pondCanvas(WHEEL, art);
-        title.placeholder = '수련, ' + POND_LIGHT[art.time][0];
-        printArtwork(preview, scene, art);
-        if (!editing) save();
-      }
-      function choices(key, label, options) {
-        const group = h('div', { class: 'choices' });
-        for (const [value, opt] of Object.entries(options)) {
-          if (key === 'time' && value === 'firstLight' && !S.flags.watchClue) continue;
-          const btn = h(
-            'button',
-            { 'aria-pressed': String(value === art[key]) },
-            key === 'bloom' ? h('i', { style: { background: value === 'quartet'
-              ? 'conic-gradient(' + opt.slice(1).map((color, i) => color + ' ' + i*25 + '% ' + (i+1)*25 + '%').join(',') + ')'
-              : opt[3] }, 'aria-hidden': 'true' }) : null,
-            Array.isArray(opt) ? opt[0] : opt
-          );
-          btn.onclick = () => {
-            if (art[key] === value) return;
-            art[key] = value;
-            for (const child of group.children) child.setAttribute('aria-pressed', String(child === btn));
-            update(true);
-          };
-          group.append(btn);
-        }
-        return h('fieldset', null, h('legend', null, label), group);
-      }
-      title.oninput = () => {
-        art.title = title.value;
-        update();
-      };
-      const done = h(
-        'button',
-        {
-          class: 'btn primary',
-          onclick: () => {
-            done.disabled = true;
-            S.artwork = art;
-            save();
-            if (editing) {
-              closeSheet();
-              if (use3D()) {
-                mainEl.replaceChildren();
-                renderEnding();
-              }
-            } else finishGame();
-          },
-        },
-        editing ? '작품에 반영하기' : '완성하고 빛의 문 열기'
-      );
-      update(true);
-      body.append(
-        h(
-          'div',
-          { class: 'studio-grid' },
-          h('div', { class: 'studio-view' }, preview, h('p', null, '“젊은 화가여, 자네는 어떤 빛을 기억하고 싶은가?”')),
-          h(
-            'div',
-            { class: 'art-options' },
-            choices('time', S.flags.watchClue ? '시간대 · 회중시계로 찾은 새벽' : '시간대', POND_LIGHT),
-            choices('weather', '날씨', POND_WEATHER),
-            choices('bloom', S.pair?.solved ? '수련 꽃잎 · 두 화가의 팔레트로 찾은 네 빛' : '수련 꽃잎', bloomChoices()),
-            h('div', null, h('label', { for: 'art-title' }, '작품 제목'), title),
-            signPad(art, () => update()),
-            h('div', { class: 'art-actions' }, done),
-            h(
-              'p',
-              { class: 'muted small' },
-              editing ? '닫으면 수정한 내용은 반영되지 않습니다.' : '탈출 시계가 멈췄습니다. 완성한 그림은 다음 화면에서 저장하거나 다시 그릴 수 있습니다.'
-            )
-          )
-        )
-      );
-    },
-    'studio-edit'
-  );
-}
-
 function finishGame() {
   if (use3D()) return finishGame3D();
-  S.solved.studio = true; S.phase = 'end'; addCard('orangerie'); save();
+  S.solved.studio = true; S.phase = 'end'; S.endTime = S.elapsed; S.endDate = new Date().toISOString().slice(0, 10); addCard('orangerie'); save();
   closeSheet(); window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
 }
 
@@ -3150,12 +1596,7 @@ function openNotebook(tab = 'notes') {
     const show = which => {
       tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x.dataset.t === which));
       pane.innerHTML = '';
-      if (which === 'sketch') {
-        pane.append(sketchPage());
-      } else if (which === 'notes') {
-        if (S.phase === 'play') pane.append(h('button', {class:'pair-link', onclick:openPair},
-          icon('palette'), h('span', null, h('strong',null,PAIR_TITLE),
-            h('small',null,S.pair?.solved ? '네 빛을 찾았어요 · 다시 도전하기' : '둘이서 설명하기 · 혼자서 기억하기'))));
+      if (which === 'notes') {
         if (!S.notes.length) pane.append(h('p', { class: 'muted' }, '아직 적은 것이 없다. 방 안의 물건을 살펴보면 중요한 내용이 자동으로 적힌다.'));
         else pane.append(h('ul', { class: 'notes' }, S.notes.slice().reverse().map(n => h('li', null, h('span', { class: 'where' }, ROOMS[n.room] ? ROOMS[n.room].name : ''), h('span', null, n.text)))));
       } else {
@@ -3169,8 +1610,7 @@ function openNotebook(tab = 'notes') {
         })));
       }
     };
-    const pages = [['notes', '관찰 노트'], ['cards', '작품 도감'], ['sketch', '내 스케치']];
-    pages.forEach(([k, l]) => { const btn = h('button', { role: 'tab', 'data-t': k }, l); btn.addEventListener('click', () => show(k)); tabs.append(btn); });
+    [['notes', '관찰 노트'], ['cards', '작품 도감']].forEach(([k, l]) => { const btn = h('button', { role: 'tab', 'data-t': k }, l); btn.addEventListener('click', () => show(k)); tabs.append(btn); });
     b.append(tabs, pane); show(tab);
   });
 }
@@ -3464,48 +1904,12 @@ function wallPanel(P, sp, wall, a, b, y0, y1, H, mat) {
   return M(P, geo, mat, w.pos, { rot: [0, w.ry, 0] });
 }
 function plaque(p, text, pos, w = .82) { const m = M(p, new T.PlaneGeometry(w, w * 112 / 512), basic({ map: plaqueTex(text), transparent: true }), pos, { cast: false, recv: false }); m.raycast = () => {}; return m; }
-// 시계 바늘을 돌려도 창문과 시계판에 쓸 텍스처는 각각 한 장만 보관한다.
-function watchTexture(face) {
-  const tex = ctex(face ? 'watch-face' : 'watch-field', face ? 512 : 1000, face ? 512 : 600, () => {});
-  const hour = watchHour();
-  if (tex.watchHour !== hour) {
-    const ctx = tex.image.getContext('2d');
-    if (face) {
-      ctx.save();
-      ctx.translate(256, 256);
-      ctx.scale(1.06, 1.06);
-      drawWatchFace(ctx, hour);
-      ctx.restore();
-    } else paintWatchField(ctx, 1000, 600, hour);
-    tex.watchHour = hour;
-    tex.needsUpdate = true;
-  }
-  return tex;
-}
-function watchStand(p) {
-  const brass = toon('#dba04c');
-  table(p, [-1.62, 0, -1.06], 0.68, 0.54, 0.92, '#69462e');
-  const g = faceTo(grp(p, [-1.62, 1.16, -1.06]), 2, -0.6);
-  g.rotation.order = 'YXZ';
-  g.rotation.x = -0.23;
-  CY(g, 0.225, 0.225, 0.066, brass, [0, 0, 0], { rot: [PI / 2, 0, 0], seg: 48 });
-  M(g, new T.CircleGeometry(0.211, 64), basic({ map: watchTexture(true) }), [0, 0, 0.035]);
-  M(g, new T.TorusGeometry(0.214, 0.012, 10, 52), brass, [0, 0, 0.033]);
-  CY(g, 0.035, 0.035, 0.048, brass, [0, 0.24, 0]);
-  M(g, new T.TorusGeometry(0.054, 0.009, 8, 30), brass, [0, 0.313, 0]);
-  B(g, 0.35, 0.055, 0.22, toon('#805536'), [0, -0.218, 0]);
-  glow(g, [0, 0, -0.03], 0.82, '#ffdf7a', 0.36);
-  hotspot(g, 'watch');
-}
-
 function windowAt(sp, o) {
   const g = onWall(G.room, sp, o.wall, o.at, 0, 0), tm = toon(sp.trim || '#efe8da'), ww = o.w, y0 = o.y0, y1 = o.y1, hh = y1 - y0, yc = y0 + hh / 2;
   B(g, ww + .26, .12, .12, tm, [0, y1 + .06, .03]); B(g, .13, hh, .12, tm, [-ww / 2 - .065, yc, .03]); B(g, .13, hh, .12, tm, [ww / 2 + .065, yc, .03]); B(g, ww + .34, .06, .24, tm, [0, y0 - .03, .07]);
   for (const [w2, h2, pos] of [[.02, hh, [-ww / 2, yc, -.175]], [.02, hh, [ww / 2, yc, -.175]], [ww, .02, [0, y1, -.175]], [ww, .02, [0, y0, -.175]]]) B(g, w2, h2, .32, tm, pos, { ink: false, cast: false });
   const mul = toon('#f6f2ea'); B(g, .045, hh, .045, mul, [0, yc, -.12], { cast: false }); for (let k = 1; k < 4; k++) B(g, ww, .035, .04, mul, [0, y0 + hh * k / 4, -.12], { cast: false });
-  if (sp.key === 'salon') {
-    M(g, new T.PlaneGeometry(hh*2.2, hh*1.32), basic({map:watchTexture(false),fog:false}), [0,yc,-.37], {cast:false,recv:false});
-  } else M(g, new T.PlaneGeometry(ww * 2.6, hh * 2), basic({ map: viewTex(o.view || 'garden'), fog: false }), [0, yc, -1.4], { cast: false, recv: false });
+  M(g, new T.PlaneGeometry(ww * 2.6, hh * 2), basic({ map: viewTex(o.view || 'garden'), fog: false }), [0, yc, -1.4], { cast: false, recv: false });
   const sh = toon('#ffffff', { map: shutterTex() }); for (const s of [-1, 1]) { const m = B(g, ww * .5, hh, .04, sh, [s * (ww * .5 + .02), yc, -.62], { cast: false }); m.rotation.y = s * .5; }
   if (o.curtain) { const cm = toon(o.curtain); for (const s of [-1, 1]) { const c = B(g, .34, hh + .6, .08, cm, [s * (ww / 2 + .3), yc + .2, .14], { ink: false }); c.scale.x = 1; B(g, .06, .3, .1, cm, [s * (ww / 2 + .3), y0 + .2, .16], { ink: false }); } B(g, ww + 1.1, .04, .04, toon('#b8913f'), [0, y1 + .28, .19], { ink: false, cast: false }); }
   return g;
@@ -3663,37 +2067,6 @@ const WALLS = {
   bedroom: { up: [238, 234, 226], low: [204, 194, 216], rail: [246, 242, 236], wain: .9, pattern: 'dots' },
   studio: { up: [236, 232, 222], low: [214, 206, 190], rail: [224, 216, 200], wain: 1.1 },
 };
-// 현관 벽에 걸린 나무 팔레트. 여덟 물감은 퍼즐과 같은 순서로 놓는다.
-function hangPairPalette(p, sp) {
-  const g = onWall(p, sp, 'N', .42, 2.02, .055);
-  g.scale.setScalar(.88);
-  const hook = toon('#7e552d');
-  for (const side of [-1, 1]) CY(g,.006,.006,.225,hook,[side*.084,.262,-.02],{rot:[0,0,side*.86]});
-  SPH(g,.022,hook,[0,.338,-.025]);
-  const wood = new T.Shape();
-  wood.moveTo(.25, .13);
-  wood.bezierCurveTo(.09,.32,-.34,.19,-.36,-.02);
-  wood.bezierCurveTo(-.38,-.21,-.085,-.29,-.02,-.18);
-  wood.bezierCurveTo(.04,-.07,.08,-.095,.19,-.11);
-  wood.bezierCurveTo(.37,-.13,.38,.005,.25,.13);
-  const hole = new T.Path();
-  hole.absellipse(-.118,-.091,.042,.033,0,TAU,false);
-  wood.holes.push(hole);
-  M(g, new T.ExtrudeGeometry(wood, { depth:.03, bevelSegments:2, bevelSize:.006, bevelThickness:.005 }), toon('#b77739'));
-  Object.values(PAIR_PAINTS).forEach((tones,i) => {
-    const a = -.13 + .51*i;
-    const daub = SPH(g,.046,toon(tones[2]),[.274*Math.cos(a)-.014,.155*Math.sin(a),.049],{scale:[1.12,.92,.54]});
-    daub.material.emissive.copy(lin(tones[2])).multiplyScalar(.24);
-    daub.rotation.z = a;
-  });
-  const brush = grp(g,[.06,-.055,.083]);
-  brush.rotation.z = -.73;
-  CY(brush,.015,.008,.58,toon('#3c3426'),[0,-.048,0]);
-  CY(brush,.023,.017,.087,toon('#efc778'),[0,.271,0]);
-  SPH(brush,.024,toon('#503129'),[0,.351,0],{scale:[1,2.4,1]});
-  hotspot(g,'pair');
-}
-
 const SCN = {
   entrance: {
     spec: { key: 'entrance', w: 5, d: 6, h: 3.4, floor: 'tomette', floorRep: 1.4, ceil: '#e8e2d6', trim: '#ece6da', openings: [
@@ -3706,7 +2079,6 @@ const SCN = {
     build(P) {
       const sp = this.spec;
       table(P, [-.55, 0, -2.72], 1.15, .42, .86, '#5a3d2a');
-      hangPairPalette(P, sp);
       hotspot(artFrame(P, 'sunrise', paintSunrise, 1.15, .82, wp(sp, 'N', -.55, 1.85)), 'sunrise');
       const L = grp(P, [-.85, .865, -2.68], .2); B(L, .26, .01, .17, toon('#f1e6cf'), [0, .005, 0]); CY(L, .028, .028, .012, toon('#9c2a22'), [0, .016, 0], { seg: 12 }); hotspot(L, 'letter');
       if (!S.items.glasses) { const gl = grp(P, [-.3, .87, -2.66], -.3), fm = toon('#2b2b2e'); for (const s of [-1, 1]) { M(gl, new T.TorusGeometry(.04, .007, 8, 24), fm, [s * .048, .042, 0]); M(gl, new T.CircleGeometry(.037, 20), basic({ color: lin('#8d9298'), transparent: true, opacity: .75 }), [s * .048, .042, 0], { cast: false }); B(gl, .005, .005, .13, fm, [s * .088, .045, -.065], { ink: false }); } B(gl, .03, .007, .007, fm, [0, .05, 0], { ink: false }); hotspot(gl, 'glasses'); }
@@ -3727,7 +2099,6 @@ const SCN = {
     hemi: ['#b9b4c8', '#5a4636', .55], sun: { dir: [.62, -.4, -.66], color: '#ffae64', i: 3.0, target: [.5, 0, -.5], bounds: 7 },
     build(P) {
       const sp = this.spec, shadow = S.solved.salon ? VIOLET : null;
-      watchStand(P);
       const es = easel(P, [-2.3, 0, .25], pTex('hay-' + (shadow ? 'v' : 'n'), (c, w, hh) => paintHaystack(c, w, hh, { shadow }), 768, 480), 1.15, .72); faceTo(es, 2, -.5); hotspot(es, 'easel');
       table(P, [-.2, 0, 1.55], 1.5, .8, .78, '#6b4a32');
       const bx = grp(P, [-.5, .78, 1.5], .25); B(bx, .52, .09, .36, toon('#7a5634'), [0, .045, 0]); B(bx, .52, .32, .02, toon('#7a5634'), [0, .2, -.2], { rot: [-.35, 0, 0] });
@@ -3897,7 +2268,7 @@ function spawnFor(id, from) {
   const o = sc.spec.openings.find(x => x.type === 'door' || x.type === 'stairs'), w = wallPos(sc.spec, o.wall, o.at, 1.6, 1.55);
   return { pos: w.pos, yaw: { N: PI, S: 0, W: -PI / 2, E: PI / 2 }[o.wall] };
 }
-const sig = () => JSON.stringify([S.room, S.items, S.solved, !!S.flags.palette, S.wheel, S.shards, S.room === 'salon' && watchHour()]);
+const sig = () => JSON.stringify([S.room, S.items, S.solved, !!S.flags.palette, S.wheel, S.shards]);
 
 /* ---------- 엔진 ---------- */
 function init3D() {
@@ -3937,12 +2308,7 @@ function buildScene(id, from, o = {}) {
     G.scene.fog = new T.Fog(lin('#1a1410'), 9, 26);
   }
   sc.build(G.room, o);
-  if (id === 'salon') {
-    const hour = watchHour(), [,rim,shine] = watchLight(hour);
-    const angle = (hour - 6) * PI / 12;
-    const high = Math.max(0, Math.sin(angle));
-    sunlight(sc.spec, { ...sc.sun, dir: [Math.cos(angle), -.27-high*.48, -.65], color: high > .35 ? shine : rim, i: 1.2 + 2*high });
-  } else if (sc.sun) sunlight(sc.spec, sc.sun);
+  if (sc.sun) sunlight(sc.spec, sc.sun);
   G.room.updateMatrixWorld(true); if (!o.title) placeMarkers();
   G.shadowDirty = true; G.cur = id; G.sig = sig(); G.frozen = 0;
   if (!o.keepCam) { const s = o.cam || spawnFor(id, from); G.home = { pos: new T.Vector3(...s.pos), yaw: s.yaw }; G.pos.copy(G.home.pos); G.yaw = s.yaw; G.pitch = s.pitch != null ? s.pitch : -.05; G.focused = false; }
@@ -4066,26 +2432,12 @@ function openLookList() {
 }
 function openSettings() {
   openSheet('설정', 'Réglages', b => {
-    if (use3D()) {
-      const markers = h('button', { class: 'btn small' });
-      function updateMarkers() {
-        markers.textContent = S.flags.noMarkers ? '◆ 단서 표시 꺼짐' : '◆ 단서 표시 켜짐';
-        markers.setAttribute('aria-pressed', String(!S.flags.noMarkers));
-        markers.classList.toggle('on', !S.flags.noMarkers);
-      }
-      markers.onclick = () => { S.flags.noMarkers = !S.flags.noMarkers; save(); updateMarkers(); };
-      updateMarkers();
-      b.append(h('div', { class: 'fact' }, h('span', { class: 'lbl' }, '조작'), h('p', null, '화면을 끌거나 화살표 키로 둘러보세요. 물건이나 문을 누르면 다가가 살펴보거나 그 방으로 갑니다. 아래 ‘살펴볼 것’에서 이 방의 물건과 갈 수 있는 곳을 목록으로 볼 수 있습니다.')));
-      b.append(h('div', { class: 'row' }, markers, h('button', { class: 'btn small', onclick: () => {
-        S.classic = true; save(); teardown3D(); closeSheet();
-      } }, '간단한 2D 화면으로 보기')),
-        h('p', { class: 'muted small' }, '컴퓨터가 느리거나 화면이 어색하면 2D 화면을 쓰세요. 진행 기록은 그대로 이어집니다.'));
-    } else if (T && webglOK()) {
-      b.append(h('div', { class: 'row' }, h('button', { class: 'btn small', onclick: () => {
-        S.classic = false; save(); closeSheet();
-      } }, '3D 화면으로 보기')));
-    }
-    b.append(h('div', { class: 'row' }, resetButton()));
+    const mk1 = h('button', { class: 'btn small' + (!S.flags.noMarkers ? ' on' : ''), 'aria-pressed': !S.flags.noMarkers ? 'true' : 'false' }, !S.flags.noMarkers ? '◆ 단서 표시 켜짐' : '◆ 단서 표시 꺼짐');
+    mk1.addEventListener('click', () => { S.flags.noMarkers = !S.flags.noMarkers; save(); mk1.textContent = !S.flags.noMarkers ? '◆ 단서 표시 켜짐' : '◆ 단서 표시 꺼짐'; mk1.classList.toggle('on', !S.flags.noMarkers); });
+    b.append(h('div', { class: 'fact' }, h('span', { class: 'lbl' }, '조작'), h('p', null, '화면을 끌면 둘러봅니다(키보드 화살표도 됩니다). 물건이나 문을 누르면 다가가 살펴보거나 그 방으로 갑니다. 아래 ‘살펴볼 것’에서 이 방의 물건과 갈 수 있는 곳을 목록으로 볼 수 있습니다.')),
+      h('div', { class: 'row' }, mk1, h('button', { class: 'btn small', onclick: () => { S.classic = true; save(); closeSheet(); teardown3D(); render(); } }, '간단한 2D 화면으로 보기')),
+      h('p', { class: 'muted small' }, '컴퓨터가 느리거나 화면이 어색하면 2D 화면을 쓰세요. 진행 기록은 그대로 이어집니다.'),
+      h('div', { class: 'row' }, resetButton()));
   });
 }
 function teardown3D() { if (!G) return; G.mode = 'none'; if (G.stage) G.stage.hidden = true; $('#hud').hidden = true; $('#ui3d').innerHTML = ''; document.body.classList.remove('three'); }
@@ -4111,11 +2463,11 @@ function title3D() {
   ui.append(h('div', { class: 't3d' }, h('div', { class: 't3d-in' }, parts.head, parts.card)));
 }
 function finishGame3D() {
-  S.solved.studio = true; closeSheet(); G.busy = true; $('#hud').hidden = true;
+  S.solved.studio = true; save(); closeSheet(); G.busy = true;
   setTimeout(() => {
     const L = G.hots.find(x => x.userData.hot.id === 'door'), tp = L ? L.getWorldPosition(new T.Vector3()) : new T.Vector3(6.5, 0, 0); tp.y = 1.7;
     camTo(tp.clone().add(new T.Vector3(-.6, 0, 0)), -PI / 2, .05, 2600);
-    fadeTo(1, 2400, () => { S.phase = 'end'; addCard('orangerie'); save(); G.busy = false; render(); fadeTo(0, 1200, null, true); }, true);
+    fadeTo(1, 2400, () => { S.phase = 'end'; S.endTime = S.elapsed; S.endDate = new Date().toISOString().slice(0, 10); addCard('orangerie'); save(); G.busy = false; render(); fadeTo(0, 1200, null, true); }, true);
   }, 700);
 }
 
@@ -4123,16 +2475,6 @@ function finishGame3D() {
 const app = $('#app');
 const bannerCache = {};
 function bannerCanvas(id) {
-  if (id === 'salon' && S.flags.watchHour != null) {
-    const view = mk(1200, 400), ctx = view.getContext('2d');
-    ctx.save(); ctx.translate(0,-190);
-    paintWatchField(ctx, 1200, 720, watchHour());
-    ctx.restore();
-    if (S.wearing) toGray(view.getContext('2d'), 1200, 400);
-    view.setAttribute('role','img');
-    view.setAttribute('aria-label',watchPeriod(watchHour())[0] + '의 건초더미');
-    return view;
-  }
   const key = id + (S.wearing ? ':g' : '');
   if (!bannerCache[key]) { const c = mk(1200, 400); const x = c.getContext('2d'); BANNERS[id](x, 1200, 400); rst(x); if (S.wearing) toGray(x, 1200, 400); bannerCache[key] = c; }
   const out = mk(1200, 400); out.getContext('2d').drawImage(bannerCache[key], 0, 0); out.setAttribute('role', 'img'); out.setAttribute('aria-label', ROOMS[id].name + ' 풍경'); return out;
@@ -4160,8 +2502,7 @@ function renderTop() {
     h('div', { class: 'top-actions' },
       h('button', { class: 'btn small map-btn', onclick: openMap }, '평면도'),
       h('button', { class: 'btn small', onclick: () => openNotebook() }, '수첩'),
-      S.phase === 'play' && h('button', { class: 'btn small', onclick: openHints }, `힌트 ${S.hints ? '· ' + S.hints : ''}`),
-      S.phase === 'play' && h('button', { class: 'btn small', onclick: openSettings }, '설정'))));
+      S.phase === 'play' ? h('button', { class: 'btn small', onclick: openHints }, `힌트 ${S.hints ? '· ' + S.hints : ''}`) : null)));
 }
 function renderMain() {
   mainEl.innerHTML = '';
@@ -4213,15 +2554,10 @@ function resetButton() {
 }
 function renderEnding() {
   const cv = paint(panoFn, 1500, 500, { cls: '', label: '끝없이 이어지는 수련 연못' });
-  const name = artistName(), art = S.artwork || newArtwork();
+  const name = S.name || '이름 없는 젊은 화가';
   mainEl.append(h('section', { class: 'ending' },
-    h('div', null, h('div', { class: 'muted', style: { fontFamily: 'var(--f-latin)', fontStyle: 'italic', fontSize: '1.15rem', color: 'var(--rose)' } }, 'Les Nymphéas'), h('h1', null, '빛의 문이 열렸다')),
-    artworkPrint(art),
-    h('div', { class: 'art-actions' },
-      h('button', { class: 'btn primary', onclick: () => downloadArtwork(art) }, '작품 저장 · PNG'),
-      h('button', { class: 'btn', onclick: openAtelier }, '다시 꾸미기')),
-    h('p', null, '폐관 종소리에 덮어 두었던 수첩을 펼쳤다. 여섯 빛이 깃든 나만의 연못이 한 페이지를 가득 채우고 있다.'),
     h('div', { class: 'pano' }, cv),
+    h('div', null, h('div', { class: 'muted', style: { fontFamily: 'var(--f-latin)', fontStyle: 'italic', fontSize: '1.15rem', color: 'var(--rose)' } }, 'Les Nymphéas'), h('h1', null, '빛의 문이 열렸다')),
     h('div', { class: 'epi' },
       p_('여섯 빛이 고리를 따라 돌자 문이 소리 없이 열린다. 문 너머로 수평선도 하늘도 없이 수련과 물빛만 끝없이 이어진다.'),
       p_('1918년 11월 12일, 제1차 세계대전 휴전 다음 날. 모네는 친구이자 총리였던 조르주 클레망소에게 편지를 보내, 수련 그림을 평화의 기념비로 나라에 바치겠다고 했다.'),
@@ -4245,18 +2581,16 @@ function titleParts() {
   const start = h('button', { class: 'btn primary' }, '모네의 집에 들어가기');
   start.addEventListener('click', () => { const n = inp.value.trim(), cl = S.classic; S = fresh(); S.name = n; S.classic = cl; S.phase = 'play'; KCACHE = null; save(); if (use3D()) fadeTo(1, 300, () => { render(); fadeTo(0, 700); }); else { render(); window.scrollTo(0, 0); } });
   const cont = inProgress ? h('button', { class: 'btn' }, `이어서 하기 · ${saved.name || '이름 없음'} · ${fmt(saved.elapsed)}`) : null;
-  cont && cont.addEventListener('click', () => { const cl = S.classic; S = saved; S.classic = cl; render(); window.scrollTo(0, 0); resumeArtwork(); });
+  cont && cont.addEventListener('click', () => { const cl = S.classic; S = saved; S.classic = cl; render(); window.scrollTo(0, 0); });
   const head = h('div', null,
     h('h1', { class: 'game-title' }, '지베르니의 빛', h('span', { class: 'fr' }, 'La lumière de Giverny · 모네의 집 방탈출')),
     h('div', { class: 'story' },
       p_('미술반 체험학습으로 프랑스 지베르니의 ‘모네의 집’을 찾았다. 수련 연못 앞에서 스케치에 빠져 있던 사이, 폐관을 알리는 종이 울렸다.'),
       p_('서둘러 돌아왔지만 문은 모두 잠겨 있다. 현관 탁자 위에 처음 보는 봉투 하나. 겉봉에는 단정한 글씨로 이렇게 적혀 있다.'),
-      h('p', { style: { fontFamily: 'var(--f-hand)', fontSize: '1.7rem', color: 'var(--rose)', lineHeight: '1.3' } }, '“빛을 찾으러 온 젊은 화가에게.”'),
-      h('button', { class: 'sketch-link', onclick: () => openSheet('미완성 스케치', 'Le carnet', b => b.append(sketchPage())) },
-        pondCanvas([], undefined, 300), h('span', null, h('strong', null, '미완성 스케치 펼치기 ↗'), '여섯 빛을 찾아 이 연못을 완성해 보세요.'))),
+      h('p', { style: { fontFamily: 'var(--f-hand)', fontSize: '1.7rem', color: 'var(--rose)', lineHeight: '1.3' } }, '“빛을 찾으러 온 젊은 화가에게.”')),
     h('div', { class: 'facts-line' }, h('span', null, h('b', null, '40분'), ' 안팎'), h('span', null, '방 ', h('b', null, '8'), '개'), h('span', null, '빛 조각 ', h('b', null, '6'), '개'), h('span', null, '만날 작품 ', h('b', null, '9'), '점'), h('span', null, '방마다 힌트 ', h('b', null, '3'), '단계')));
   const card = h('div', { class: 'start-card' },
-    h('label', { for: 'player-name' }, '이름 또는 모둠 이름 (작품과 탈출 기록에 남습니다)'), inp, start, cont,
+    h('label', { for: 'player-name' }, '이름 또는 모둠 이름 (탈출 기록에 남습니다)'), inp, start, cont,
     h('button', { class: 'btn', onclick: openTeacher }, '교사용 안내 · 정답'),
     h('p', { class: 'tiny' }, '진행 상황은 이 기기의 브라우저에 자동 저장됩니다. 명화 이미지는 위키미디어 공용의 퍼블릭 도메인 자료이고, 퍼즐용 습작 캔버스는 게임을 위해 그린 것입니다.'));
   return { head, card };
@@ -4286,12 +2620,6 @@ function openTeacher() {
           h('li', null, '인원: 개인 또는 2~4명 모둠. 모둠당 기기 1대(태블릿·노트북·스마트폰 브라우저)를 권합니다.'),
           h('li', null, '준비물: 없음. 메모지가 있으면 단서 정리에 도움이 됩니다.'),
           h('li', null, '흐름: 현관 → (살롱, 식당, 부엌을 자유 순서로) → 침실·정원 → 수련 아틀리에. 방과 방이 단서로 이어져 있습니다.'))),
-        h('section', { class: 'fact' }, h('h3', null, '교육철학'),
-          h('h4', null, '사회적 구성주의'),
-          h('p', null, '꽃의 정원에서 학생들이 서로 다른 글자를 읽으면 “어떻게 봤는지 친구에게 보여 줄래요?”라고 물어보세요. 서로의 방법을 따라 해 본 뒤, 같은 그림에서 다른 글자가 보인 까닭을 함께 설명하게 합니다.'),
-          h('h4', null, '개념 기반 학습'),
-          h('p', null, '“그림은 그대로인데 왜 다르게 보일까요?” 회색 안경을 쓰자 희미해진 해와 한 걸음 물러서자 드러난 글자를 떠올려 보세요. 학생들이 명도와 시각 혼합을 활용해 두 장면을 자기 말로 설명하게 합니다.'),
-          h('p', null, '탈출한 뒤에는 일상의 풍경으로 질문을 이어 갑니다. “창밖의 나무는 해 질 무렵에도 같은 색으로 보일까요?”')),
         h('div', null, h('h3', null, '학습 목표'), h('ol', null,
           h('li', null, '인상주의가 등장한 배경과 그 이름이 붙은 과정을 설명할 수 있다.'),
           h('li', null, '명도, 보색, 색 그림자, 시각 혼합 같은 빛과 색의 개념을 직접 조작하며 이해한다.'),
@@ -4300,21 +2628,7 @@ function openTeacher() {
           h('li', null, '도입 5분: 「인상, 해돋이」 원작을 화면에 띄우고 “무엇이 보이나요?”만 묻습니다. 정답은 게임 속에서 찾게 합니다.'),
           h('li', null, '전개 35분: 게임 진행. 막히면 상단 ‘힌트’ 버튼(방마다 3단계)을 쓰게 하고, 사용 횟수는 결과 화면에 남습니다.'),
           h('li', null, '정리 10분: 결과 화면의 ‘수업 정리’ 질문으로 3문장 글쓰기. 탈출 기록 화면을 캡처해 제출하게 합니다.'))),
-        h('div', null, h('h3', null, '두 화가의 팔레트로 색 설명하기'), h('ul', null,
-          h('li', null, '현관 벽의 팔레트나 수첩의 ‘관찰 노트’에서 시작합니다. 한 기기로 ‘둘이서’를 고르고 관찰자만 12초 동안 그림을 봅니다. 화가는 그림이 가려진 뒤 친구의 설명을 듣고 물감과 꽃을 차례로 누릅니다.'),
-          h('li', null, '“파랑이라고 했는데, 하늘처럼 밝아? 보랏빛도 돌아?”라고 되물어 보세요. 밝고 어두운 정도인 명도와 색의 기운인 색상을 구분해 설명하고, 어떤 표현이 서로 통했는지 이야기합니다.'),
-          h('li', null, '필요하면 ‘색 설명도 함께 표시’를 켜세요. 네 송이를 맞힌 뒤에는 다른 그림으로 역할을 바꿔 봅니다. 혼자 할 때는 ‘혼자서’를 선택해 기억한 색을 칠합니다.'),
-          h('li', null, '다시 보거나 재도전해도 힌트 횟수가 늘지 않는 선택 활동입니다. 성공하면 탈출 작품의 꽃잎 색에서 ‘네 빛’을 골라 마지막으로 맞힌 네 가지 색을 쓸 수 있습니다.'))),
-        h('div', null, h('h3', null, '마법의 시계로 보는 건초더미 연작'), h('ul', null,
-          h('li', null, '살롱의 이젤 옆 회중시계를 누릅니다. 한 학생이 아침에서 한낮으로 바늘을 돌리기 전에 다른 학생이 그림자가 어떻게 달라질지 예상해 봅니다.'),
-          h('li', null, '“아침과 해 질 녘에는 그림자가 어느 쪽에 있나요? 모네가 이 들판을 다시 그린다면 어떤 물감을 바꿔야 할까요?”'),
-          h('li', null, '눈밭의 별은 선택 퍼즐입니다. 풀면 그림자를 칠할 단서와 마지막 수련 작품에 쓸 ‘새벽’ 시간대를 얻습니다.'))),
-        h('div', null, h('h3', null, '우리 모둠의 수련 연작'), h('ul', null,
-          h('li', null, '수첩의 ‘내 스케치’에서 앞뒤 단계를 비교하며 빛 조각 하나가 그림의 어디를 바꿨는지 찾아봅니다.'),
-          h('li', null, '색상환을 맞추면 탈출 시계가 멈춥니다. 시간대와 날씨, 꽃잎 색을 모둠에서 정하고 제목과 서명을 남겨 보세요.'),
-          h('li', null, '결과 화면에서 작품을 PNG로 저장합니다. ‘다시 꾸미기’로 시간대만 바꿔 한 장 더 저장하고, 두 작품의 물빛과 그림자가 어떻게 달라졌는지 이야기합니다.'))),
         h('details', null, h('summary', null, '방별 퍼즐과 정답 펼치기 (학생 열람 주의)'),
-          h('p', { style: { marginTop: '10px' } }, '살롱의 마법의 시계에서 ‘아침’을 고르고 − 버튼을 한 번 눌러 08:00에 맞춥니다. 그림자 끝에서 반짝이는 별을 누르면 단서가 수첩에 남습니다.'),
           h('div', { class: 'scroll', style: { marginTop: '10px' } }, h('table', null, h('thead', null, h('tr', null, ['방', '퍼즐', '핵심 개념', '정답'].map(x => h('th', null, x)))), h('tbody', null, rows.map(r => h('tr', null, r.map(x => h('td', null, x))))))),
           h('p', { class: 'small muted', style: { marginTop: '10px' } }, '숨은 연결: 살롱 이젤을 완성하면 침실 열쇠가 나오고, 식당 판화를 완성하면 부엌 비밀번호가 보입니다. 정원 세 곳은 부엌 뒷문을 열어야 나타납니다.')),
         h('div', null, h('h3', null, '사실과 이야기 구분'), h('ul', null,
@@ -4335,22 +2649,18 @@ function loadFonts() {
   return Promise.race([Promise.all(list.map(([f, t]) => document.fonts.load(f, t).catch(() => null))), new Promise(r => setTimeout(r, 3500))]).catch(() => null);
 }
 setInterval(() => {
-  if (S.phase !== 'play' || S.endTime != null || document.hidden) return;
+  if (S.phase !== 'play' || document.hidden) return;
   S.elapsed++; const c = $('#clock'); if (c) c.textContent = fmt(S.elapsed);
   if (++saveT % 5 === 0) save();
 }, 1000);
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 
-function resumeArtwork() {
-  if (S.phase === 'play' && S.room === 'studio' && wheelOK(S.wheel)) openAtelier();
-}
 function boot(data) {
-  const saved = savedGame(data);
+  const saved = (data && data.v === 1) ? data : null;
   if (saved && saved.phase !== 'title') { S = saved; }
   FONTS = Promise.all([loadFonts(), loadArt()]);
   FONTS.then(() => { if (S.phase === 'title') return; Object.keys(bannerCache).forEach(k => delete bannerCache[k]); });
-  const start = () => { render(); resumeArtwork(); };
-  if (use3D()) { app.innerHTML = '<p class="loading">모네의 집 문을 여는 중…</p>'; FONTS.then(start); } else start();
+  if (use3D()) { app.innerHTML = '<p class="loading">모네의 집 문을 여는 중…</p>'; FONTS.then(() => render()); } else render();
 }
 if (window.claude && window.claude.hot) { try { window.claude.hot.snapshot(() => S); } catch (e) {} }
 const hot = window.claude && window.claude.hot;
