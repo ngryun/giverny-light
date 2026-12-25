@@ -82,6 +82,7 @@ a{color:var(--rose)}
 .map-btn{display:none}
 @media (max-width:920px){.map-btn{display:inline-flex}}
 @media (max-width:560px){.brand{font-size:1.15rem}.top-actions .btn{padding:0 12px}}
+@media (max-width:370px){.top-actions{gap:5px}.top-actions .btn{padding:0 9px}}
 
 /* ---------- 본문 ---------- */
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;padding-block:24px 72px}
@@ -590,7 +591,11 @@ button.pair-patch:active span{transform:scale(.88)}
 .paw-grid .met .paw,.paw-grid button:enabled small{color:var(--rose-hi)}
 .paw-grid button:enabled:hover,.paw-grid button:enabled:focus{border-color:var(--rose)}
 @media(max-width:560px){.paw-grid{grid-template-columns:1fr 1fr}.cat-text{font-size:.94rem}}
-@media(max-width:430px){.tabs[role=tablist]{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:430px){
+  .tabs[role=tablist]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tabs[role=tablist] button{padding-inline:3px}
+  .tabs[role=tablist]:has([data-t=cats]){grid-template-columns:1fr 1fr}
+}
 
 </style>
 </head>
@@ -670,7 +675,13 @@ function cpt(p0, p1, p2, p3, t) { const a = 1 - t; return [a*a*a*p0[0] + 3*a*a*t
 /* ================= 상태 ================= */
 const fresh = () => ({ v: 1, phase: 'title', name: '', elapsed: 0, hints: 0, room: 'entrance', discovered: { entrance: true }, solved: {}, shards: [], items: {}, wearing: false, flags: {}, notes: [], cards: [], hintLv: {}, seen: {}, wheel: [null, null, null, null, null, null], endTime: null, endDate: null });
 let S = fresh();
-function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return s; } catch (e) {} return null; }
+function savedGame(data) {
+  if (data?.v !== 1) return null;
+  // 이전 버전에서 완성한 작품은 당시의 선택을 유지한다. 진행 중인 게임에서는 기본으로 숨긴다.
+  data.flags.catEnabled ??= data.phase === 'end' && !!data.artwork?.cat;
+  return data;
+}
+function load() { try { return savedGame(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return null; } }
 let saveT = 0;
 function save() { if (S.phase === 'title') return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function clearSave() { try { localStorage.removeItem(KEY); } catch (e) {} }
@@ -2154,14 +2165,16 @@ const CAT_TRAIL = {
 };
 const metCat = id => !!S.seen[id + '.cat'];
 const foundLetter = id => !!S.seen[id + '.catLetter'];
-const catCount = () => ROOM_ORDER.filter(metCat).length;
-const catEnding = () => ROOM_ORDER.every(metCat);
+const catEnabled = () => S.flags.catEnabled === true;
+const catCount = () => catEnabled() ? ROOM_ORDER.filter(metCat).length : 0;
+const catEnding = () => catCount() === ROOM_ORDER.length;
 const pawLabel = () => '발자국 ' + catCount() + ' / ' + ROOM_ORDER.length;
-for (const id of ROOM_ORDER) {
-  OBJ[id].push({
+function roomObjects(id) {
+  if (!catEnabled()) return OBJ[id];
+  return [...OBJ[id], {
     id: 'cat', name: '모네의 고양이', ts: '방울을 달고 살금살금 걷는 고양이', icon: 'cat',
     open: openCat, state: () => foundLetter(id) ? ['done', '편지 발견'] : metCat(id) && ['item', '만났어요']
-  });
+  }];
 }
 
 function catButton(pet) {
@@ -2406,8 +2419,8 @@ function gainShard(id, room, paras, extra) {
 function openLetter() {
   openSheet('모네의 편지', 'Une lettre', b => {
     b.append(note(['젊은 화가에게.', '나는 평생 하나만 붙잡으려 했네. 사물 그 자체가 아니라, 사물과 나 사이를 떠도는 빛과 공기 말일세.', '이 집의 방마다 그 빛을 한 조각씩 숨겨 두었네. 해돋이의 주황, 그림자의 보라, 식당의 노랑, 내 눈이 되찾은 파랑, 들판의 빨강, 연못의 초록.', '여섯 빛을 모두 모아 정원 끝 수련 아틀리에로 오게. 빛의 문이 자네를 내보내 줄 걸세.'], '— C. M.'),
-      h('p', { class: 'muted small' }, '게임 속 편지와 쪽지는 지어낸 이야기입니다. ‘※ 실제로 남긴 말’ 표시가 붙은 인용만 실제 기록을 우리말로 옮긴 것입니다.'),
-      h('button', { class: 'paw-link', onclick: openCat }, icon('paw', 'paw'), '편지 아래 발도장을 따라 고양이 만나기 ›'));
+      h('p', { class: 'muted small' }, '게임 속 편지와 쪽지는 지어낸 이야기입니다. ‘※ 실제로 남긴 말’ 표시가 붙은 인용만 실제 기록을 우리말로 옮긴 것입니다.'));
+    if (catEnabled()) b.append(h('button', { class: 'paw-link', onclick: openCat }, icon('paw', 'paw'), '편지 아래 발도장을 따라 고양이 만나기 ›'));
     addNote('여섯 빛(주황·보라·노랑·파랑·빨강·초록)을 모아 수련 아틀리에의 빛의 문으로.', 'entrance');
   });
 }
@@ -3453,7 +3466,9 @@ function openNotebook(tab = 'notes') {
         })));
       }
     };
-    [['notes', '관찰 노트'], ['cards', '작품 도감'], ['sketch', '내 스케치'], ['cats', '발자국']].forEach(([k, l]) => { const btn = h('button', { role: 'tab', 'data-t': k }, l); btn.addEventListener('click', () => show(k)); tabs.append(btn); });
+    const pages = [['notes', '관찰 노트'], ['cards', '작품 도감'], ['sketch', '내 스케치']];
+    if (catEnabled()) pages.push(['cats', '발자국']);
+    pages.forEach(([k, l]) => { const btn = h('button', { role: 'tab', 'data-t': k }, l); btn.addEventListener('click', () => show(k)); tabs.append(btn); });
     b.append(tabs, pane); show(tab);
   });
 }
@@ -4184,7 +4199,7 @@ function spawnFor(id, from) {
   const o = sc.spec.openings.find(x => x.type === 'door' || x.type === 'stairs'), w = wallPos(sc.spec, o.wall, o.at, 1.6, 1.55);
   return { pos: w.pos, yaw: { N: PI, S: 0, W: -PI / 2, E: PI / 2 }[o.wall] };
 }
-const sig = () => JSON.stringify([S.room, S.items, S.solved, !!S.flags.palette, S.wheel, S.shards, S.room === 'salon' && watchHour()]);
+const sig = () => JSON.stringify([S.room, S.items, S.solved, !!S.flags.palette, S.wheel, S.shards, S.room === 'salon' && watchHour(), catEnabled()]);
 
 /* ---------- 엔진 ---------- */
 function init3D() {
@@ -4338,7 +4353,7 @@ function buildScene(id, from, o = {}) {
   G.room.updateMatrixWorld(true); if (!o.title) placeMarkers();
   G.shadowDirty = true; G.cur = id; G.sig = sig(); G.frozen = 0;
   if (!o.keepCam) { const s = o.cam || spawnFor(id, from); G.home = { pos: new T.Vector3(...s.pos), yaw: s.yaw }; G.pos.copy(G.home.pos); G.yaw = s.yaw; G.pitch = s.pitch != null ? s.pitch : -.05; G.focused = false; }
-  if (!o.title && S.phase === 'play') addRoomCat(id);
+  if (!o.title && S.phase === 'play' && catEnabled()) addRoomCat(id);
 }
 function placeMarkers() {
   for (const g of G.hots) {
@@ -4385,7 +4400,7 @@ function pickAt(cx, cy) {
 function hotLabel(g) {
   const hd = g.userData.hot;
   if (hd.kind === 'door') { if (!hd.to) return hd.label + ' · 잠겨 있다'; return (canEnter(hd.to) ? '→ ' : '잠김 · ') + (hd.label || ROOMS[hd.to].name); }
-  const o = OBJ[G.cur] && OBJ[G.cur].find(x => x.id === hd.id); if (!o) return ''; const st = o.state && o.state(); return o.name + (st ? ' · ' + st[1] : '');
+  const o = OBJ[G.cur] && roomObjects(G.cur).find(x => x.id === hd.id); if (!o) return ''; const st = o.state && o.state(); return o.name + (st ? ' · ' + st[1] : '');
 }
 function bindInput() {
   const el = G.renderer.domElement, tip = () => $('#tip');
@@ -4426,7 +4441,7 @@ function activate(g) {
 }
 function rattle(g) { const leaf = g.userData.leaf || g; const r0 = leaf.rotation.y; tween(380, k => { leaf.rotation.y = r0 + Math.sin(k * PI * 4) * .03 * (1 - k); }, () => { leaf.rotation.y = r0; }); }
 function inspect(g) {
-  const id = g.userData.hot.id, o = OBJ[G.cur].find(x => x.id === id); if (!o) return;
+  const id = g.userData.hot.id, o = roomObjects(G.cur).find(x => x.id === id); if (!o) return;
   if (id === 'cat') return openCat();
   const c = new T.Box3().setFromObject(g).getCenter(new T.Vector3()), from = G.home.pos.clone(), d = new T.Vector3(c.x - from.x, 0, c.z - from.z), dist = d.length();
   const p = from.clone(); if (dist > .01) p.addScaledVector(d.normalize(), Math.max(0, Math.min(dist - 1.5, dist * .55))); p.y = 1.6;
@@ -4453,19 +4468,47 @@ function renderHUD() {
 }
 function openLookList() {
   openSheet('살펴볼 것', ROOMS[G.cur].name, b => {
-    b.append(h('div', { class: 'objects' }, OBJ[G.cur].map(o => { const key = G.cur + '.' + o.id, st = o.state && o.state(); return h('button', { class: 'obj', onclick: () => { closeSheet(); const g = G.hots.find(x => x.userData.hot.kind === 'obj' && x.userData.hot.id === o.id); if (g) inspect(g); else { S.seen[key] = true; save(); o.open(); } } }, icon(o.icon), h('span', { class: 'nm' }, o.name, st ? h('span', { class: 'badge ' + st[0] }, st[1]) : !S.seen[key] ? h('span', { class: 'badge new' }, '새로움') : null), h('span', { class: 'ts' }, o.ts)); })));
+    b.append(h('div', { class: 'objects' }, roomObjects(G.cur).map(o => { const key = G.cur + '.' + o.id, st = o.state && o.state(); return h('button', { class: 'obj', onclick: () => { closeSheet(); const g = G.hots.find(x => x.userData.hot.kind === 'obj' && x.userData.hot.id === o.id); if (g) inspect(g); else { S.seen[key] = true; save(); o.open(); } } }, icon(o.icon), h('span', { class: 'nm' }, o.name, st ? h('span', { class: 'badge ' + st[0] }, st[1]) : !S.seen[key] ? h('span', { class: 'badge new' }, '새로움') : null), h('span', { class: 'ts' }, o.ts)); })));
     const exits = ROOM_ORDER.filter(r => r !== G.cur && S.discovered[r]);
     b.append(h('h3', { class: 'sec', style: { margin: '6px 0 0' } }, '갈 수 있는 곳'), h('div', { class: 'exits' }, exits.length ? exits.map(r => h('button', { class: 'exit', onclick: () => { if (!canEnter(r)) return toast(lockedReason(r)); closeSheet(); travel(r); } }, h('span', { class: 'dot', style: ROOMS[r].shard && S.shards.includes(ROOMS[r].shard) ? { '--c': SHARDS[ROOMS[r].shard].col } : null }), ROOMS[r].name, canEnter(r) ? null : h('span', { class: 'muted small' }, '잠김'))) : h('p', { class: 'muted' }, '아직 열린 문이 없다.')));
   });
 }
 function openSettings() {
   openSheet('설정', 'Réglages', b => {
-    const mk1 = h('button', { class: 'btn small' + (!S.flags.noMarkers ? ' on' : ''), 'aria-pressed': !S.flags.noMarkers ? 'true' : 'false' }, !S.flags.noMarkers ? '◆ 단서 표시 켜짐' : '◆ 단서 표시 꺼짐');
-    mk1.addEventListener('click', () => { S.flags.noMarkers = !S.flags.noMarkers; save(); mk1.textContent = !S.flags.noMarkers ? '◆ 단서 표시 켜짐' : '◆ 단서 표시 꺼짐'; mk1.classList.toggle('on', !S.flags.noMarkers); });
-    b.append(h('div', { class: 'fact' }, h('span', { class: 'lbl' }, '조작'), h('p', null, '화면을 끌면 둘러봅니다(키보드 화살표도 됩니다). 물건이나 문을 누르면 다가가 살펴보거나 그 방으로 갑니다. 아래 ‘살펴볼 것’에서 이 방의 물건과 갈 수 있는 곳을 목록으로 볼 수 있습니다.')),
-      h('div', { class: 'row' }, mk1, h('button', { class: 'btn small', onclick: () => { S.classic = true; save(); closeSheet(); teardown3D(); render(); } }, '간단한 2D 화면으로 보기')),
-      h('p', { class: 'muted small' }, '컴퓨터가 느리거나 화면이 어색하면 2D 화면을 쓰세요. 진행 기록은 그대로 이어집니다.'),
-      h('div', { class: 'row' }, resetButton()));
+    function toggle(label, enabled, change) {
+      const btn = h('button', { class: 'btn small', onclick: () => {
+        change(!enabled());
+        save();
+        sync();
+      } });
+      function sync() {
+        const on = enabled();
+        btn.textContent = label + (on ? ' 켜짐' : ' 꺼짐');
+        btn.setAttribute('aria-pressed', String(on));
+        btn.classList.toggle('on', on);
+      }
+      sync();
+      return btn;
+    }
+    const three = use3D();
+    const controls = h('div', { class: 'row' });
+    if (three) {
+      b.append(h('div', { class: 'fact' }, h('span', { class: 'lbl' }, '조작'), h('p', null, '화면을 끌거나 화살표 키로 둘러보세요. 물건이나 문을 누르면 다가가 살펴보거나 그 방으로 갑니다. 아래 ‘살펴볼 것’에서 이 방의 물건과 갈 수 있는 곳을 목록으로 볼 수 있습니다.')));
+      controls.append(toggle('◆ 단서 표시', () => !S.flags.noMarkers, on => { S.flags.noMarkers = !on; }));
+    }
+    controls.append(toggle('모네의 고양이', catEnabled, on => { S.flags.catEnabled = on; }));
+    b.append(controls, h('p', { class: 'muted small' }, '고양이를 끄면 발자국과 편지도 숨겨집니다. 다시 켜면 모은 기록이 그대로 나타납니다.'));
+    if (three) {
+      b.append(h('div', { class: 'row' }, h('button', { class: 'btn small', onclick: () => {
+        S.classic = true; save(); teardown3D(); closeSheet();
+      } }, '간단한 2D 화면으로 보기')),
+        h('p', { class: 'muted small' }, '컴퓨터가 느리거나 화면이 어색하면 2D 화면을 쓰세요. 진행 기록은 그대로 이어집니다.'));
+    } else if (T && webglOK()) {
+      b.append(h('div', { class: 'row' }, h('button', { class: 'btn small', onclick: () => {
+        S.classic = false; save(); closeSheet();
+      } }, '3D 화면으로 보기')));
+    }
+    b.append(h('div', { class: 'row' }, resetButton()));
   });
 }
 function teardown3D() { if (!G) return; G.mode = 'none'; if (G.stage) G.stage.hidden = true; $('#hud').hidden = true; $('#ui3d').innerHTML = ''; document.body.classList.remove('three'); }
@@ -4540,7 +4583,8 @@ function renderTop() {
     h('div', { class: 'top-actions' },
       h('button', { class: 'btn small map-btn', onclick: openMap }, '평면도'),
       h('button', { class: 'btn small', onclick: () => openNotebook() }, '수첩'),
-      S.phase === 'play' ? h('button', { class: 'btn small', onclick: openHints }, `힌트 ${S.hints ? '· ' + S.hints : ''}`) : null)));
+      S.phase === 'play' && h('button', { class: 'btn small', onclick: openHints }, `힌트 ${S.hints ? '· ' + S.hints : ''}`),
+      S.phase === 'play' && h('button', { class: 'btn small', onclick: openSettings }, '설정'))));
 }
 function renderMain() {
   mainEl.innerHTML = '';
@@ -4548,10 +4592,10 @@ function renderMain() {
   const id = S.room, R0 = ROOMS[id];
   const firstVisit = !S.seen['room.' + id]; S.seen['room.' + id] = true;
   mainEl.append(h('div', { class: 'banner' }, bannerCanvas(id), h('div', { class: 'banner-cap' }, h('div', { class: 'where' }, `${R0.floor} · ${R0.fr}`), h('h1', null, R0.name))));
-  $('.banner', mainEl).append(catButton());
+  if (catEnabled()) $('.banner', mainEl).append(catButton());
   mainEl.append(h('p', { class: 'room-desc' }, R0.desc));
   mainEl.append(h('h2', { class: 'sec' }, '살펴볼 것'));
-  mainEl.append(h('div', { class: 'objects' }, OBJ[id].map(o => {
+  mainEl.append(h('div', { class: 'objects' }, roomObjects(id).map(o => {
     const key = id + '.' + o.id, st = o.state && o.state();
     const badge = st ? h('span', { class: 'badge ' + st[0] }, st[1]) : !S.seen[key] ? h('span', { class: 'badge new' }, '새로움') : null;
     return h('button', { class: 'obj', onclick: () => { S.seen[key] = true; save(); o.open(); } }, icon(o.icon), h('span', { class: 'nm' }, o.name, badge), h('span', { class: 'ts' }, o.ts));
@@ -4693,7 +4737,8 @@ function openTeacher() {
           h('li', null, '살롱의 이젤 옆 회중시계를 누릅니다. 한 학생이 아침에서 한낮으로 바늘을 돌리기 전에 다른 학생이 그림자가 어떻게 달라질지 예상해 봅니다.'),
           h('li', null, '“아침과 해 질 녘에는 그림자가 어느 쪽에 있나요? 모네가 이 들판을 다시 그린다면 어떤 물감을 바꿔야 할까요?”'),
           h('li', null, '눈밭의 별은 선택 퍼즐입니다. 풀면 그림자를 칠할 단서와 마지막 수련 작품에 쓸 ‘새벽’ 시간대를 얻습니다.'))),
-        h('div', null, h('h3', null, '모네의 고양이와 발자국 편지'), h('ul', null,
+        h('details', null, h('summary', null, '선택 활동 · 모네의 고양이와 발자국 편지'), h('ul', null,
+          h('li', null, '기본 화면에는 고양이가 나오지 않습니다. 활동을 할 때만 게임 상단의 ‘설정’에서 ‘모네의 고양이’를 켜세요. 도중에 꺼도 모은 발자국과 편지는 남습니다.'),
           h('li', null, '고양이를 누르고 ‘따라가기’를 고르면 편지가 나타납니다. 쓰다듬을 때 골골거리는 소리는 고양이 창에서 끌 수 있습니다.'),
           h('li', null, '물의 정원에서 한 학생이 편지를 읽고 다른 학생이 물속 친구가 사라진 까닭을 추측합니다. 물결이 잦아들기 전후를 비교하며 어떤 부분을 보고 그렇게 생각했는지 이야기합니다.'),
           h('li', null, '수첩의 ‘발자국’에서 만난 장소와 읽은 편지를 확인합니다. 여덟 곳에서 모두 만나면 특별 엔딩과 수련 그림에 고양이를 넣는 선택지가 열립니다. 탈출에는 영향을 주지 않으며 편지를 읽어도 힌트 횟수는 늘지 않습니다.'))),
@@ -4733,7 +4778,7 @@ function resumeArtwork() {
   if (S.phase === 'play' && S.room === 'studio' && wheelOK(S.wheel)) openAtelier();
 }
 function boot(data) {
-  const saved = (data && data.v === 1) ? data : null;
+  const saved = savedGame(data);
   if (saved && saved.phase !== 'title') { S = saved; }
   FONTS = Promise.all([loadFonts(), loadArt()]);
   FONTS.then(() => { if (S.phase === 'title') return; Object.keys(bannerCache).forEach(k => delete bannerCache[k]); });
